@@ -25,24 +25,24 @@ export function StudentCard({ student, index = 0 }: StudentCardProps) {
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 28, scale: 0.97 }}
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.98 }}
       whileInView={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{
-        duration: 0.6,
-        delay: Math.min(index * 0.05, 0.4),
+        duration: 0.5,
+        delay: Math.min(index * 0.04, 0.35),
         ease: EASINGS.smoothOut,
       }}
       className="h-full"
     >
       <TiltCard
-        className="glass-card flex flex-col h-full overflow-hidden border-white/8 hover:border-[var(--site-accent)]/40 group transition-colors duration-300 relative"
-        maxTilt={6}
-        spotlightIntensity={0.1}
-        scaleOnHover={1.02}
+        className="glass-card flex flex-col h-full overflow-hidden border-[var(--site-border)] hover:border-[var(--site-accent)]/50 group transition-all duration-300 relative bg-[var(--site-surface)] shadow-sm hover:shadow-md"
+        maxTilt={5}
+        spotlightIntensity={0.08}
+        scaleOnHover={1.015}
       >
         {/* 1:1 Square Photo Container */}
-        <div className="relative w-full aspect-square bg-[#0a0f1d] overflow-hidden shrink-0">
+        <div className="relative w-full aspect-square bg-[var(--site-bg-alt)] overflow-hidden shrink-0">
           {/* Shimmer skeleton until image loads */}
           {student.photo_url && !imageLoaded && (
             <div className="absolute inset-0 skeleton-shimmer z-0" />
@@ -55,43 +55,30 @@ export function StudentCard({ student, index = 0 }: StudentCardProps) {
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
               className={cn(
-                "object-cover object-center transition-all duration-700 ease-out group-hover:scale-108",
+                "object-cover object-center transition-all duration-700 ease-out group-hover:scale-105",
                 imageLoaded ? "opacity-100" : "opacity-0"
               )}
               onLoad={() => setImageLoaded(true)}
               priority={false}
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#121a2d] to-[#0a0f1d]">
-              <div className="w-20 h-20 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
-                <User size={36} className="text-white/20" />
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[var(--site-surface)] to-[var(--site-bg-alt)]">
+              <div className="w-20 h-20 rounded-full bg-[var(--site-surface-hover)] border border-[var(--site-border)] flex items-center justify-center">
+                <User size={36} className="text-[var(--site-text-subtle)]" />
               </div>
             </div>
           )}
 
-          {/* Cinematic vignette — deepens on hover */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#090d16] via-[#090d16]/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none" />
+          {/* Vignette — natural depth */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--site-surface)]/80 via-transparent to-transparent opacity-70 group-hover:opacity-85 transition-opacity duration-500 pointer-events-none" />
 
-          {/* Gold frame reveal on hover */}
-          <motion.div
-            className="absolute inset-0 border-2 border-[#d4af37]/0 pointer-events-none transition-all duration-400"
-            animate={{}}
-            style={{
-              borderColor: "rgba(212,175,55,0)",
-            }}
-          />
-          <div className="absolute inset-0 border-2 border-[#d4af37]/0 group-hover:border-[#d4af37]/25 pointer-events-none transition-all duration-400 rounded-[inherit]" />
-
-          {/* Display order tag */}
-          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#070a10]/95 backdrop-blur-md text-white border border-[#d4af37]/30 shadow-lg z-10 flex items-center gap-1.5 transition-all duration-300 group-hover:border-[#d4af37]/60 group-hover:scale-105">
-            <span className="text-[9px] font-sans font-bold uppercase tracking-wider text-[#d4af37]">SCHOLAR</span>
-            <span className="text-white font-mono font-extrabold">{String(student.display_order || 1).padStart(2, "0")}</span>
-          </div>
+          {/* Accent frame reveal on hover */}
+          <div className="absolute inset-0 border-2 border-[var(--site-accent)]/0 group-hover:border-[var(--site-accent)]/30 pointer-events-none transition-all duration-400 rounded-[inherit]" />
         </div>
 
         {/* Content Body */}
-        <div className="flex flex-col flex-1 p-5 -mt-2 relative z-10">
-          <h3 className="font-extrabold text-white text-base tracking-tight mb-2 group-hover:text-[var(--site-accent)] transition-colors duration-300">
+        <div className="flex flex-col flex-1 p-5 relative z-10">
+          <h3 className="font-bold text-[var(--site-text)] text-base tracking-tight mb-2 group-hover:text-[var(--site-accent)] transition-colors duration-300">
             {student.full_name}
           </h3>
 
@@ -101,13 +88,13 @@ export function StudentCard({ student, index = 0 }: StudentCardProps) {
               {displayInterests.map((interest, i) => (
                 <span
                   key={i}
-                  className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/5 border border-white/8 text-white/70 transition-colors group-hover:border-white/15"
+                  className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--site-surface-hover)] border border-[var(--site-border)] text-[var(--site-text-muted)] transition-colors"
                 >
                   {interest}
                 </span>
               ))}
               {hasMore && (
-                <span className="px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-white/5 text-white/40">
+                <span className="px-1.5 py-0.5 rounded-md text-[10px] font-medium bg-[var(--site-surface-hover)] text-[var(--site-text-subtle)]">
                   +{interests.length - 3}
                 </span>
               )}
@@ -116,13 +103,13 @@ export function StudentCard({ student, index = 0 }: StudentCardProps) {
 
           {/* Biography excerpt */}
           {student.introduction && (
-            <p className="text-xs text-white/60 leading-relaxed line-clamp-3 mb-5 flex-1">
+            <p className="text-xs text-[var(--site-text-muted)] leading-relaxed line-clamp-3 mb-5 flex-1">
               {student.introduction}
             </p>
           )}
 
           {/* Actions Bar */}
-          <div className="flex items-center gap-2 mt-auto pt-3 border-t border-white/8">
+          <div className="flex items-center gap-2 mt-auto pt-3 border-t border-[var(--site-border)]">
             {student.linkedin_url && (
               <a
                 href={student.linkedin_url}
@@ -140,7 +127,7 @@ export function StudentCard({ student, index = 0 }: StudentCardProps) {
               <a
                 href={student.cv_url}
                 download
-                className="btn-primary py-2 px-3 text-xs flex-1 justify-center group/btn transition-transform active:scale-95 shadow-sm hover:shadow-md hover:shadow-[#d4af37]/20"
+                className="btn-primary py-2 px-3 text-xs flex-1 justify-center group/btn transition-transform active:scale-95 shadow-sm hover:shadow-md"
                 aria-label={`Download ${student.full_name}'s CV`}
               >
                 <FileText size={13} className="transition-transform duration-200 group-hover/btn:-translate-y-0.5" />
@@ -150,7 +137,7 @@ export function StudentCard({ student, index = 0 }: StudentCardProps) {
 
             <Link
               href={`/students/${student.id}`}
-              className="p-2 rounded-lg text-white/40 hover:text-white hover:bg-white/5 border border-white/10 transition-all shrink-0 hover:border-white/20 active:scale-95"
+              className="p-2 rounded-lg text-[var(--site-text-muted)] hover:text-[var(--site-text)] hover:bg-[var(--site-surface-hover)] border border-[var(--site-border)] transition-all shrink-0 hover:border-[var(--site-accent)] active:scale-95"
               title="View Full Profile"
               aria-label={`View profile of ${student.full_name}`}
             >

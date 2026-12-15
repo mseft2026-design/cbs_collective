@@ -29,7 +29,7 @@ async function getStudent(id: string): Promise<Student | null> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const student = await getStudent(id);
-  return { title: student ? `Edit — ${student.full_name} | CBS Admin` : "Edit Scholar Profile" };
+  return { title: student ? `Edit — ${student.full_name} | CBS Admin` : "Edit Student Profile" };
 }
 
 export default async function EditStudentPage({ params }: Props) {
@@ -53,7 +53,7 @@ export default async function EditStudentPage({ params }: Props) {
           <ArrowLeft size={18} />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Edit Scholar Profile</h1>
+          <h1 className="text-2xl font-bold text-white tracking-tight">Edit Student Profile</h1>
           <p className="text-xs text-white/50 mt-0.5">
             Editing <strong className="text-white/80">{student.full_name}</strong> · Batch 2026–2028 (Centre for Budget Studies)
           </p>

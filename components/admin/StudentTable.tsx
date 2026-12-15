@@ -121,7 +121,7 @@ export function StudentTable({ students }: StudentTableProps) {
             <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
             <input
               type="search"
-              placeholder="Search scholars by name…"
+              placeholder="Search students by name…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="input-site pl-10 text-xs py-2.5"
@@ -179,7 +179,7 @@ export function StudentTable({ students }: StudentTableProps) {
             <thead>
               <tr className="border-b border-white/8 bg-white/4">
                 <th className="text-left px-5 py-3.5 text-xs font-semibold text-white/50 uppercase tracking-wider">
-                  Scholar (1:1 Photo &amp; Name)
+                  Student (1:1 Photo &amp; Name)
                 </th>
                 <th className="text-left px-5 py-3.5 text-xs font-semibold text-white/50 uppercase tracking-wider hidden md:table-cell">
                   Specialisation / Interests
@@ -200,7 +200,7 @@ export function StudentTable({ students }: StudentTableProps) {
                 <tr>
                   <td colSpan={5} className="text-center py-16 text-white/40 text-xs">
                     {search || filterStatus !== "all"
-                      ? "No scholars match the search or filter criteria."
+                      ? "No students match the search or filter criteria."
                       : "No student records found in the database. Click 'Add Student' above to create one."}
                   </td>
                 </tr>
@@ -209,7 +209,7 @@ export function StudentTable({ students }: StudentTableProps) {
                   const photoUrl = getStorageUrl("student-photos", student.photo_path);
                   return (
                     <tr key={student.id} className="hover:bg-white/4 transition-colors">
-                      {/* Scholar Info with Square 1:1 Thumbnail */}
+                      {/* Student Info with Square 1:1 Thumbnail */}
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3.5">
                           {/* 1:1 Square Thumbnail */}
@@ -307,7 +307,7 @@ export function StudentTable({ students }: StudentTableProps) {
 
       <div className="flex items-center justify-between text-xs text-white/40 px-1 pt-1">
         <span>
-          Showing {filtered.length} of {students.length} scholars
+          Showing {filtered.length} of {students.length} students
         </span>
         <span className="font-mono">Centre for Budget Studies • Batch 2026–2028</span>
       </div>

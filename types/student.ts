@@ -1,4 +1,4 @@
-// CBS Collective — Student type definitions
+// CBS CUSAT — Student type definitions
 
 export interface Student {
   id: string;

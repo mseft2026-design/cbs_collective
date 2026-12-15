@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!student) return { title: "Student Not Found" };
 
   return {
-    title: `${student.full_name} — Academic Batch 2026–2028 | CBS Collective`,
+    title: `${student.full_name} — Academic Batch 2026–2028 | CBS CUSAT`,
     description:
       student.introduction ||
       `Profile of ${student.full_name}, Centre for Budget Studies, CUSAT.`,
@@ -67,19 +67,19 @@ export default async function StudentProfilePage({ params }: Props) {
   const interests = student.interests ?? [];
 
   return (
-    <div className="min-h-screen bg-[#070a10] pt-28 pb-20 selection:bg-[var(--site-accent)] selection:text-[#090d16]">
+    <div className="min-h-screen bg-[var(--site-bg)] pt-28 pb-20 transition-colors duration-300">
       <div className="container-site max-w-4xl mx-auto">
         <Link
           href="/#our-batch"
-          className="inline-flex items-center gap-2 text-white/50 hover:text-white text-xs font-semibold transition-colors mb-8 px-3 py-1.5 rounded-lg hover:bg-white/5"
+          className="inline-flex items-center gap-2 text-[var(--site-text-muted)] hover:text-[var(--site-accent)] text-xs font-semibold transition-colors mb-8 px-3 py-1.5 rounded-lg hover:bg-[var(--site-surface-hover)]"
         >
           <ArrowLeft size={14} />
           <span>Back to Our Batch</span>
         </Link>
 
-        <div className="glass-card overflow-hidden md:flex border-white/10 shadow-2xl items-stretch">
+        <div className="glass-card overflow-hidden md:flex border-[var(--site-border)] shadow-xl items-stretch bg-[var(--site-surface)]">
           {/* Portrait — Locked 1:1 Aspect Square with Skeleton Fallback */}
-          <div className="relative w-full aspect-square md:w-80 md:h-80 lg:w-96 lg:h-96 shrink-0 bg-[#0a0f1d] overflow-hidden">
+          <div className="relative w-full aspect-square md:w-80 md:h-80 lg:w-96 lg:h-96 shrink-0 bg-[var(--site-bg-alt)] overflow-hidden">
             {student.photo_url ? (
               <>
                 <div className="absolute inset-0 skeleton-shimmer z-0" />
@@ -93,13 +93,13 @@ export default async function StudentProfilePage({ params }: Props) {
                 />
               </>
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#121a2d] to-[#0a0f1d]">
-                <div className="w-24 h-24 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
-                  <User size={48} className="text-white/20" />
+              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[var(--site-surface)] to-[var(--site-bg-alt)]">
+                <div className="w-24 h-24 rounded-full bg-[var(--site-surface-hover)] border border-[var(--site-border)] flex items-center justify-center">
+                  <User size={48} className="text-[var(--site-text-subtle)]" />
                 </div>
               </div>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090d16] via-transparent to-transparent opacity-60 md:hidden z-10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--site-surface)]/80 via-transparent to-transparent opacity-60 md:hidden z-10" />
           </div>
 
           {/* Profile Details */}
@@ -107,16 +107,8 @@ export default async function StudentProfilePage({ params }: Props) {
             <div>
               <div className="flex items-center justify-between gap-4 mb-3">
                 <span className="section-label">Academic Batch 2026–2028</span>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-[#0c1222] border border-[#d4af37]/30 shadow-md">
-                  <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#d4af37]">
-                    Scholar Index
-                  </span>
-                  <span className="font-extrabold text-white">
-                    {String(student.display_order || 1).padStart(2, "0")}
-                  </span>
-                </div>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--site-text)] tracking-tight mb-4">
                 {student.full_name}
               </h1>
 
@@ -125,7 +117,7 @@ export default async function StudentProfilePage({ params }: Props) {
                   {interests.map((interest, i) => (
                     <span
                       key={i}
-                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 border border-white/8 text-white/80"
+                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--site-surface-hover)] border border-[var(--site-border)] text-[var(--site-text-muted)]"
                     >
                       {interest}
                     </span>
@@ -135,17 +127,17 @@ export default async function StudentProfilePage({ params }: Props) {
 
               {student.introduction && (
                 <div className="space-y-3 mb-8">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-white/40">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[var(--site-text-subtle)]">
                     Biography &amp; Focus
                   </span>
-                  <p className="text-sm text-white/70 leading-relaxed font-normal">
+                  <p className="text-sm text-[var(--site-text-muted)] leading-relaxed font-normal">
                     {student.introduction}
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-white/8">
+            <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-[var(--site-border)]">
               {student.linkedin_url && (
                 <a
                   href={student.linkedin_url}

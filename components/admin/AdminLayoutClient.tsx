@@ -32,7 +32,6 @@ const navItems = [
   { href: "/admin/builder", label: "Website Builder", icon: Layers, exact: false },
   { href: "/admin/students", label: "Students & Batch", icon: Users, exact: false },
   { href: "/admin/content", label: "Visual CMS", icon: FileEdit, exact: false },
-  { href: "/admin/settings", label: "Appearance & Theme", icon: Palette, exact: false },
 ];
 
 export function AdminLayoutClient({ userEmail, children }: AdminLayoutClientProps) {
@@ -71,7 +70,7 @@ export function AdminLayoutClient({ userEmail, children }: AdminLayoutClientProp
             />
           </div>
           <div>
-            <div className="font-bold text-sm text-white tracking-tight">CBS Collective</div>
+            <div className="font-bold text-sm text-white tracking-tight">CBS CUSAT</div>
             <div className="flex items-center gap-1.5 text-[10px] text-[var(--site-accent)] uppercase tracking-wider font-semibold">
               <ShieldCheck size={11} /> Admin Suite
             </div>

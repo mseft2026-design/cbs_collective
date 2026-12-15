@@ -1,6 +1,8 @@
 export type SectionKey =
+  | "header"
   | "hero"
   | "about"
+  | "cusat"
   | "vision_mission"
   | "achievements"
   | "programme"
@@ -9,6 +11,26 @@ export type SectionKey =
   | "faculty"
   | "announcements"
   | "footer";
+
+export interface HeaderNavLink {
+  id: string;
+  label: string;
+  href: string;
+  sectionId: string;
+  visible: boolean;
+  order: number;
+}
+
+export interface HeaderContent {
+  logoUrl: string;
+  brandTitle: string;
+  brandSubtitle: string;
+  navLinks: HeaderNavLink[];
+  ctaText: string;
+  ctaUrl: string;
+  ctaVisible: boolean;
+  showAdminLink: boolean;
+}
 
 export interface HeroContent {
   badge: string;
@@ -28,7 +50,13 @@ export interface AboutContent {
   badge: string;
   title: string;
   description: string;
+  mandateTitle?: string;
   paragraphs: string[];
+  charterQuote?: string;
+  charterAttribution?: string;
+  cohortTitle?: string;
+  cohortDescription?: string;
+  cohortBtnText?: string;
   stats: Array<{ label: string; value: string; helper?: string }>;
 }
 
@@ -122,14 +150,81 @@ export interface AnnouncementContent {
   linkUrl?: string;
 }
 
+export interface CusatStatCard {
+  id: string;
+  value: string;
+  title: string;
+  description: string;
+  icon?: string;
+  visible: boolean;
+  order: number;
+}
+
+export interface CusatResearchCard {
+  visible: boolean;
+  title: string;
+  description: string;
+  tags: string[];
+}
+
+export interface CusatRecruiterCard {
+  visible: boolean;
+  title: string;
+  description: string;
+  btnText: string;
+  btnUrl: string;
+  btnVisible: boolean;
+  extLabel: string;
+  extUrl: string;
+  extVisible: boolean;
+}
+
+export interface CusatContent {
+  title: string;
+  description: string;
+  logoUrl?: string;
+  statsOrder?: "before_cards" | "after_cards";
+  statsCards: CusatStatCard[];
+  researchCard: CusatResearchCard;
+  recruiterCard: CusatRecruiterCard;
+}
+
+export interface FooterLinkItem {
+  id: string;
+  label: string;
+  href: string;
+  visible: boolean;
+  order: number;
+}
+
 export interface FooterContent {
+  logoUrl?: string;
+  brandTitle?: string;
+  brandSubtitle?: string;
+  description?: string;
   name: string;
   university: string;
   tagline: string;
   address: string;
   email: string;
   phone: string;
+  exploreHeading?: string;
+  exploreLinks?: FooterLinkItem[];
+  portalsHeading?: string;
+  cbsWebsiteUrl?: string;
+  cbsWebsiteLabel?: string;
+  cbsWebsiteVisible?: boolean;
+  cusatPortalUrl?: string;
+  cusatPortalLabel?: string;
+  cusatPortalVisible?: boolean;
+  programmeCardTitle?: string;
+  programmeCardDescription?: string;
+  programmeCardVisible?: boolean;
+  adminLinkLabel?: string;
+  adminLinkVisible?: boolean;
   copyrightYear: string;
+  copyrightText?: string;
+  bottomBadge?: string;
   socialLinks: {
     linkedin?: string;
     website?: string;
@@ -138,8 +233,10 @@ export interface FooterContent {
 }
 
 export type SectionContentMap = {
+  header: HeaderContent;
   hero: HeroContent;
   about: AboutContent;
+  cusat: CusatContent;
   vision_mission: VisionMissionContent;
   achievements: AchievementsContent;
   programme: ProgrammeContent;

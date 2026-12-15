@@ -28,14 +28,14 @@
       "content": {
         "eyebrow": "CENTRE FOR BUDGET STUDIES · CUSAT",
         "title": "Pioneering Budget Studies & Fiscal Governance",
-        "titleHighlight": "CBS Collective · Batch 2026–2028",
+        "titleHighlight": "CBS CUSAT · Batch 2026–2028",
         "description": "The Centre for Budget Studies (CBS), established in 2012 by Cochin University of Science and Technology (CUSAT), is a pioneering institution dedicated to studying budgetary processes, fiscal management and their implications for governance in India.",
         "primaryBtnText": "Meet Our Interns",
         "primaryBtnLink": "#our-batch",
         "secondaryBtnText": "Discover CBS",
         "secondaryBtnLink": "/about",
         "batchLabel": "Batch 2026–2028",
-        "enrolledCount": "26 Enrolled Scholars",
+        "enrolledCount": "26 Enrolled Students",
         "location": "Kalamassery, Kochi"
       }
     },
@@ -59,7 +59,7 @@
       },
       "content": {
         "stat1Value": "26",
-        "stat1Label": "Scholars",
+        "stat1Label": "Students",
         "stat1Desc": "Academic Batch 2026–2028 enrolled in the flagship M.Sc. programme.",
         "stat2Value": "NIRF 32",
         "stat2Label": "University Category",
@@ -118,7 +118,6 @@
         "mobileStackReverse": false
       },
       "content": {
-        "eyebrow": "Parent University Heritage",
         "title": "Cochin University of Science and Technology",
         "description": "Reconstituted in February 1986 to promote graduate and postgraduate studies and advanced research across applied sciences, technology, industry, commerce, management, and social sciences.",
         "statRank1": "32nd",
@@ -155,7 +154,7 @@
         "degreeName": "M.Sc. Budget Studies",
         "description": "Through its flagship M.Sc. programme, the Centre provides advanced training in quantitative analysis, econometrics and financial technology, emphasizing research excellence and community engagement.",
         "duration": "2 Years (4 Semesters)",
-        "intake": "26 Enrolled Scholars",
+        "intake": "26 Enrolled Students",
         "eligibility": "Bachelor's degree with university entrance qualification in Quantitative Economics, Mathematics, Commerce, or allied disciplines."
       }
     },
@@ -259,7 +258,7 @@
     {
       "id": "sec-students",
       "type": "students",
-      "title": "Our Batch (26 Scholars Directory)",
+      "title": "Our Batch (26 Students Directory)",
       "order": 9,
       "isHidden": false,
       "isDeleted": false,
@@ -278,7 +277,7 @@
       "content": {
         "eyebrow": "Academic Batch 2026–2028",
         "title": "Our Batch",
-        "description": "Meet all 26 scholars in Academic Batch 2026–2028 at the Centre for Budget Studies. Browse specialisations, backgrounds, and access verified CVs."
+        "description": "Meet all 26 students in Academic Batch 2026–2028 at the Centre for Budget Studies. Browse specialisations, backgrounds, and access verified CVs."
       }
     }
   ],

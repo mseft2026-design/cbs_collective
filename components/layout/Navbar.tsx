@@ -8,14 +8,16 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, Shield, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EASINGS, SPRINGS } from "@/lib/motion";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import type { HeaderContent, HeaderNavLink } from "@/types/cms";
 
-const NAV_LINKS = [
-  { href: "/", label: "Home", id: "" },
-  { href: "/about", label: "About CBS", id: "about" },
-  { href: "/#cusat", label: "About CUSAT", id: "cusat" },
-  { href: "/#programme", label: "Programme", id: "programme" },
-  { href: "/#faculty", label: "Faculty & Leadership", id: "faculty" },
-  { href: "/#our-batch", label: "Our Batch", id: "our-batch" },
+const DEFAULT_NAV_LINKS: HeaderNavLink[] = [
+  { id: "nav-home", label: "Home", href: "/", sectionId: "", visible: true, order: 1 },
+  { id: "nav-about", label: "About CBS", href: "/about", sectionId: "about", visible: true, order: 2 },
+  { id: "nav-cusat", label: "About CUSAT", href: "/#cusat", sectionId: "cusat", visible: true, order: 3 },
+  { id: "nav-programme", label: "Programme", href: "/#programme", sectionId: "programme", visible: true, order: 4 },
+  { id: "nav-faculty", label: "Faculty & Leadership", href: "/#faculty", sectionId: "faculty", visible: true, order: 5 },
+  { id: "nav-batch", label: "Our Batch", href: "/#our-batch", sectionId: "our-batch", visible: true, order: 6 },
 ];
 
 // Mobile menu overlay variants
@@ -46,7 +48,7 @@ const mobileContainerVariants = {
   exit: { transition: { staggerChildren: 0.02 } },
 };
 
-export function Navbar() {
+export function Navbar({ header }: { header?: HeaderContent }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -54,15 +56,26 @@ export function Navbar() {
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
 
+  const logoUrl = header?.logoUrl || "/images/cbs-logo.png";
+  const brandTitle = header?.brandTitle || "CBS CUSAT";
+  const brandSubtitle = header?.brandSubtitle || "Academic Batch 2026–2028 · CUSAT";
+  const navLinks = (header?.navLinks?.length ? header.navLinks : DEFAULT_NAV_LINKS)
+    .filter((l) => l.visible !== false)
+    .slice()
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  const ctaText = header?.ctaText || "Meet Students";
+  const ctaUrl = header?.ctaUrl || "/#our-batch";
+  const ctaVisible = header?.ctaVisible !== false;
+  const showAdminLink = header?.showAdminLink !== false;
+
   // Scroll detection: header morph + progress bar
   useEffect(() => {
     function handleScroll() {
       const sy = window.scrollY;
-      setScrolled(sy > 24);
+      setScrolled(sy > 20);
       if (sy < 200 && pathname === "/") {
         setActiveSection("");
       }
-      // Scroll progress for the thin bar
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(docH > 0 ? sy / docH : 0);
     }
@@ -106,7 +119,7 @@ export function Navbar() {
     return () => observers.forEach((obs) => obs.disconnect());
   }, [pathname]);
 
-  // Initial hash scroll handling (e.g. user loaded /#faculty directly)
+  // Initial hash scroll handling
   useEffect(() => {
     if (pathname === "/" && typeof window !== "undefined" && window.location.hash) {
       const id = window.location.hash.replace("#", "");
@@ -163,15 +176,15 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         scrolled
-          ? "bg-[#070a13]/97 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_32px_rgba(0,0,0,0.5)] py-3"
-          : "bg-[#070a13]/60 backdrop-blur-md border-b border-white/5 py-5"
+          ? "bg-[var(--site-header-bg)] backdrop-blur-2xl border-b border-[var(--site-header-border)] shadow-md py-2.5"
+          : "bg-[var(--site-header-bg)]/80 backdrop-blur-md border-b border-[var(--site-border)] py-4"
       )}
     >
       {/* Scroll-progress hairline */}
       <motion.div
-        className="absolute bottom-0 left-0 h-[1.5px] bg-gradient-to-r from-[#d4af37]/80 via-[#d4af37] to-[#a81d34]/60 origin-left"
+        className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[var(--site-accent)] via-[var(--site-highlight)] to-[var(--site-accent)] origin-left"
         style={{ scaleX: scrollProgress, transformOrigin: "left" }}
         transition={{ duration: 0.05 }}
       />
@@ -188,16 +201,16 @@ export function Navbar() {
               }
             }}
             className="flex items-center gap-3 group shrink-0 focus-visible:outline-2 focus-visible:outline-[var(--site-accent)]"
-            aria-label="CBS Collective Homepage"
+            aria-label="CBS CUSAT Homepage"
           >
             <motion.div
-              className="relative w-10 h-10 rounded-xl overflow-hidden shadow-md shrink-0 flex items-center justify-center p-0.5"
+              className="relative w-10 h-10 shrink-0 flex items-center justify-center"
               whileHover={shouldReduceMotion ? {} : { scale: 1.05 }}
               transition={SPRINGS.card}
             >
               <Image
-                src="/images/cbs-logo.png"
-                alt="CBS Logo"
+                src={logoUrl}
+                alt={`${brandTitle} Logo`}
                 width={40}
                 height={40}
                 className="w-full h-full object-contain"
@@ -206,37 +219,39 @@ export function Navbar() {
             </motion.div>
 
             <div className="flex flex-col">
-              <span className="font-extrabold text-base sm:text-lg text-white tracking-tight leading-none group-hover:text-[var(--site-accent)] transition-colors duration-300">
-                CBS Collective
+              <span className="font-extrabold text-base sm:text-lg text-[var(--site-text)] tracking-tight leading-none group-hover:text-[var(--site-accent)] transition-colors duration-300">
+                {brandTitle}
               </span>
-              <span className="text-[10px] sm:text-[11px] font-semibold text-[#d4af37] tracking-widest uppercase mt-1 leading-none">
-                Academic Batch 2026–2028 · CUSAT
-              </span>
+              {brandSubtitle && (
+                <span className="text-[10px] sm:text-[11px] font-semibold text-[var(--site-accent)] tracking-widest uppercase mt-1 leading-none">
+                  {brandSubtitle}
+                </span>
+              )}
             </div>
           </Link>
 
           {/* ── CENTRE: Desktop Navigation with Gliding Active Pill ─────── */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex items-center space-x-1 bg-white/[0.03] p-1 rounded-xl border border-white/6"
+            className="hidden lg:flex items-center space-x-1 bg-[var(--site-surface)] p-1 rounded-xl border border-[var(--site-border)]"
           >
-            {NAV_LINKS.map((link) => {
+            {navLinks.map((link) => {
               const isHome = link.href === "/";
               const isAbout = link.href === "/about";
               const isCurrent = isAbout
                 ? pathname === "/about"
                 : isHome
                 ? pathname === "/" && !activeSection
-                : pathname === "/" && activeSection === link.id;
+                : pathname === "/" && activeSection === link.sectionId;
 
               return (
                 <Link
-                  key={link.href}
+                  key={link.id || link.href}
                   href={link.href}
                   onClick={(e) => {
                     if (link.href.startsWith("/#") && pathname === "/") {
                       e.preventDefault();
-                      scrollToSection(link.id);
+                      scrollToSection(link.sectionId);
                     } else if (isHome && pathname === "/") {
                       e.preventDefault();
                       scrollToSection("");
@@ -245,22 +260,16 @@ export function Navbar() {
                   className={cn(
                     "relative px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[var(--site-accent)]",
                     isCurrent
-                      ? "text-white"
-                      : "text-white/55 hover:text-white"
+                      ? "text-[var(--site-text)]"
+                      : "text-[var(--site-text-muted)] hover:text-[var(--site-text)]"
                   )}
                 >
-                  {/* Gliding spring-animated active pill */}
+                  {/* Gliding active pill */}
                   {isCurrent && (
                     <motion.div
                       layoutId="navPill"
-                      className="absolute inset-0 bg-white/[0.09] rounded-lg border border-white/12 -z-10"
+                      className="absolute inset-0 bg-[var(--site-surface-hover)] rounded-lg border border-[var(--site-border)] -z-10 shadow-xs"
                       transition={{ type: "spring", stiffness: 420, damping: 38 }}
-                    />
-                  )}
-                  {/* Hover background */}
-                  {!isCurrent && (
-                    <motion.div
-                      className="absolute inset-0 rounded-lg bg-white/0 hover:bg-white/4 -z-10 transition-colors duration-200"
                     />
                   )}
                   <span>{link.label}</span>
@@ -269,53 +278,61 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* ── RIGHT: Desktop CTAs ──────────────────────────────── */}
+          {/* ── RIGHT: Desktop CTAs + Theme Switcher ──────────────── */}
           <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <motion.div whileHover={shouldReduceMotion ? {} : { y: -1 }} transition={{ duration: 0.2 }}>
+            {/* Functional Theme Switcher Toggle */}
+            <ThemeToggle />
+
+            {ctaVisible && (
               <Link
-                href="/#our-batch"
+                href={ctaUrl}
                 onClick={(e) => {
-                  if (pathname === "/") {
+                  if (ctaUrl.startsWith("/#") && pathname === "/") {
                     e.preventDefault();
-                    scrollToSection("our-batch");
+                    scrollToSection(ctaUrl.replace("/#", ""));
                   }
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[#070a13] bg-[var(--site-accent)] hover:bg-[#e2c168] transition-all duration-200 shadow-lg shadow-[#d4af37]/20 hover:shadow-xl hover:shadow-[#d4af37]/35 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-[var(--site-btn-primary-text)] bg-[var(--site-btn-primary-bg)] hover:opacity-90 transition-opacity duration-200"
               >
-                <span>Meet Interns</span>
+                <span>{ctaText}</span>
                 <ArrowUpRight size={13} className="stroke-[2.5]" />
               </Link>
-            </motion.div>
+            )}
 
-            <Link
-              href="/admin"
-              prefetch={false}
-              className="p-2.5 rounded-lg text-white/40 hover:text-[var(--site-accent)] hover:bg-white/5 transition-colors border border-transparent hover:border-white/10"
-              title="Administrator Console"
-              aria-label="Administrator Console"
-            >
-              <Shield size={16} />
-            </Link>
+            {showAdminLink && (
+              <Link
+                href="/admin"
+                prefetch={false}
+                className="p-2.5 rounded-lg text-[var(--site-text-muted)] hover:text-[var(--site-accent)] hover:bg-[var(--site-surface-hover)] transition-colors border border-[var(--site-border)]"
+                title="Administrator Console"
+                aria-label="Administrator Console"
+              >
+                <Shield size={16} />
+              </Link>
+            )}
           </div>
 
-          {/* ── MOBILE: Hamburger ───────────────────────────────── */}
+          {/* ── MOBILE: Theme Switcher & Hamburger ───────────────── */}
           <div className="flex items-center gap-2 lg:hidden">
-            <Link
-              href="/#our-batch"
-              onClick={(e) => {
-                if (pathname === "/") {
-                  e.preventDefault();
-                  scrollToSection("our-batch");
-                }
-              }}
-              className="text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-md text-[#070a13] bg-[var(--site-accent)]"
-            >
-              Interns
-            </Link>
+            <ThemeToggle />
+            {ctaVisible && (
+              <Link
+                href={ctaUrl}
+                onClick={(e) => {
+                  if (ctaUrl.startsWith("/#") && pathname === "/") {
+                    e.preventDefault();
+                    scrollToSection(ctaUrl.replace("/#", ""));
+                  }
+                }}
+                className="text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-md text-[var(--site-btn-primary-text)] bg-[var(--site-btn-primary-bg)]"
+              >
+                {ctaText}
+              </Link>
+            )}
             <motion.button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--site-accent)]"
+              className="p-2 rounded-lg text-[var(--site-text)] hover:bg-[var(--site-surface-hover)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--site-accent)] border border-[var(--site-border)]"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle menu"
               whileTap={{ scale: 0.9 }}
@@ -329,7 +346,7 @@ export function Navbar() {
                     exit={{ rotate: 90, opacity: 0 }}
                     transition={{ duration: 0.18 }}
                   >
-                    <X size={22} />
+                    <X size={20} />
                   </motion.span>
                 ) : (
                   <motion.span
@@ -339,7 +356,7 @@ export function Navbar() {
                     exit={{ rotate: 90, opacity: 0 }}
                     transition={{ duration: 0.18 }}
                   >
-                    <Menu size={22} />
+                    <Menu size={20} />
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -357,7 +374,7 @@ export function Navbar() {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="lg:hidden fixed inset-x-0 top-[calc(100%)] max-h-[calc(100vh-60px)] overflow-y-auto no-scrollbar bg-[#070a13]/99 backdrop-blur-2xl border-b border-white/10 shadow-2xl"
+            className="lg:hidden fixed inset-x-0 top-[calc(100%)] max-h-[calc(100vh-60px)] overflow-y-auto no-scrollbar bg-[var(--site-header-bg)] backdrop-blur-2xl border-b border-[var(--site-border)] shadow-2xl"
             id="mobile-nav"
           >
             <motion.div
@@ -367,28 +384,40 @@ export function Navbar() {
               animate="visible"
               exit="exit"
             >
+              {/* Theme Mode Toggle in Drawer */}
+              <motion.div
+                variants={mobileItemVariants}
+                className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--site-surface)] border border-[var(--site-border)]"
+              >
+                <div>
+                  <div className="text-xs font-bold text-[var(--site-text)]">Appearance</div>
+                  <div className="text-[11px] text-[var(--site-text-muted)]">Switch between Light &amp; Dark theme</div>
+                </div>
+                <ThemeToggle showLabel />
+              </motion.div>
+
               {/* Primary Pages */}
               <div className="space-y-1">
-                <div className="px-3 pb-1 text-[10px] uppercase font-bold tracking-wider text-white/30">
+                <div className="px-3 pb-1 text-[10px] uppercase font-bold tracking-wider text-[var(--site-text-muted)]">
                   Navigation
                 </div>
-                {NAV_LINKS.map((link, idx) => {
+                {navLinks.map((link, idx) => {
                   const isHome = link.href === "/";
                   const isAbout = link.href === "/about";
                   const isCurrent = isAbout
                     ? pathname === "/about"
                     : isHome
                     ? pathname === "/" && !activeSection
-                    : pathname === "/" && activeSection === link.id;
+                    : pathname === "/" && activeSection === link.sectionId;
 
                   return (
-                    <motion.div key={link.href} variants={mobileItemVariants}>
+                    <motion.div key={link.id || link.href} variants={mobileItemVariants}>
                       <Link
                         href={link.href}
                         onClick={(e) => {
                           if (link.href.startsWith("/#") && pathname === "/") {
                             e.preventDefault();
-                            scrollToSection(link.id);
+                            scrollToSection(link.sectionId);
                           } else if (isHome && pathname === "/") {
                             e.preventDefault();
                             scrollToSection("");
@@ -399,12 +428,12 @@ export function Navbar() {
                         className={cn(
                           "flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors",
                           isCurrent
-                            ? "text-[#d4af37] bg-[#d4af37]/8 border border-[#d4af37]/20"
-                            : "text-white/80 hover:text-white hover:bg-white/5"
+                            ? "text-[var(--site-accent)] bg-[var(--site-surface-hover)] border border-[var(--site-border)]"
+                            : "text-[var(--site-text-muted)] hover:text-[var(--site-text)] hover:bg-[var(--site-surface)]"
                         )}
                       >
                         <span>{link.label}</span>
-                        <span className="text-white/20 text-xs font-mono">0{idx + 1}</span>
+                        <span className="text-[var(--site-text-subtle)] text-xs font-mono">0{idx + 1}</span>
                       </Link>
                     </motion.div>
                   );
@@ -414,32 +443,36 @@ export function Navbar() {
               {/* Action Buttons */}
               <motion.div
                 variants={mobileItemVariants}
-                className="pt-4 border-t border-white/8 flex flex-col gap-2.5"
+                className="pt-4 border-t border-[var(--site-border)] flex flex-col gap-2.5"
               >
-                <Link
-                  href="/#our-batch"
-                  onClick={(e) => {
-                    if (pathname === "/") {
-                      e.preventDefault();
-                      scrollToSection("our-batch");
-                    } else {
-                      setMobileMenuOpen(false);
-                    }
-                  }}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-[#070a13] bg-[var(--site-accent)] shadow-md"
-                >
-                  <span>Meet Interns</span>
-                  <ArrowUpRight size={14} />
-                </Link>
+                {ctaVisible && (
+                  <Link
+                    href={ctaUrl}
+                    onClick={(e) => {
+                      if (ctaUrl.startsWith("/#") && pathname === "/") {
+                        e.preventDefault();
+                        scrollToSection(ctaUrl.replace("/#", ""));
+                      } else {
+                        setMobileMenuOpen(false);
+                      }
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-[var(--site-btn-primary-text)] bg-[var(--site-btn-primary-bg)]"
+                  >
+                    <span>{ctaText}</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                )}
 
-                <Link
-                  href="/admin"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 text-xs font-medium text-white/45 hover:text-white py-2.5 rounded-xl hover:bg-white/5 transition-colors"
-                >
-                  <Shield size={14} />
-                  <span>Admin Dashboard Portal</span>
-                </Link>
+                {showAdminLink && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex items-center justify-center gap-2 text-xs font-medium text-[var(--site-text-muted)] hover:text-[var(--site-text)] py-2.5 rounded-xl hover:bg-[var(--site-surface)] transition-colors border border-[var(--site-border)]"
+                  >
+                    <Shield size={14} />
+                    <span>Admin Dashboard Portal</span>
+                  </Link>
+                )}
               </motion.div>
             </motion.div>
           </motion.div>

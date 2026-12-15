@@ -582,7 +582,7 @@ export function ThemeStudio({ initialTheme }: ThemeStudioProps) {
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-semibold" style={{ color: theme.colors.text }}>
-                    Scholar Spotlight Card
+                    Student Spotlight Card
                   </span>
                   <span
                     className="text-[10px] px-2 py-0.5 rounded-full font-bold"

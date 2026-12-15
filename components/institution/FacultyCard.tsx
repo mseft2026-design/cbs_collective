@@ -7,20 +7,13 @@ interface FacultyCardProps {
 }
 
 export function FacultyCard({ member }: FacultyCardProps) {
-  // Determine role pill label
-  const roleBadge = member.id === "faculty-junaid-bushiri" 
-    ? "University Leadership" 
-    : member.id === "faculty-santhosh-kumar-pk"
-    ? "Centre Director"
-    : "Faculty Mentor";
-
   return (
-    <div className="group relative bg-[#0c1222] border border-white/10 rounded-2xl overflow-hidden hover:scale-[1.025] hover:border-[#d4af37]/50 hover:shadow-[0_24px_50px_rgba(0,0,0,0.85),0_0_25px_rgba(212,175,55,0.15)] transition-all duration-500 flex flex-col h-full">
-      {/* Top ambient highlight on hover */}
-      <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20" />
+    <div className="group relative bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl overflow-hidden hover:scale-[1.02] hover:border-[var(--site-accent)]/50 hover:shadow-lg transition-all duration-500 flex flex-col h-full shadow-sm">
+      {/* Top accent hairline on hover */}
+      <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--site-accent)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20" />
 
       {/* 4:5 Portrait Container with natural framing and zero cut-off */}
-      <div className="relative aspect-[4/5] w-full bg-[#0a0f1d] overflow-hidden">
+      <div className="relative aspect-[4/5] w-full bg-[var(--site-bg-alt)] overflow-hidden shrink-0">
         {member.photo ? (
           <Image
             src={member.photo}
@@ -31,32 +24,27 @@ export function FacultyCard({ member }: FacultyCardProps) {
             priority={false}
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0c1222] to-[#141d33]">
-            <div className="text-white/20 text-6xl font-serif font-bold select-none">
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[var(--site-surface)] to-[var(--site-bg-alt)]">
+            <div className="text-[var(--site-text-subtle)] text-6xl font-bold select-none">
               {member.name.charAt(0)}
             </div>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c1222] via-transparent to-transparent opacity-70 pointer-events-none group-hover:opacity-50 transition-opacity duration-500" />
-        
-        {/* Academic Role Badge */}
-        <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/12 text-[10px] font-semibold text-[#d4af37] tracking-wider uppercase shadow-md">
-          {roleBadge}
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--site-surface)]/70 via-transparent to-transparent opacity-60 pointer-events-none group-hover:opacity-40 transition-opacity duration-500" />
       </div>
 
       {/* Profile Information */}
-      <div className="p-6 flex flex-col flex-grow justify-between space-y-3 bg-gradient-to-b from-[#0c1222] to-[#090d16]">
+      <div className="p-6 flex flex-col flex-grow justify-between space-y-3 bg-[var(--site-surface)]">
         <div>
-          <h3 className="font-serif text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#d4af37] transition-colors duration-300">
+          <h3 className="text-lg font-bold text-[var(--site-text)] tracking-tight leading-snug group-hover:text-[var(--site-accent)] transition-colors duration-300">
             {member.name}
           </h3>
-          <p className="text-xs font-semibold text-[#d4af37] tracking-wide mt-1">
+          <p className="text-xs font-semibold text-[var(--site-accent)] tracking-wide mt-1">
             {member.title}
           </p>
           {member.department && (
-            <p className="text-xs text-white/60 font-medium flex items-center gap-1.5 mt-2">
-              <Building2 className="w-3.5 h-3.5 text-white/40 shrink-0" />
+            <p className="text-xs text-[var(--site-text-muted)] font-medium flex items-center gap-1.5 mt-2">
+              <Building2 className="w-3.5 h-3.5 text-[var(--site-text-subtle)] shrink-0" />
               <span>{member.department}</span>
             </p>
           )}

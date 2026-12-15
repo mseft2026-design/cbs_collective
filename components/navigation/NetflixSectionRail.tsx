@@ -37,7 +37,7 @@ const TYPE_TO_LABEL: Record<string, { label: string; shortLabel: string }> = {
   curriculum:     { label: "Curriculum",            shortLabel: "Curriculum" },
   programme:      { label: "M.Sc. Programme",       shortLabel: "Programme"  },
   faculty:        { label: "Faculty & Leadership",  shortLabel: "Faculty"    },
-  students:       { label: "2026–2028 Scholars",    shortLabel: "Scholars"   },
+  students:       { label: "2026–2028 Students",    shortLabel: "Students"   },
   milestones:     { label: "Milestones",            shortLabel: "Milestones" },
   research:       { label: "Research",             shortLabel: "Research"   },
 };
@@ -151,10 +151,10 @@ export function NetflixSectionRail({ sections }: NetflixSectionRailProps) {
           <button
             type="button"
             onClick={() => setIsDocked(false)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#070a13]/95 backdrop-blur-xl border border-[#d4af37]/40 text-[#d4af37] text-xs font-bold uppercase tracking-wider shadow-2xl shadow-black/80 hover:bg-[#d4af37] hover:text-[#070a13] transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--site-surface)] backdrop-blur-xl border border-[var(--site-border)] text-[var(--site-accent)] text-xs font-bold uppercase tracking-wider shadow-xl hover:bg-[var(--site-accent)] hover:text-[var(--site-btn-primary-text)] transition-all"
           >
             <Layers size={13} />
-            <span>Show Chapters</span>
+            <span>Sections</span>
             <Maximize2 size={12} />
           </button>
         </motion.div>
@@ -165,15 +165,15 @@ export function NetflixSectionRail({ sections }: NetflixSectionRailProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="sticky top-[68px] z-40 bg-[#070a13]/92 backdrop-blur-2xl border-y border-white/8 py-2.5 shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
+          className="sticky top-[68px] z-40 bg-[var(--site-header-bg)] backdrop-blur-2xl border-y border-[var(--site-border)] py-2.5 shadow-md"
           aria-label="Section Quick Navigator"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
             {/* Left Category Indicator */}
-            <div className="hidden sm:flex items-center gap-2 shrink-0 text-white/40 text-[11px] font-semibold tracking-wider uppercase">
-              <Layers size={13} className="text-[#d4af37]" />
-              <span>Chapters</span>
-              <ChevronRight size={12} className="text-white/20" />
+            <div className="hidden sm:flex items-center gap-2 shrink-0 text-[var(--site-text-subtle)] text-[11px] font-semibold tracking-wider uppercase">
+              <Layers size={13} className="text-[var(--site-accent)]" />
+              <span>Sections</span>
+              <ChevronRight size={12} className="text-[var(--site-text-subtle)]" />
             </div>
 
             {/* Horizontal Scroll Track with zero ugly scrollbars */}
@@ -191,15 +191,15 @@ export function NetflixSectionRail({ sections }: NetflixSectionRailProps) {
                     className={cn(
                       "relative shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 outline-none select-none",
                       isActive
-                        ? "text-[#070a13] font-bold shadow-md shadow-[#d4af37]/20"
-                        : "text-white/60 hover:text-white hover:bg-white/[0.05]"
+                        ? "text-[var(--site-btn-primary-text)] font-bold shadow-md"
+                        : "text-[var(--site-text-muted)] hover:text-[var(--site-text)] hover:bg-[var(--site-surface-hover)]"
                     )}
                   >
                     {/* Active Glowing Pill */}
                     {isActive && (
                       <motion.div
                         layoutId="activeRailPill"
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#edd685] via-[#d4af37] to-[#e5c158] -z-10 shadow-[0_0_15px_rgba(212,175,55,0.35)]"
+                        className="absolute inset-0 rounded-full bg-[var(--site-accent)] -z-10 shadow-sm"
                         transition={
                           shouldReduceMotion
                             ? { duration: 0 }
@@ -212,8 +212,8 @@ export function NetflixSectionRail({ sections }: NetflixSectionRailProps) {
                       className={cn(
                         "text-[10px] font-mono px-1 py-0.2 rounded transition-colors",
                         isActive
-                          ? "bg-black/20 text-[#070a13] font-bold"
-                          : "text-[#d4af37]/70"
+                          ? "bg-black/20 text-white font-bold"
+                          : "text-[var(--site-accent)] font-semibold"
                       )}
                     >
                       {sec.badge}
@@ -229,18 +229,18 @@ export function NetflixSectionRail({ sections }: NetflixSectionRailProps) {
               <button
                 type="button"
                 onClick={() => handleJump("our-batch")}
-                className="hidden md:flex text-[11px] font-bold tracking-wider uppercase text-[#d4af37] hover:text-white px-2.5 py-1 rounded-md bg-[#d4af37]/10 hover:bg-[#d4af37]/20 border border-[#d4af37]/30 transition-all items-center gap-1.5"
+                className="hidden md:flex text-[11px] font-bold tracking-wider uppercase text-[var(--site-accent)] hover:text-[var(--site-text)] px-2.5 py-1 rounded-md bg-[var(--site-surface)] border border-[var(--site-border)] transition-all items-center gap-1.5"
               >
                 <Sparkles size={11} />
-                <span>26 Scholars</span>
+                <span>26 Students</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsDocked(true)}
-                className="p-1 rounded-md text-white/40 hover:text-white hover:bg-white/10 transition-colors"
-                title="Minimize chapter navigation rail"
-                aria-label="Minimize chapter navigation rail"
+                className="p-1 rounded-md text-[var(--site-text-subtle)] hover:text-[var(--site-text)] hover:bg-[var(--site-surface-hover)] transition-colors"
+                title="Minimize section navigation rail"
+                aria-label="Minimize section navigation rail"
               >
                 <Minus size={14} />
               </button>

@@ -340,8 +340,10 @@ export async function saveSectionContent(
   const { saveLocalCmsContent } = await import("@/lib/local-settings");
   saveLocalCmsContent(sectionKey as any, content, status);
 
+  revalidatePath("/", "layout");
   revalidatePath("/");
   revalidatePath("/about");
+  revalidatePath("/students");
   revalidatePath(`/admin/content/${sectionKey}`);
   revalidatePath("/admin/content");
 

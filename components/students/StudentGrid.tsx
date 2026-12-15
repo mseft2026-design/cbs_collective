@@ -31,7 +31,7 @@ export function StudentGrid({ students }: StudentGridProps) {
         <div className="relative max-w-md w-full">
           <Search
             size={16}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--site-text-subtle)]"
             aria-hidden
           />
           <input
@@ -46,7 +46,7 @@ export function StudentGrid({ students }: StudentGridProps) {
           {query && (
             <button
               onClick={() => setQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--site-text-subtle)] hover:text-[var(--site-text)]"
               aria-label="Clear search"
             >
               <X size={14} />
@@ -54,10 +54,10 @@ export function StudentGrid({ students }: StudentGridProps) {
           )}
         </div>
 
-        <div className="text-xs text-white/50 flex items-center gap-2 shrink-0">
+        <div className="text-xs text-[var(--site-text-muted)] flex items-center gap-2 shrink-0">
           <span className="w-2 h-2 rounded-full bg-[var(--site-accent)]" />
           <span>
-            Showing {filtered.length} of {students.length} scholars
+            Showing {filtered.length} of {students.length} students
           </span>
         </div>
       </div>
@@ -70,12 +70,12 @@ export function StudentGrid({ students }: StudentGridProps) {
           ))}
         </div>
       ) : (
-        <div className="glass-card text-center py-20 border-white/8">
-          <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-4 text-white/30 border border-white/8">
+        <div className="glass-card text-center py-20 border-[var(--site-border)] bg-[var(--site-surface)]">
+          <div className="w-14 h-14 rounded-2xl bg-[var(--site-surface-hover)] flex items-center justify-center mx-auto mb-4 text-[var(--site-text-subtle)] border border-[var(--site-border)]">
             <Search size={24} />
           </div>
-          <h3 className="font-bold text-white text-base mb-1">No matching student profiles</h3>
-          <p className="text-xs text-white/50 max-w-sm mx-auto">
+          <h3 className="font-bold text-[var(--site-text)] text-base mb-1">No matching student profiles</h3>
+          <p className="text-xs text-[var(--site-text-muted)] max-w-sm mx-auto">
             Try adjusting your search terms.
           </p>
           <button

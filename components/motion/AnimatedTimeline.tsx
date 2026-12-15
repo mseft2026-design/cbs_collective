@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { timelineNodeVariants, timelineLineVariants, EASINGS, staggerChild } from "@/lib/motion";
 import { TiltCard } from "@/components/motion/TiltCard";
@@ -40,12 +40,12 @@ export function AnimatedTimeline({
       {/* Section header */}
       <div className="max-w-2xl mb-16">
         {eyebrow && (
-          <span className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block mb-2">
+          <span className="text-xs font-bold uppercase tracking-widest text-[var(--site-accent)] block mb-2">
             {eyebrow}
           </span>
         )}
-        <div className="w-12 h-1 bg-[#d4af37] rounded-full mb-4" />
-        <MaskedHeading as="h2" className={`font-extrabold text-white tracking-tight leading-tight ${headingSizeCls}`}>
+        <div className="w-12 h-1 bg-[var(--site-accent)] rounded-full mb-4" />
+        <MaskedHeading as="h2" className={`font-extrabold text-[var(--site-text)] tracking-tight leading-tight ${headingSizeCls}`}>
           {title}
         </MaskedHeading>
         {description && (
@@ -54,7 +54,7 @@ export function AnimatedTimeline({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.6, delay: 0.3, ease: EASINGS.smoothOut }}
-            className="text-sm text-white/60 mt-4"
+            className="text-sm text-[var(--site-text-muted)] mt-4"
           >
             {description}
           </motion.p>
@@ -85,10 +85,10 @@ export function AnimatedTimeline({
               />
               <defs>
                 <linearGradient id="timelineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="rgba(212,175,55,0)" />
-                  <stop offset="20%" stopColor="rgba(212,175,55,0.6)" />
-                  <stop offset="80%" stopColor="rgba(212,175,55,0.6)" />
-                  <stop offset="100%" stopColor="rgba(212,175,55,0)" />
+                  <stop offset="0%" stopColor="transparent" />
+                  <stop offset="20%" stopColor="var(--site-accent)" stopOpacity="0.6" />
+                  <stop offset="80%" stopColor="var(--site-accent)" stopOpacity="0.6" />
+                  <stop offset="100%" stopColor="transparent" />
                 </linearGradient>
               </defs>
             </svg>
@@ -118,22 +118,21 @@ export function AnimatedTimeline({
               {/* Timeline node dot */}
               <motion.div
                 variants={timelineNodeVariants}
-                className="w-3.5 h-3.5 rounded-full bg-[#d4af37] border-2 border-[#070a13] shadow-lg shadow-[#d4af37]/40 mx-auto mb-4 lg:mx-0"
-                style={{ boxShadow: "0 0 12px rgba(212,175,55,0.5)" }}
+                className="w-3.5 h-3.5 rounded-full bg-[var(--site-accent)] border-2 border-[var(--site-bg)] shadow-md mx-auto mb-4 lg:mx-0"
               />
 
               <TiltCard
-                className="bg-[#0c1222] border border-white/8 rounded-xl p-6 relative flex flex-col justify-between group hover:border-[#d4af37]/30 transition-colors h-full"
+                className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-6 relative flex flex-col justify-between group hover:border-[var(--site-accent)]/50 transition-colors h-full shadow-xs hover:shadow-md"
                 maxTilt={5}
               >
                 <div>
-                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/30 inline-block mb-3">
+                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[var(--site-badge-bg)] text-[var(--site-badge-text)] border border-[var(--site-badge-border)] inline-block mb-3">
                     {item.year}
                   </span>
-                  <h3 className="text-base font-bold text-white mb-2 group-hover:text-[#d4af37] transition-colors">
+                  <h3 className="text-base font-bold text-[var(--site-text)] mb-2 group-hover:text-[var(--site-accent)] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-white/60 leading-relaxed">
+                  <p className="text-xs text-[var(--site-text-muted)] leading-relaxed">
                     {item.description}
                   </p>
                 </div>

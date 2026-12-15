@@ -11,6 +11,8 @@ import {
   Users,
   Megaphone,
   Footprints,
+  Landmark,
+  PanelTop,
   ArrowRight,
   CheckCircle2,
   Palette,
@@ -32,6 +34,8 @@ const iconMap: Record<string, any> = {
   Users,
   Megaphone,
   Footprints,
+  Landmark,
+  PanelTop,
 };
 
 export default async function AdminContentPage() {
@@ -45,7 +49,7 @@ export default async function AdminContentPage() {
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-white tracking-tight">Visual CMS Studio</h1>
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--site-accent)]/15 text-[var(--site-accent)] border border-[var(--site-accent)]/30">
-              10 Sections
+              {CMS_SECTIONS.length} Sections
             </span>
           </div>
           <p className="text-sm text-white/50 mt-1">
@@ -53,9 +57,8 @@ export default async function AdminContentPage() {
           </p>
         </div>
 
-        <Link href="/admin/settings" className="btn-outline text-xs py-2 px-4 self-start sm:self-auto">
-          <Palette size={14} />
-          <span>Appearance & Theme</span>
+        <Link href="/admin/builder" className="btn-primary text-xs py-2 px-4 self-start sm:self-auto inline-flex items-center gap-1.5">
+          <span>Website Builder</span>
         </Link>
       </div>
 

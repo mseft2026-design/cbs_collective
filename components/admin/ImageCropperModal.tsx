@@ -32,7 +32,7 @@ function centerAspectCrop(mediaWidth: number, mediaHeight: number, aspect: numbe
 export function ImageCropperModal({
   isOpen,
   imageSrc,
-  originalFileName = "scholar-portrait.jpg",
+  originalFileName = "student-portrait.jpg",
   onClose,
   onApplyCrop,
 }: ImageCropperModalProps) {
@@ -192,7 +192,7 @@ export function ImageCropperModal({
               Standardize Profile Photo (1:1 Ratio)
             </h3>
             <p className="text-xs text-white/50 mt-0.5">
-              Crop and center the scholar portrait to 512×512px to guarantee zero layout shift.
+              Crop and center the student portrait to 512×512px to guarantee zero layout shift.
             </p>
           </div>
           <button

@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-4 p-2 shadow-xl">
+          <div className="w-16 h-16 flex items-center justify-center mx-auto mb-4">
             <Image
               src="/images/cbs-logo.png"
               alt="CBS Logo"
@@ -50,7 +50,7 @@ export default function AdminLoginPage() {
               priority
             />
           </div>
-          <h1 className="text-white text-xl font-bold">CBS Collective</h1>
+          <h1 className="text-white text-xl font-bold">CBS CUSAT</h1>
           <p className="text-white/40 text-sm mt-1">Administrator Sign In</p>
         </div>
 

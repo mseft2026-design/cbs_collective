@@ -80,7 +80,6 @@ export function SectionRenderer({
   isSelected = false,
 }: SectionRendererProps) {
   const shouldReduceMotion = useReducedMotion();
-  const [isMinimized, setIsMinimized] = useState(false);
 
   if (section.isHidden && !isInteractivePreview) {
     return null;
@@ -133,16 +132,16 @@ export function SectionRenderer({
           }}
         >
           <motion.div variants={staggerChild}>
-            <TiltCard className="bg-[#0c1222] border border-white/10 rounded-2xl p-7 shadow-lg flex flex-col justify-between hover:border-[#d4af37]/40 transition-colors h-full" maxTilt={5}>
+            <TiltCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 shadow-sm flex flex-col justify-between hover:border-[var(--site-accent)]/50 transition-colors h-full" maxTilt={5}>
               <div>
-                <div className="h-1 w-12 bg-[#d4af37] rounded-full mb-5" />
-                <div className="text-4xl sm:text-5xl font-black text-[#d4af37] tracking-tight font-mono">
+                <div className="h-1 w-12 bg-[var(--site-accent)] rounded-full mb-5" />
+                <div className="text-4xl sm:text-5xl font-black text-[var(--site-accent)] tracking-tight font-mono">
                   <Counter value={content.stat1Value || "26"} />
                 </div>
-                <div className="text-base font-bold text-white mt-1">
-                  {content.stat1Label || "Scholars"}
+                <div className="text-base font-bold text-[var(--site-text)] mt-1">
+                  {content.stat1Label || "Students"}
                 </div>
-                <p className="text-xs text-white/60 mt-1.5 leading-relaxed">
+                <p className="text-xs text-[var(--site-text-muted)] mt-1.5 leading-relaxed">
                   {content.stat1Desc || "Academic Batch 2026–2028 enrolled in specialized economic studies."}
                 </p>
               </div>
@@ -150,16 +149,16 @@ export function SectionRenderer({
           </motion.div>
 
           <motion.div variants={staggerChild}>
-            <TiltCard className="bg-[#0c1222] border border-white/10 rounded-2xl p-7 shadow-lg flex flex-col justify-between hover:border-white/30 transition-colors h-full" maxTilt={5}>
+            <TiltCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 shadow-sm flex flex-col justify-between hover:border-[var(--site-accent)]/50 transition-colors h-full" maxTilt={5}>
               <div>
-                <div className="h-1 w-12 bg-white/30 rounded-full mb-5" />
-                <div className="text-4xl sm:text-5xl font-black text-white tracking-tight">
+                <div className="h-1 w-12 bg-[var(--site-border)] rounded-full mb-5" />
+                <div className="text-4xl sm:text-5xl font-black text-[var(--site-text)] tracking-tight">
                   {content.stat2Value || "CUSAT"}
                 </div>
-                <div className="text-base font-bold text-white mt-1">
+                <div className="text-base font-bold text-[var(--site-text)] mt-1">
                   {content.stat2Label || "University"}
                 </div>
-                <p className="text-xs text-white/60 mt-1.5 leading-relaxed">
+                <p className="text-xs text-[var(--site-text-muted)] mt-1.5 leading-relaxed">
                   {content.stat2Desc || "Cochin University of Science and Technology."}
                 </p>
               </div>
@@ -167,16 +166,16 @@ export function SectionRenderer({
           </motion.div>
 
           <motion.div variants={staggerChild}>
-            <TiltCard className="bg-[#0c1222] border border-white/10 rounded-2xl p-7 shadow-lg flex flex-col justify-between hover:border-[#a81d34]/50 transition-colors h-full" maxTilt={5}>
+            <TiltCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 shadow-sm flex flex-col justify-between hover:border-[var(--site-accent)]/50 transition-colors h-full" maxTilt={5}>
               <div>
                 <div className="h-1 w-12 bg-[#a81d34] rounded-full mb-5" />
-                <div className="text-4xl sm:text-5xl font-black text-white tracking-tight font-mono">
+                <div className="text-4xl sm:text-5xl font-black text-[var(--site-text)] tracking-tight font-mono">
                   <Counter value={content.stat3Value || "6+"} />
                 </div>
-                <div className="text-base font-bold text-white mt-1">
+                <div className="text-base font-bold text-[var(--site-text)] mt-1">
                   {content.stat3Label || "Focus Areas"}
                 </div>
-                <p className="text-xs text-white/60 mt-1.5 leading-relaxed">
+                <p className="text-xs text-[var(--site-text-muted)] mt-1.5 leading-relaxed">
                   {content.stat3Desc || "Fiscal policy, state budgeting, and federal finances."}
                 </p>
               </div>
@@ -189,27 +188,9 @@ export function SectionRenderer({
       {type === "about" && (
         <div>
           <div className="max-w-2xl mb-12">
-            {layout.showEyebrow && eyebrow && (
-              <motion.span
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.5, ease: EASINGS.smoothOut }}
-                className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block mb-2"
-              >
-                {eyebrow}
-              </motion.span>
-            )}
-            <motion.div
-              className="w-12 h-1 bg-[#d4af37] rounded-full mb-4"
-              initial={{ scaleX: 0, originX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.5, delay: 0.1, ease: EASINGS.expo }}
-            />
             <MaskedHeading
               as="h2"
-              className={cn("font-extrabold text-white tracking-tight leading-tight", headingSizeCls)}
+              className={cn("font-extrabold text-[var(--site-text)] tracking-tight leading-tight", headingSizeCls)}
               stagger={0.1}
             >
               {title || "Advancing Fiscal Knowledge & Governance"}
@@ -220,7 +201,7 @@ export function SectionRenderer({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.6, delay: 0.3, ease: EASINGS.smoothOut }}
-                className="text-sm text-white/60 mt-3 leading-relaxed"
+                className="text-sm text-[var(--site-text-muted)] mt-3 leading-relaxed"
               >
                 {description}
               </motion.p>
@@ -229,7 +210,7 @@ export function SectionRenderer({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <motion.div
-              className="lg:col-span-8 space-y-4 text-sm text-white/70 leading-relaxed font-normal"
+              className="lg:col-span-8 space-y-4 text-sm text-[var(--site-text-muted)] leading-relaxed font-normal"
               initial="hidden"
               whileInView="visible"
               viewport={VIEWPORT_ONCE}
@@ -242,14 +223,14 @@ export function SectionRenderer({
                 <>
                   <motion.div
                     variants={staggerChild}
-                    className="bg-[#0c1222] border border-white/8 rounded-xl p-6 text-white/80 shadow-md hover:border-white/12 transition-colors"
+                    className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-6 text-[var(--site-text)] shadow-sm hover:border-[var(--site-accent)]/40 transition-colors"
                   >
                     {content.paragraph1}
                   </motion.div>
                   {content.paragraph2 && (
                     <motion.div
                       variants={staggerChild}
-                      className="bg-[#0c1222] border border-white/8 rounded-xl p-6 text-white/80 shadow-md hover:border-white/12 transition-colors"
+                      className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-6 text-[var(--site-text)] shadow-sm hover:border-[var(--site-accent)]/40 transition-colors"
                     >
                       {content.paragraph2}
                     </motion.div>
@@ -263,7 +244,7 @@ export function SectionRenderer({
                   <motion.div
                     key={i}
                     variants={staggerChild}
-                    className="bg-[#0c1222] border border-white/8 rounded-xl p-6 text-white/80 shadow-md hover:border-white/12 transition-colors"
+                    className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-6 text-[var(--site-text)] shadow-sm hover:border-[var(--site-accent)]/40 transition-colors"
                   >
                     {para}
                   </motion.div>
@@ -278,14 +259,14 @@ export function SectionRenderer({
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.7, delay: 0.3, ease: EASINGS.smoothOut }}
             >
-              <TiltCard className="bg-[#0c1222] border border-white/10 rounded-xl p-6 space-y-4 shadow-lg" maxTilt={5}>
-                <div className="w-10 h-10 rounded-xl bg-[#d4af37]/15 text-[#d4af37] flex items-center justify-center">
+              <TiltCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-6 space-y-4 shadow-sm" maxTilt={5}>
+                <div className="w-10 h-10 rounded-xl bg-[var(--site-accent)]/15 text-[var(--site-accent)] flex items-center justify-center">
                   <Building2 size={20} />
                 </div>
-                <h3 className="text-base font-bold text-white">
+                <h3 className="text-base font-bold text-[var(--site-text)]">
                   {content.sidebarTitle || "CUSAT Institutional Foundation"}
                 </h3>
-                <p className="text-xs text-white/60 leading-relaxed">
+                <p className="text-xs text-[var(--site-text-muted)] leading-relaxed">
                   {content.sidebarText ||
                     "Operating under Cochin University of Science and Technology, combining academic rigor with public finance relevance."}
                 </p>
@@ -295,7 +276,7 @@ export function SectionRenderer({
                       href={content.sidebarLinkUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-semibold text-[#d4af37] hover:underline inline-flex items-center gap-1.5"
+                      className="text-xs font-semibold text-[var(--site-accent)] hover:underline inline-flex items-center gap-1.5"
                     >
                       <span>{content.sidebarLinkText || "Visit CUSAT Portal"}</span>
                       <ExternalLink size={12} />
@@ -309,203 +290,268 @@ export function SectionRenderer({
       )}
 
       {/* ── CUSAT INSTITUTIONAL PROFILE ─────────────────────────── */}
-      {type === "cusat" && (
-        <div className="space-y-10">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div className="max-w-2xl">
-              {layout.showEyebrow && eyebrow && (
-                <motion.span
-                  initial={{ opacity: 0, x: -12 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={VIEWPORT_ONCE}
-                  transition={{ duration: 0.5, ease: EASINGS.smoothOut }}
-                  className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block mb-2"
-                >
-                  {eyebrow}
-                </motion.span>
-              )}
-              <motion.div
-                className="w-12 h-1 bg-[#d4af37] rounded-full mb-4"
-                initial={{ scaleX: 0, originX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.5, delay: 0.1, ease: EASINGS.expo }}
-              />
-              <MaskedHeading
-                as="h2"
-                className={cn("font-extrabold text-white tracking-tight leading-tight", headingSizeCls)}
-                stagger={0.08}
-              >
-                {title || "Cochin University of Science and Technology"}
-              </MaskedHeading>
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.6, delay: 0.25, ease: EASINGS.smoothOut }}
-                className="text-sm sm:text-base text-white/70 mt-3 leading-relaxed"
-              >
-                {description ||
-                  "The University of Cochin was reconstituted as Cochin University of Science and Technology (CUSAT) in February 1986, with the objective of promoting graduate and postgraduate studies and advanced research in Applied Sciences, Technology, Industry, Commerce, Management and Social Sciences."}
-              </motion.p>
-            </div>
+      {type === "cusat" && (() => {
+        const defaultCusat = {
+          title: "Cochin University of Science and Technology (CUSAT)",
+          description:
+            "The University of Cochin was reconstituted as Cochin University of Science and Technology (CUSAT) in February 1986, with the objective of promoting graduate and postgraduate studies and advanced research in Applied Sciences, Technology, Industry, Commerce, Management and Social Sciences.",
+          logoUrl: "/images/cusat-logo.png",
+          statsOrder: "before_cards",
+          statsCards: [
+            {
+              id: "stat-nirf-univ",
+              value: "32nd",
+              title: "NIRF University Category",
+              description: "National Institutional Ranking Framework (NIRF) India Rankings 2025.",
+              icon: "award",
+              visible: true,
+              order: 1,
+            },
+            {
+              id: "stat-state-public",
+              value: "6th",
+              title: "State Public Universities",
+              description: "Ranked 6th nationwide among state public universities in NIRF 2025.",
+              icon: "shield",
+              visible: true,
+              order: 2,
+            },
+            {
+              id: "stat-world-rank",
+              value: "Top 1,500",
+              title: "World University Rankings",
+              description: "Featured in Times Higher Education World Rankings since 2017 & QS World Rankings.",
+              icon: "globe",
+              visible: true,
+              order: 3,
+            },
+            {
+              id: "stat-nirf-overall",
+              value: "50th",
+              title: "NIRF Overall Category",
+              description: "Comprehensive national ranking across all Indian higher education institutions.",
+              icon: "building",
+              visible: true,
+              order: 4,
+            },
+          ],
+          researchCard: {
+            visible: true,
+            title: "Supported by Premier National Agencies & Global MoUs",
+            description:
+              "CUSAT's research activities receive support and funding from central government agencies such as UGC, DST, DBT and MHRD, as well as international research partners through various Memoranda of Understanding (MoUs). The University hosts numerous national and international academic discussions, seminars and workshops every year.",
+            tags: ["UGC Sponsored", "DST Funded", "DBT Supported", "MHRD Recognized", "Global University MoUs"],
+          },
+          recruiterCard: {
+            visible: true,
+            title: "Industry-Ready Graduates",
+            description:
+              "For recruiters, CUSAT provides access to an exceptional talent pool, with a strong record of successful campus placements and graduates equipped with cutting-edge knowledge and industry-ready skills across technology, engineering, commerce and management, prepared to excel in a globally competitive professional environment.",
+            btnText: "Read Full About Dossier",
+            btnUrl: "/about",
+            btnVisible: true,
+            extLabel: "cusat.ac.in",
+            extUrl: "https://cusat.ac.in",
+            extVisible: true,
+          },
+        };
 
-            {/* Official CUSAT Logo */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.5, ease: EASINGS.smoothOut }}
-              className="shrink-0 p-3.5 bg-white rounded-2xl shadow-xl border border-white/20 self-start md:self-center"
-            >
-              <Image
-                src="/images/cusat-logo.jpg"
-                alt="Cochin University of Science and Technology (CUSAT) logo"
-                width={180}
-                height={110}
-                className="h-20 sm:h-24 w-auto object-contain"
-                priority
-              />
-            </motion.div>
-          </div>
+        const cusat = {
+          ...defaultCusat,
+          ...(cmsFallback?.cusat || {}),
+          ...(section.content?.cusat || {}),
+        };
 
-          {/* 4 Ranking & Standing Accolade Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <InteractiveCard className="bg-[#0c1222] border border-[#d4af37]/30 rounded-2xl p-6 relative overflow-hidden shadow-lg group">
-              <div className="w-10 h-10 rounded-xl bg-[#d4af37]/15 text-[#d4af37] flex items-center justify-center mb-4">
-                <Award size={20} />
-              </div>
-              <div className="text-3xl font-black text-[#d4af37] font-mono tracking-tight">
-                32nd
-              </div>
-              <h4 className="text-sm font-bold text-white mt-1">NIRF University Category</h4>
-              <p className="text-xs text-white/50 mt-1 leading-relaxed">
-                National Institutional Ranking Framework (NIRF) India Rankings 2025.
-              </p>
-            </InteractiveCard>
+        const headingText = section.title || cusat.title;
+        const descriptionText = section.content?.description || cusat.description;
+        const logoSrc = cusat.logoUrl || "/images/cusat-logo.png";
 
-            <InteractiveCard className="bg-[#0c1222] border border-white/10 rounded-2xl p-6 relative overflow-hidden shadow-lg group">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
-                <ShieldCheck size={20} />
-              </div>
-              <div className="text-3xl font-black text-white font-mono tracking-tight">
-                6th
-              </div>
-              <h4 className="text-sm font-bold text-white mt-1">State Public Universities</h4>
-              <p className="text-xs text-white/50 mt-1 leading-relaxed">
-                Ranked 6th nationwide among state public universities in NIRF 2025.
-              </p>
-            </InteractiveCard>
+        const statCards = (cusat.statsCards || [])
+          .filter((c: any) => c.visible !== false)
+          .sort((a: any, b: any) => (a.order || 0) - (b.order || 0));
 
-            <InteractiveCard className="bg-[#0c1222] border border-white/10 rounded-2xl p-6 relative overflow-hidden shadow-lg group">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-4">
-                <Globe size={20} />
-              </div>
-              <div className="text-3xl font-black text-white font-mono tracking-tight">
-                Top 1,500
-              </div>
-              <h4 className="text-sm font-bold text-white mt-1">World University Rankings</h4>
-              <p className="text-xs text-white/50 mt-1 leading-relaxed">
-                Featured in Times Higher Education World Rankings since 2017 &amp; QS World Rankings.
-              </p>
-            </InteractiveCard>
+        const recruiter = cusat.recruiterCard || defaultCusat.recruiterCard;
+        const research = cusat.researchCard || defaultCusat.researchCard;
 
-            <InteractiveCard className="bg-[#0c1222] border border-[#a81d34]/40 rounded-2xl p-6 relative overflow-hidden shadow-lg group">
-              <div className="w-10 h-10 rounded-xl bg-[#a81d34]/20 text-[#f87171] flex items-center justify-center mb-4">
-                <Building2 size={20} />
-              </div>
-              <div className="text-3xl font-black text-white font-mono tracking-tight">
-                50th
-              </div>
-              <h4 className="text-sm font-bold text-white mt-1">NIRF Overall Category</h4>
-              <p className="text-xs text-white/50 mt-1 leading-relaxed">
-                Comprehensive national ranking across all Indian higher education institutions.
-              </p>
-            </InteractiveCard>
-          </div>
-
-          {/* Research Funding & Recruiter Value Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-7 bg-[#0c1222] border border-white/8 rounded-2xl p-8 space-y-5">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-[#d4af37]">
-                Research Infrastructure &amp; Funding
-              </span>
-              <h3 className="text-lg font-bold text-white">
-                Supported by Premier National Agencies &amp; Global MoUs
-              </h3>
-              <p className="text-sm text-white/70 leading-relaxed font-normal">
-                CUSAT's research activities receive support and funding from central government agencies such as UGC, DST, DBT and MHRD, as well as international research partners through various Memoranda of Understanding (MoUs). The University hosts numerous national and international academic discussions, seminars and workshops every year.
-              </p>
-              <div className="flex flex-wrap items-center gap-2 pt-2">
-                {["UGC Sponsored", "DST Funded", "DBT Supported", "MHRD Recognized", "Global University MoUs"].map((item) => (
-                  <span
-                    key={item}
-                    className="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-white/80"
+        const renderStatsGrid = () => (
+          statCards.length > 0 && (
+            <div className={cn(
+              "grid gap-5",
+              statCards.length === 1 ? "grid-cols-1" :
+              statCards.length === 2 ? "grid-cols-1 sm:grid-cols-2" :
+              statCards.length === 3 ? "grid-cols-1 sm:grid-cols-3" :
+              "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+            )}>
+              {statCards.map((card: any) => {
+                const getIcon = () => {
+                  switch (card.icon) {
+                    case "shield":
+                      return <ShieldCheck size={20} className="text-emerald-600 dark:text-emerald-400" />;
+                    case "globe":
+                      return <Globe size={20} className="text-blue-600 dark:text-blue-400" />;
+                    case "building":
+                      return <Building2 size={20} className="text-[#a81d34] dark:text-[#f87171]" />;
+                    case "award":
+                    default:
+                      return <Award size={20} className="text-[var(--site-accent)]" />;
+                  }
+                };
+                return (
+                  <InteractiveCard
+                    key={card.id || card.title}
+                    className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-6 relative overflow-hidden shadow-sm group hover:border-[var(--site-accent)]/50 transition-colors"
                   >
-                    {item}
-                  </span>
-                ))}
+                    <div className="w-10 h-10 rounded-xl bg-[var(--site-surface-hover)] border border-[var(--site-border)] flex items-center justify-center mb-4">
+                      {getIcon()}
+                    </div>
+                    <div className="text-3xl font-black text-[var(--site-accent)] font-mono tracking-tight">
+                      {card.value}
+                    </div>
+                    <h4 className="text-sm font-bold text-[var(--site-text)] mt-1">{card.title}</h4>
+                    <p className="text-xs text-[var(--site-text-subtle)] mt-1 leading-relaxed">
+                      {card.description}
+                    </p>
+                  </InteractiveCard>
+                );
+              })}
+            </div>
+          )
+        );
+
+        const renderDetailsGrid = () => (
+          (research.visible !== false || recruiter.visible !== false) && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              {research.visible !== false && (
+                <div className={cn(
+                  "bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-8 space-y-5 shadow-sm",
+                  recruiter.visible !== false ? "lg:col-span-7" : "lg:col-span-12"
+                )}>
+                  <h3 className="text-lg font-bold text-[var(--site-text)]">
+                    {research.title || "Supported by Premier National Agencies & Global MoUs"}
+                  </h3>
+                  <p className="text-sm text-[var(--site-text-muted)] leading-relaxed font-normal">
+                    {research.description}
+                  </p>
+                  {research.tags && research.tags.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 pt-2">
+                      {research.tags.map((item: string) => (
+                        <span
+                          key={item}
+                          className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--site-surface-hover)] border border-[var(--site-border)] text-[var(--site-text)]"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {recruiter.visible !== false && (
+                <div className={cn(
+                  "bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-8 space-y-4 flex flex-col justify-between shadow-sm",
+                  research.visible !== false ? "lg:col-span-5" : "lg:col-span-12"
+                )}>
+                  <div className="space-y-3">
+                    <h3 className="text-lg font-bold text-[var(--site-text)]">
+                      {recruiter.title || "Industry-Ready Graduates"}
+                    </h3>
+                    <p className="text-xs text-[var(--site-text-muted)] leading-relaxed font-normal">
+                      {recruiter.description}
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-[var(--site-border)] flex items-center justify-between">
+                    {recruiter.btnVisible !== false && (
+                      <Link
+                        href={recruiter.btnUrl || "/about"}
+                        className="btn-primary text-xs py-2.5 px-4 inline-flex items-center gap-1.5"
+                      >
+                        <span>{recruiter.btnText || "Read Full About Dossier"}</span>
+                        <ArrowRight size={13} />
+                      </Link>
+                    )}
+                    {recruiter.extVisible !== false && (
+                      <a
+                        href={recruiter.extUrl || "https://cusat.ac.in"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-[var(--site-text-muted)] hover:text-[var(--site-accent)] inline-flex items-center gap-1"
+                      >
+                        <span>{recruiter.extLabel || "cusat.ac.in"}</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )
+        );
+
+        return (
+          <div className="space-y-10">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+              <div className="max-w-2xl">
+                <MaskedHeading
+                  as="h2"
+                  className={cn("font-extrabold text-[var(--site-text)] tracking-tight leading-tight", headingSizeCls)}
+                  stagger={0.08}
+                >
+                  {headingText}
+                </MaskedHeading>
+                <motion.p
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{ duration: 0.6, delay: 0.25, ease: EASINGS.smoothOut }}
+                  className="text-sm sm:text-base text-[var(--site-text-muted)] mt-3 leading-relaxed"
+                >
+                  {descriptionText}
+                </motion.p>
               </div>
+
+              {/* Official CUSAT Logo */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.5, ease: EASINGS.smoothOut }}
+                className="shrink-0 self-start md:self-center"
+              >
+                <Image
+                  src={logoSrc}
+                  alt="Cochin University of Science and Technology (CUSAT) Official Seal"
+                  width={140}
+                  height={140}
+                  className="h-24 sm:h-28 w-auto object-contain"
+                  priority
+                />
+              </motion.div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#0c1222] border border-white/8 rounded-2xl p-8 space-y-4 flex flex-col justify-between">
-              <div className="space-y-3">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-[#d4af37]">
-                  Recruiter &amp; Talent Pipeline
-                </span>
-                <h3 className="text-lg font-bold text-white">
-                  Industry-Ready Graduates
-                </h3>
-                <p className="text-xs text-white/60 leading-relaxed font-normal">
-                  For recruiters, CUSAT provides access to an exceptional talent pool, with a strong record of successful campus placements and graduates equipped with cutting-edge knowledge and industry-ready skills across technology, engineering, commerce and management, prepared to excel in a globally competitive professional environment.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-white/8 flex items-center justify-between">
-                <Link
-                  href="/about"
-                  className="btn-primary text-xs py-2.5 px-4 inline-flex items-center gap-1.5"
-                >
-                  <span>Read Full About Dossier</span>
-                  <ArrowRight size={13} />
-                </Link>
-                <a
-                  href="https://cusat.ac.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-white/50 hover:text-[#d4af37] inline-flex items-center gap-1"
-                >
-                  <span>cusat.ac.in</span>
-                  <ExternalLink size={12} />
-                </a>
-              </div>
-            </div>
+            {/* Configurable Block Ordering: Stats First OR Details First */}
+            {cusat.statsOrder === "after_cards" ? (
+              <>
+                {renderDetailsGrid()}
+                {renderStatsGrid()}
+              </>
+            ) : (
+              <>
+                {renderStatsGrid()}
+                {renderDetailsGrid()}
+              </>
+            )}
           </div>
-        </div>
-      )}
+        );
+      })()}
+
+      {/* ── 4. VISION & STRATEGIC MISSION ─────────────────────────── */}
       {type === "vision_mission" && (
         <div>
           <div className="text-center max-w-2xl mx-auto mb-14">
-            {layout.showEyebrow && eyebrow && (
-              <motion.span
-                initial={{ opacity: 0, y: -8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.5, ease: EASINGS.smoothOut }}
-                className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block mb-2"
-              >
-                {eyebrow}
-              </motion.span>
-            )}
-            <motion.div
-              className="w-12 h-1 bg-[#d4af37] rounded-full mx-auto mb-4"
-              initial={{ scaleX: 0, originX: "50%" }}
-              whileInView={{ scaleX: 1 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.5, delay: 0.1, ease: EASINGS.expo }}
-            />
             <MaskedHeading
               as="h2"
-              className={cn("font-extrabold text-white tracking-tight", headingSizeCls)}
+              className={cn("font-extrabold text-[var(--site-text)] tracking-tight", headingSizeCls)}
               stagger={0.08}
             >
               {title || "Vision & Strategic Mission"}
@@ -520,15 +566,14 @@ export function SectionRenderer({
               transition={{ duration: 0.7, ease: EASINGS.expo }}
             >
               <TiltCard
-                className="bg-[#0c1222] border border-white/10 rounded-2xl p-8 relative overflow-hidden shadow-lg hover:border-[#d4af37]/40 transition-colors h-full"
+                className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-8 relative overflow-hidden shadow-sm hover:border-[var(--site-accent)]/50 transition-colors h-full"
                 maxTilt={6}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-[#d4af37]/5 to-transparent pointer-events-none" />
-                <div className="w-12 h-12 rounded-xl bg-[#d4af37]/15 text-[#d4af37] flex items-center justify-center mb-6">
+                <div className="w-12 h-12 rounded-xl bg-[var(--site-accent)]/15 text-[var(--site-accent)] flex items-center justify-center mb-6">
                   <Compass size={24} />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">Institutional Vision</h3>
-                <p className="text-sm text-white/70 leading-relaxed">
+                <h3 className="text-xl font-bold text-[var(--site-text)] mb-3">Institutional Vision</h3>
+                <p className="text-sm text-[var(--site-text-muted)] leading-relaxed">
                   {content.vision || cmsFallback?.vision_mission?.vision}
                 </p>
               </TiltCard>
@@ -541,15 +586,14 @@ export function SectionRenderer({
               transition={{ duration: 0.7, delay: 0.15, ease: EASINGS.expo }}
             >
               <TiltCard
-                className="bg-[#0c1222] border border-white/10 rounded-2xl p-8 relative overflow-hidden shadow-lg hover:border-[#a81d34]/40 transition-colors h-full"
+                className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-8 relative overflow-hidden shadow-sm hover:border-[#a81d34]/40 transition-colors h-full"
                 maxTilt={6}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-[#a81d34]/5 to-transparent pointer-events-none" />
-                <div className="w-12 h-12 rounded-xl bg-[#a81d34]/20 text-[#f87171] flex items-center justify-center mb-6">
+                <div className="w-12 h-12 rounded-xl bg-[#a81d34]/20 text-[#a81d34] dark:text-[#f87171] flex items-center justify-center mb-6">
                   <TrendingUp size={24} />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">Strategic Mission</h3>
-                <p className="text-sm text-white/70 leading-relaxed">
+                <h3 className="text-xl font-bold text-[var(--site-text)] mb-3">Strategic Mission</h3>
+                <p className="text-sm text-[var(--site-text-muted)] leading-relaxed">
                   {content.mission || cmsFallback?.vision_mission?.mission}
                 </p>
               </TiltCard>
@@ -557,10 +601,10 @@ export function SectionRenderer({
           </div>
 
           {/* Core Values Strip */}
-          <div className="bg-[#0c1222] border border-white/8 rounded-2xl p-6 sm:p-8">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-[#d4af37] block mb-4">
+          <div className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-6 sm:p-8 shadow-sm">
+            <h3 className="text-sm font-bold text-[var(--site-text)] mb-4">
               Institutional Core Values &amp; Commitments
-            </span>
+            </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               {[
                 { title: "Institutional Integrity", desc: "Honesty and statutory compliance in fiscal inquiry" },
@@ -569,10 +613,10 @@ export function SectionRenderer({
                 { title: "Societal Welfare", desc: "Translating budget studies into human development" },
                 { title: "Freedom of Inquiry", desc: "Safe environment for research and continuous improvement" },
               ].map((val) => (
-                <div key={val.title} className="p-4 rounded-xl bg-white/[0.03] border border-white/6 space-y-1">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#d4af37] mb-2" />
-                  <h4 className="text-xs font-bold text-white leading-snug">{val.title}</h4>
-                  <p className="text-[11px] text-white/50 leading-relaxed">{val.desc}</p>
+                <div key={val.title} className="p-4 rounded-xl bg-[var(--site-surface-hover)] border border-[var(--site-border)] space-y-1">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--site-accent)] mb-2" />
+                  <h4 className="text-xs font-bold text-[var(--site-text)] leading-snug">{val.title}</h4>
+                  <p className="text-[11px] text-[var(--site-text-muted)] leading-relaxed">{val.desc}</p>
                 </div>
               ))}
             </div>
@@ -584,16 +628,10 @@ export function SectionRenderer({
       {type === "curriculum" && (
         <div>
           <div className="max-w-3xl mb-12">
-            {layout.showEyebrow && eyebrow && (
-              <span className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block mb-2">
-                {eyebrow}
-              </span>
-            )}
-            <div className="w-12 h-1 bg-[#d4af37] rounded-full mb-4" />
-            <h2 className={cn("font-extrabold text-white tracking-tight", headingSizeCls)}>
+            <h2 className={cn("font-extrabold text-[var(--site-text)] tracking-tight", headingSizeCls)}>
               {title || "Four-Semester Course Structure"}
             </h2>
-            <p className="text-sm text-white/60 mt-3 leading-relaxed">
+            <p className="text-sm text-[var(--site-text-muted)] mt-3 leading-relaxed">
               {description ||
                 "A specialized 2-year postgraduate program covering theoretical foundations, empirical techniques, and state budgeting practicums."}
             </p>
@@ -604,13 +642,13 @@ export function SectionRenderer({
               {cmsFallback.curriculum.semesters.map((sem: any) => (
                 <InteractiveCard
                   key={sem.number}
-                  className="bg-[#0c1222] border border-white/8 rounded-xl p-6 space-y-4"
+                  className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-6 space-y-4 shadow-sm"
                 >
-                  <div className="flex items-center justify-between pb-3 border-b border-white/8">
-                    <h4 className="font-extrabold text-white text-base">
+                  <div className="flex items-center justify-between pb-3 border-b border-[var(--site-border)]">
+                    <h4 className="font-extrabold text-[var(--site-text)] text-base">
                       {sem.title || `Semester ${sem.number}`}
                     </h4>
-                    <span className="text-xs font-mono text-[#d4af37] font-semibold">
+                    <span className="text-xs font-mono text-[var(--site-accent)] font-semibold">
                       {sem.courses?.length || 0} Modules
                     </span>
                   </div>
@@ -619,10 +657,10 @@ export function SectionRenderer({
                     {(sem.courses || []).map((c: any, i: number) => (
                       <li key={i} className="flex items-start justify-between text-xs gap-3">
                         <div>
-                          <span className="font-mono text-white/40 mr-2">{c.code}</span>
-                          <span className="text-white/85 font-medium">{c.title}</span>
+                          <span className="font-mono text-[var(--site-text-subtle)] mr-2">{c.code}</span>
+                          <span className="text-[var(--site-text)] font-medium">{c.title}</span>
                         </div>
-                        <span className="text-white/40 font-mono shrink-0">
+                        <span className="text-[var(--site-text-subtle)] font-mono shrink-0">
                           {c.credits} cr
                         </span>
                       </li>
@@ -654,27 +692,9 @@ export function SectionRenderer({
       {type === "research" && (
         <div>
           <div className="max-w-2xl mb-12">
-            {layout.showEyebrow && eyebrow && (
-              <motion.span
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.5, ease: EASINGS.smoothOut }}
-                className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block mb-2"
-              >
-                {eyebrow}
-              </motion.span>
-            )}
-            <motion.div
-              className="w-12 h-1 bg-[#d4af37] rounded-full mb-4"
-              initial={{ scaleX: 0, originX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.5, delay: 0.1, ease: EASINGS.expo }}
-            />
             <MaskedHeading
               as="h2"
-              className={cn("font-extrabold text-white tracking-tight", headingSizeCls)}
+              className={cn("font-extrabold text-[var(--site-text)] tracking-tight", headingSizeCls)}
               stagger={0.08}
             >
               {title || "Research Focus & Specialisations"}
@@ -685,7 +705,7 @@ export function SectionRenderer({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.5, delay: 0.3, ease: EASINGS.smoothOut }}
-                className="text-sm text-white/60 mt-3"
+                className="text-sm text-[var(--site-text-muted)] mt-3"
               >
                 {description}
               </motion.p>
@@ -705,15 +725,15 @@ export function SectionRenderer({
             {(cmsFallback?.research?.areas || []).map((area: any, i: number) => (
               <motion.div key={i} variants={staggerChild}>
                 <TiltCard
-                  className="bg-[#0c1222] border border-white/8 rounded-xl p-6 flex flex-col justify-between hover:border-purple-500/30 transition-colors h-full"
+                  className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-6 flex flex-col justify-between hover:border-[var(--site-accent)]/40 transition-colors h-full shadow-sm"
                   maxTilt={7}
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-4">
                       <Microscope size={20} />
                     </div>
-                    <h3 className="text-base font-bold text-white mb-2">{area.title}</h3>
-                    <p className="text-xs text-white/60 leading-relaxed">{area.description}</p>
+                    <h3 className="text-base font-bold text-[var(--site-text)] mb-2">{area.title}</h3>
+                    <p className="text-xs text-[var(--site-text-muted)] leading-relaxed">{area.description}</p>
                   </div>
                 </TiltCard>
               </motion.div>
@@ -726,27 +746,9 @@ export function SectionRenderer({
       {type === "faculty" && (
         <div>
           <div className="max-w-2xl mb-12">
-            {layout.showEyebrow && eyebrow && (
-              <motion.span
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.5, ease: EASINGS.smoothOut }}
-                className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block mb-2"
-              >
-                {eyebrow}
-              </motion.span>
-            )}
-            <motion.div
-              className="w-12 h-1 bg-[#d4af37] rounded-full mb-4"
-              initial={{ scaleX: 0, originX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.5, delay: 0.1, ease: EASINGS.expo }}
-            />
             <MaskedHeading
               as="h2"
-              className={cn("font-extrabold text-white tracking-tight", headingSizeCls)}
+              className={cn("font-extrabold text-[var(--site-text)] tracking-tight", headingSizeCls)}
               stagger={0.08}
             >
               {title || "Faculty & Academic Mentors"}
@@ -757,7 +759,7 @@ export function SectionRenderer({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.5, delay: 0.3, ease: EASINGS.smoothOut }}
-                className="text-sm text-white/60 mt-3"
+                className="text-sm text-[var(--site-text-muted)] mt-3"
               >
                 {description}
               </motion.p>
@@ -791,27 +793,9 @@ export function SectionRenderer({
         <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              {layout.showEyebrow && eyebrow && (
-                <motion.span
-                  initial={{ opacity: 0, x: -12 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={VIEWPORT_ONCE}
-                  transition={{ duration: 0.5, ease: EASINGS.smoothOut }}
-                  className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block mb-2"
-                >
-                  {eyebrow}
-                </motion.span>
-              )}
-              <motion.div
-                className="w-12 h-1 bg-[#d4af37] rounded-full mb-4"
-                initial={{ scaleX: 0, originX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.5, delay: 0.1, ease: EASINGS.expo }}
-              />
               <MaskedHeading
                 as="h2"
-                className={cn("font-extrabold text-white tracking-tight", headingSizeCls)}
+                className={cn("font-extrabold text-[var(--site-text)] tracking-tight", headingSizeCls)}
                 stagger={0.08}
               >
                 {title || "Our Batch"}
@@ -821,10 +805,10 @@ export function SectionRenderer({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={{ duration: 0.6, delay: 0.3, ease: EASINGS.smoothOut }}
-                className="text-sm sm:text-base text-white/60 mt-3 leading-relaxed"
+                className="text-sm sm:text-base text-[var(--site-text-muted)] mt-3 leading-relaxed"
               >
                 {description ||
-                  "Meet all scholars in the Academic Batch 2026–2028 at the Centre for Budget Studies. Browse specialisations, backgrounds, and access verified CVs."}
+                  "Meet all students in the Academic Batch 2026–2028 at the Centre for Budget Studies. Browse specialisations, backgrounds, and access verified CVs."}
               </motion.p>
             </div>
 
@@ -833,10 +817,10 @@ export function SectionRenderer({
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.5, delay: 0.4, ease: EASINGS.smoothOut }}
-              className="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white/60 self-start md:self-auto flex items-center gap-2"
+              className="px-4 py-2.5 rounded-xl bg-[var(--site-surface)] border border-[var(--site-border)] text-xs text-[var(--site-text-muted)] self-start md:self-auto flex items-center gap-2 shadow-xs"
             >
-              <span className="w-2 h-2 rounded-full bg-[#d4af37]" />
-              <span className="font-semibold text-white">{students.length} Scholars</span>
+              <span className="w-2 h-2 rounded-full bg-[var(--site-accent)]" />
+              <span className="font-semibold text-[var(--site-text)]">{students.length} Students</span>
               <span>· Verified Cohort</span>
             </motion.div>
           </div>
@@ -847,40 +831,31 @@ export function SectionRenderer({
 
       {/* ── 10. CALL TO ACTION ────────────────────────────────────── */}
       {type === "cta" && (
-        <InteractiveCard className="bg-[#0c1222] border border-white/10 rounded-2xl p-8 sm:p-12 text-center shadow-xl relative overflow-hidden group hover:border-[#d4af37]/40 transition-colors">
-          {/* Subtle light sweep shimmer animation */}
-          <div className="absolute inset-0 skeleton-shimmer opacity-20 pointer-events-none" />
-
-          <div className="max-w-2xl mx-auto space-y-4 relative z-10">
-            {layout.showEyebrow && eyebrow && (
-              <span className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block">
-                {eyebrow}
-              </span>
+        <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-8 sm:p-12 text-center shadow-md relative overflow-hidden group hover:border-[var(--site-accent)]/50 transition-colors">
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--site-accent)]/5 via-transparent to-transparent pointer-events-none" />
+          <h2 className={cn("font-black text-[var(--site-text)] tracking-tight mb-4", headingSizeCls)}>
+            {title || "Connect With Our Academic Community"}
+          </h2>
+          <p className="text-sm text-[var(--site-text-muted)] max-w-xl mx-auto mb-8 leading-relaxed">
+            {description ||
+              "Explore collaborative research opportunities, postgraduate programmes, or recruitment partnerships with the Centre for Budget Studies."}
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href={content.primaryBtnLink || "/about"}
+              className="btn-primary text-xs uppercase tracking-wider py-3.5 px-8 flex items-center gap-2"
+            >
+              <span>{content.primaryBtnText || "Explore Academic Profile"}</span>
+              <ArrowRight size={14} />
+            </Link>
+            {content.secondaryBtnText && (
+              <a
+                href={content.secondaryBtnLink || "mailto:cbs@cusat.ac.in"}
+                className="btn-outline text-xs uppercase tracking-wider py-3.5 px-8"
+              >
+                {content.secondaryBtnText}
+              </a>
             )}
-            <h2 className={cn("font-extrabold text-white tracking-tight", headingSizeCls)}>
-              {title || "Collaborate With Us"}
-            </h2>
-            <p className="text-sm text-white/70 leading-relaxed max-w-xl mx-auto">
-              {description}
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-              {content.primaryBtnText && (
-                <a
-                  href={content.primaryBtnLink || "#our-batch"}
-                  className="btn-primary text-xs uppercase tracking-wider py-3 px-6 shadow-lg shadow-[#d4af37]/20 transition-all hover:scale-102 active:scale-98"
-                >
-                  {content.primaryBtnText}
-                </a>
-              )}
-              {content.secondaryBtnText && (
-                <a
-                  href={content.secondaryBtnLink || "mailto:cbs@cusat.ac.in"}
-                  className="btn-outline text-xs uppercase tracking-wider py-3 px-6 transition-all hover:border-white/30 active:scale-98"
-                >
-                  {content.secondaryBtnText}
-                </a>
-              )}
-            </div>
           </div>
         </InteractiveCard>
       )}
@@ -889,17 +864,11 @@ export function SectionRenderer({
       {type === "editorial" && (
         <div className="space-y-6">
           <div className="max-w-2xl mb-8">
-            {layout.showEyebrow && eyebrow && (
-              <span className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block mb-2">
-                {eyebrow}
-              </span>
-            )}
-            <div className="w-12 h-1 bg-[#d4af37] rounded-full mb-4" />
-            <h2 className={cn("font-extrabold text-white tracking-tight", headingSizeCls)}>
+            <h2 className={cn("font-extrabold text-[var(--site-text)] tracking-tight", headingSizeCls)}>
               {title || "Special Feature"}
             </h2>
           </div>
-          <div className="bg-[#0c1222] border border-white/8 rounded-2xl p-8 text-white/80 text-sm leading-relaxed whitespace-pre-line shadow-md">
+          <div className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-8 text-[var(--site-text)] text-sm leading-relaxed whitespace-pre-line shadow-sm">
             {content.bodyText}
           </div>
         </div>
@@ -909,16 +878,10 @@ export function SectionRenderer({
       {type === "programme" && (
         <div className="space-y-10">
           <div className="max-w-3xl">
-            {layout.showEyebrow && eyebrow && (
-              <span className="text-xs font-bold uppercase tracking-widest text-[#d4af37] block mb-2">
-                {eyebrow}
-              </span>
-            )}
-            <div className="w-12 h-1 bg-[#d4af37] rounded-full mb-4" />
-            <h2 className={cn("font-extrabold text-white tracking-tight leading-tight", headingSizeCls)}>
+            <h2 className={cn("font-extrabold text-[var(--site-text)] tracking-tight leading-tight", headingSizeCls)}>
               {content.degreeName || "M.Sc. Budget Studies"}
             </h2>
-            <p className="text-sm sm:text-base text-white/70 mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--site-text-muted)] mt-3 leading-relaxed">
               {description ||
                 "Through its flagship M.Sc. programme, the Centre provides advanced training in quantitative analysis, econometrics and financial technology, emphasizing research excellence and community engagement."}
             </p>
@@ -926,47 +889,47 @@ export function SectionRenderer({
 
           {/* 3 Core Academic Pillars */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <InteractiveCard className="bg-[#0c1222] border border-white/10 rounded-2xl p-7 flex flex-col justify-between hover:border-[#d4af37]/40 transition-colors">
+            <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 flex flex-col justify-between hover:border-[var(--site-accent)]/50 transition-colors shadow-sm">
               <div>
-                <div className="w-11 h-11 rounded-xl bg-[#d4af37]/15 text-[#d4af37] flex items-center justify-center mb-5">
+                <div className="w-11 h-11 rounded-xl bg-[var(--site-accent)]/15 text-[var(--site-accent)] flex items-center justify-center mb-5">
                   <BarChart3 size={22} />
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">Quantitative Analysis</h3>
-                <p className="text-xs text-white/60 leading-relaxed font-normal">
+                <h3 className="text-base font-bold text-[var(--site-text)] mb-2">Quantitative Analysis</h3>
+                <p className="text-xs text-[var(--site-text-muted)] leading-relaxed font-normal">
                   Rigorous mathematical modeling, public revenue estimation, and quantitative techniques for analyzing fiscal policy and governance.
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-white/6 text-[11px] font-mono text-[#d4af37]">
+              <div className="mt-5 pt-3 border-t border-[var(--site-border)] text-[11px] font-mono text-[var(--site-accent)]">
                 Pillar 01 · Mathematical Economics
               </div>
             </InteractiveCard>
 
-            <InteractiveCard className="bg-[#0c1222] border border-white/10 rounded-2xl p-7 flex flex-col justify-between hover:border-blue-500/40 transition-colors">
+            <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 flex flex-col justify-between hover:border-blue-500/40 transition-colors shadow-sm">
               <div>
-                <div className="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-5">
+                <div className="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5">
                   <TrendingUp size={22} />
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">Applied Econometrics</h3>
-                <p className="text-xs text-white/60 leading-relaxed font-normal">
+                <h3 className="text-base font-bold text-[var(--site-text)] mb-2">Applied Econometrics</h3>
+                <p className="text-xs text-[var(--site-text-muted)] leading-relaxed font-normal">
                   Empirical inquiry, time-series forecasting, and econometric estimation of union, state, and local government budgets.
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-white/6 text-[11px] font-mono text-blue-400">
+              <div className="mt-5 pt-3 border-t border-[var(--site-border)] text-[11px] font-mono text-blue-600 dark:text-blue-400">
                 Pillar 02 · Empirical Inquiry
               </div>
             </InteractiveCard>
 
-            <InteractiveCard className="bg-[#0c1222] border border-white/10 rounded-2xl p-7 flex flex-col justify-between hover:border-emerald-500/40 transition-colors">
+            <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 flex flex-col justify-between hover:border-emerald-500/40 transition-colors shadow-sm">
               <div>
-                <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+                <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
                   <Sparkles size={22} />
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">Financial Technology</h3>
-                <p className="text-xs text-white/60 leading-relaxed font-normal">
+                <h3 className="text-base font-bold text-[var(--site-text)] mb-2">Financial Technology</h3>
+                <p className="text-xs text-[var(--site-text-muted)] leading-relaxed font-normal">
                   Modern computational analytics, digital public finance systems, and FinTech tools transforming contemporary budget management.
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-white/6 text-[11px] font-mono text-emerald-400">
+              <div className="mt-5 pt-3 border-t border-[var(--site-border)] text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
                 Pillar 03 · Computational FinTech
               </div>
             </InteractiveCard>
@@ -974,17 +937,17 @@ export function SectionRenderer({
 
           {/* Specs Band */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
-            <InteractiveCard className="bg-[#0c1222] border border-white/8 rounded-xl p-5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-white/40">Duration</span>
-              <p className="text-base font-bold text-white mt-1">{content.duration || "2 Years (4 Semesters)"}</p>
+            <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-5 shadow-sm">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--site-text-subtle)]">Duration</span>
+              <p className="text-base font-bold text-[var(--site-text)] mt-1">{content.duration || "2 Years (4 Semesters)"}</p>
             </InteractiveCard>
-            <InteractiveCard className="bg-[#0c1222] border border-white/8 rounded-xl p-5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-white/40">Cohort Intake</span>
-              <p className="text-base font-bold text-white mt-1">{content.intake || "26 Enrolled Scholars"}</p>
+            <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-5 shadow-sm">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--site-text-subtle)]">Cohort Intake</span>
+              <p className="text-base font-bold text-[var(--site-text)] mt-1">{content.intake || "26 Enrolled Students"}</p>
             </InteractiveCard>
-            <InteractiveCard className="bg-[#0c1222] border border-white/8 rounded-xl p-5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-white/40">Academic Focus</span>
-              <p className="text-base font-bold text-[#d4af37] mt-1 truncate" title={content.eligibility}>
+            <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-5 shadow-sm">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--site-text-subtle)]">Academic Focus</span>
+              <p className="text-base font-bold text-[var(--site-accent)] mt-1 truncate" title={content.eligibility}>
                 Budget Studies &amp; Governance
               </p>
             </InteractiveCard>
@@ -1014,12 +977,12 @@ export function SectionRenderer({
       id={section.id}
       onClick={() => isInteractivePreview && onSelectSection?.(section.id)}
       className={cn(
-        "relative transition-all duration-300 border-b border-white/8",
-        isMinimized ? "py-4 sm:py-5 bg-[#060911]" : spacingCls,
+        "relative transition-all duration-300 border-b border-[var(--site-border)]",
+        spacingCls,
         section.isHidden ? "opacity-40 grayscale" : "opacity-100",
         isInteractivePreview &&
           "cursor-pointer hover:outline hover:outline-2 hover:outline-[var(--site-accent)]/50",
-        isSelected && "outline outline-2 outline-[var(--site-accent)] ring-4 ring-[#d4af37]/15 z-10"
+        isSelected && "outline outline-2 outline-[var(--site-accent)] ring-4 ring-[var(--site-accent)]/15 z-10"
       )}
     >
       {/* Invisible anchor for Navbar hash-links with clearance for header and rail */}
@@ -1027,88 +990,19 @@ export function SectionRenderer({
 
       {/* Interactive Selection Banner for Preview Mode */}
       {isInteractivePreview && isSelected && (
-        <div className="absolute top-2 left-4 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[var(--site-accent)] text-[#070a13] shadow-md flex items-center gap-1.5 pointer-events-none">
+        <div className="absolute top-2 left-4 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[var(--site-accent)] text-white shadow-md flex items-center gap-1.5 pointer-events-none">
           <span>Editing: {section.title}</span>
         </div>
       )}
 
       {isInteractivePreview && section.isHidden && (
-        <div className="absolute top-2 right-4 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 pointer-events-none">
+        <div className="absolute top-2 right-4 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40 pointer-events-none">
           <span>Hidden from Public</span>
         </div>
       )}
 
       <div className={widthCls}>
-        {type !== "hero" && !isInteractivePreview ? (
-          <AnimatePresence mode="wait" initial={false}>
-            {isMinimized ? (
-              <motion.div
-                key="collapsed"
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.25, ease: EASINGS.smoothOut }}
-                className="flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-[#0a0f1d] to-[#070a13] border border-white/10 hover:border-[#d4af37]/35 transition-all shadow-md group"
-              >
-                <div className="flex items-center gap-3 truncate">
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white/5 text-[#d4af37] border border-[#d4af37]/20 uppercase shrink-0">
-                    {anchorId || section.type}
-                  </span>
-                  <span className="text-xs sm:text-sm font-semibold text-white/90 truncate">
-                    {section.title}
-                  </span>
-                  <span className="text-[10px] text-white/40 hidden md:inline shrink-0">
-                    (Chapter Minimized)
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsMinimized(false);
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#070a13] bg-[#d4af37] hover:bg-[#edd685] transition-all shadow-sm active:scale-95 shrink-0 ml-3"
-                  aria-label={`Expand chapter: ${section.title}`}
-                >
-                  <Maximize2 size={12} className="stroke-[2.5]" />
-                  <span>Expand</span>
-                </button>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="expanded"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25, ease: EASINGS.smoothOut }}
-              >
-                {/* Floating Chapter Control Strip */}
-                <div className="flex items-center justify-between pb-3 mb-6 border-b border-white/6 text-xs">
-                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-white/35 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]" />
-                    <span>Chapter · {section.title}</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsMinimized(true);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium text-white/40 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/6 hover:border-white/12 transition-all select-none group/min"
-                    title="Minimize this chapter"
-                    aria-label={`Minimize chapter: ${section.title}`}
-                  >
-                    <Minus size={11} className="text-white/40 group-hover/min:text-[#d4af37]" />
-                    <span>Minimize Chapter</span>
-                  </button>
-                </div>
-                {renderedContent}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        ) : (
-          renderedContent
-        )}
+        {renderedContent}
       </div>
     </section>
   );

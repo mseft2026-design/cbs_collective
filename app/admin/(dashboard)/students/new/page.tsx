@@ -39,9 +39,9 @@ export default async function NewStudentPage() {
           <ArrowLeft size={18} />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Add New Scholar</h1>
+          <h1 className="text-2xl font-bold text-white tracking-tight">Add New Student</h1>
           <p className="text-xs text-white/50 mt-0.5">
-            Create a scholar profile for Academic Batch 2026–2028 (Centre for Budget Studies).
+            Create a student profile for Academic Batch 2026–2028 (Centre for Budget Studies).
           </p>
         </div>
       </div>

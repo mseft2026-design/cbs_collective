@@ -41,18 +41,18 @@ export default async function AdminDashboard() {
         <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--site-accent)]/15 text-[var(--site-accent)] border border-[var(--site-accent)]/30 mb-4">
             <Sparkles size={13} />
-            <span>CBS Collective Admin Hub</span>
+            <span>CBS CUSAT Admin Hub</span>
           </div>
           <h1 className="text-3xl font-extrabold text-white tracking-tight">
             Institutional Management & Visual CMS
           </h1>
           <p className="mt-2 text-sm text-white/60 leading-relaxed">
             Welcome to the centralized administration console for the Centre for Budget Studies.
-            Manage batch scholars, edit website content in real time, and customize the visual theme.
+            Manage batch students, edit website content in real time, and customize the visual theme.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/admin/students/new" className="btn-primary text-xs py-2 px-4">
-              <Plus size={14} /> Add New Scholar
+              <Plus size={14} /> Add New Student
             </Link>
             <Link href="/admin/content" className="btn-outline text-xs py-2 px-4">
               <FileEdit size={14} /> Open Visual CMS
@@ -108,21 +108,42 @@ export default async function AdminDashboard() {
         <div className="glass-card p-6 border-white/8">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold text-white/50 uppercase tracking-wider">
-              Active Theme
+              Website Builder
             </span>
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
-              <Palette size={16} />
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+              <Layers size={16} />
             </div>
           </div>
-          <div className="text-lg font-bold text-[var(--site-accent)] capitalize truncate">
-            {theme?.preset?.replace("-", " ") || "Cinematic Dark"}
+          <div className="text-lg font-bold text-white truncate">
+            Visual Suite
           </div>
-          <p className="text-[11px] text-white/40 mt-1">Managed via Appearance Studio</p>
+          <p className="text-[11px] text-white/40 mt-1">Live section editor &amp; layout manager</p>
         </div>
       </div>
 
       {/* Feature Navigation Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Link
+          href="/admin/builder"
+          className="group glass-card p-6 hover:border-[var(--site-accent)]/40 transition-all flex flex-col justify-between"
+        >
+          <div>
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+              <Layers size={20} />
+            </div>
+            <h3 className="text-lg font-bold text-white group-hover:text-[var(--site-accent)] transition-colors">
+              Website Builder
+            </h3>
+            <p className="text-xs text-white/60 mt-1 leading-relaxed">
+              Visual section manager with live responsive preview. Add, reorder, hide, restore, and configure website layout.
+            </p>
+          </div>
+          <div className="mt-5 flex items-center gap-1 text-xs font-semibold text-[var(--site-accent)]">
+            <span>Open Website Builder</span>
+            <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+          </div>
+        </Link>
+
         <Link
           href="/admin/students"
           className="group glass-card p-6 hover:border-[var(--site-accent)]/40 transition-all flex flex-col justify-between"
@@ -163,28 +184,6 @@ export default async function AdminDashboard() {
           </div>
           <div className="mt-5 flex items-center gap-1 text-xs font-semibold text-[var(--site-accent)]">
             <span>Edit Page Content</span>
-            <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-          </div>
-        </Link>
-
-        <Link
-          href="/admin/settings"
-          className="group glass-card p-6 hover:border-[var(--site-accent)]/40 transition-all flex flex-col justify-between"
-        >
-          <div>
-            <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-              <Palette size={20} />
-            </div>
-            <h3 className="text-lg font-bold text-white group-hover:text-[var(--site-accent)] transition-colors">
-              Appearance & Theme
-            </h3>
-            <p className="text-xs text-white/60 mt-1 leading-relaxed">
-              Switch between 5 cinematic presets (Cinematic Dark, Academic Navy, Ivory & Burgundy, etc.)
-              or customize palette colors, fonts, and layout styles with live preview.
-            </p>
-          </div>
-          <div className="mt-5 flex items-center gap-1 text-xs font-semibold text-[var(--site-accent)]">
-            <span>Customize Theme</span>
             <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
           </div>
         </Link>

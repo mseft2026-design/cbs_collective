@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { default: "Admin Suite — CBS Collective", template: "%s | Admin · CBS Collective" },
+  title: { default: "Admin Suite — CBS CUSAT", template: "%s | Admin · CBS CUSAT" },
   robots: { index: false, follow: false },
 };
 

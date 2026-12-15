@@ -1,39 +1,39 @@
 {
   "value": {
-    "preset": "cinematic-dark",
+    "preset": "minimal-light",
     "colors": {
-      "bg": "#090d16",
-      "bgAlt": "#0d1322",
-      "surface": "#131b2e",
-      "surfaceHover": "#182238",
-      "border": "rgba(255, 255, 255, 0.08)",
-      "text": "#f3f5f8",
-      "textMuted": "#8e9bb0",
-      "accent": "#d4af37",
-      "accentHover": "#e5c158",
-      "secondaryAccent": "#a81d34",
-      "btnPrimaryBg": "#d4af37",
-      "btnPrimaryText": "#090d16",
-      "btnSecondaryBorder": "rgba(212, 175, 55, 0.4)",
-      "btnSecondaryText": "#d4af37"
+      "bg": "#FAF6EE",
+      "bgAlt": "#FFF0D8",
+      "surface": "#FFF0D8",
+      "surfaceHover": "#F7E4C4",
+      "border": "#E2D5C3",
+      "text": "#0C1E30",
+      "textMuted": "#4A5A6D",
+      "accent": "#07518A",
+      "accentHover": "#0A63A6",
+      "secondaryAccent": "#F5E500",
+      "btnPrimaryBg": "#07518A",
+      "btnPrimaryText": "#FFFFFF",
+      "btnSecondaryBorder": "#07518A",
+      "btnSecondaryText": "#07518A"
     },
     "typography": {
-      "headingFont": "Inter",
+      "headingFont": "Manrope",
       "bodyFont": "Inter",
       "headingWeight": "700",
       "bodyWeight": "400",
       "baseFontSize": "16px",
-      "letterSpacing": "tight"
+      "letterSpacing": "normal"
     },
     "layout": {
       "contentWidth": "1280px",
-      "sectionSpacing": "spacious",
+      "sectionSpacing": "normal",
       "cardRadius": "12px",
-      "cardStyle": "glass",
+      "cardStyle": "bordered",
       "buttonShape": "rounded-lg",
       "animationIntensity": "subtle"
     }
   },
   "status": "published",
-  "updated_at": "2026-10-14T12:31:54.795Z"
+  "updated_at": "2026-11-14T17:00:00.000Z"
 }

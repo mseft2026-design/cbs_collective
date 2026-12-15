@@ -195,7 +195,7 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
     setError(null);
 
     if (!fullName.trim()) {
-      setError("Scholar's full name is required.");
+      setError("Student's full name is required.");
       return;
     }
 
@@ -291,7 +291,7 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
                   <>
                     <Image
                       src={photoPreview}
-                      alt="Scholar photo preview"
+                      alt="Student photo preview"
                       fill
                       className="object-cover object-center"
                       unoptimized={photoPreview.startsWith("blob:")}
@@ -404,7 +404,7 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
               {/* Display Order */}
               <div className="pt-2">
                 <label htmlFor="sf-order" className={labelCls}>
-                  Batch Sequence / Scholar Order
+                  Batch Sequence / Student Order
                 </label>
                 <input
                   id="sf-order"
@@ -420,7 +420,7 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
                   className={inputCls}
                 />
                 <p className="text-[11px] text-white/40 mt-1">
-                  Determines position in the 26-scholar grid (e.g. 1 through 26).
+                  Determines position in the 26-student grid (e.g. 1 through 26).
                 </p>
               </div>
             </div>
@@ -432,7 +432,7 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
             <div className="glass-card p-6 md:p-8 border-white/8 shadow-xl space-y-5">
               <div className="pb-3 border-b border-white/8">
                 <h3 className="text-base font-bold text-white tracking-tight">
-                  Scholar Information
+                  Student Information
                 </h3>
                 <p className="text-xs text-white/50 mt-0.5">
                   Official name and biographical overview for Academic Batch 2026–2028.
@@ -474,7 +474,7 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
                     setIntroduction(e.target.value);
                     markDirty();
                   }}
-                  placeholder="Summarize the scholar's research focus, academic background, key strengths, or career aspirations at the Centre for Budget Studies…"
+                  placeholder="Summarize the student's research focus, academic background, key strengths, or career aspirations at the Centre for Budget Studies…"
                   className={cn(inputCls, "resize-y min-h-[110px] leading-relaxed")}
                 />
               </div>
@@ -720,7 +720,7 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
                   Saving Profile…
                 </>
               ) : mode === "create" ? (
-                "Create Scholar Profile"
+                "Create Student Profile"
               ) : (
                 "Save Profile Changes"
               )}

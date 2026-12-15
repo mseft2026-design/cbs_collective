@@ -31,7 +31,7 @@ export interface Curriculum {
 export const curriculum: Curriculum = {
   programName: 'M.Sc. Budget Studies',
   duration: '2 Years (4 Semesters)',
-  intake: '26 Enrolled Scholars (Batch 2026–2028)',
+  intake: '26 Enrolled Students (Batch 2026–2028)',
   eligibility: 'Bachelor\'s degree with university entrance qualification in Quantitative Economics, Mathematics, Commerce, or allied disciplines',
 
   // TODO: Replace every course entry (code, title, credits) with data from the

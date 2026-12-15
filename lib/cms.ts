@@ -4,6 +4,7 @@ import {
   SectionMeta,
   HeroContent,
   AboutContent,
+  CusatContent,
   VisionMissionContent,
   AchievementsContent,
   ProgrammeContent,
@@ -12,6 +13,7 @@ import {
   FacultyContent,
   AnnouncementContent,
   FooterContent,
+  HeaderContent,
 } from "@/types/cms";
 import { institution } from "@/config/institution";
 import { faculty } from "@/config/faculty";
@@ -19,6 +21,12 @@ import { curriculum } from "@/config/curriculum";
 import { createClient } from "@/lib/supabase/server";
 
 export const CMS_SECTIONS: SectionMeta[] = [
+  {
+    key: "header",
+    name: "Header & Navigation",
+    description: "Navbar logo, brand title, navigation links, and header button",
+    iconName: "PanelTop",
+  },
   {
     key: "hero",
     name: "Hero Section",
@@ -30,6 +38,12 @@ export const CMS_SECTIONS: SectionMeta[] = [
     name: "About Centre",
     description: "Institutional overview, description, and key statistics",
     iconName: "Building2",
+  },
+  {
+    key: "cusat",
+    name: "CUSAT University Heritage",
+    description: "Parent university profile, rankings, research funding, and recruiter access",
+    iconName: "Landmark",
   },
   {
     key: "vision_mission",
@@ -82,36 +96,117 @@ export const CMS_SECTIONS: SectionMeta[] = [
 ];
 
 export const DEFAULT_CMS_CONTENT: SectionContentMap = {
+  header: {
+    logoUrl: "/images/cbs-logo.png",
+    brandTitle: "CBS CUSAT",
+    brandSubtitle: "Academic Batch 2026–2028 · CUSAT",
+    navLinks: [
+      { id: "nav-home", label: "Home", href: "/", sectionId: "", visible: true, order: 1 },
+      { id: "nav-about", label: "About CBS", href: "/about", sectionId: "about", visible: true, order: 2 },
+      { id: "nav-cusat", label: "About CUSAT", href: "/#cusat", sectionId: "cusat", visible: true, order: 3 },
+      { id: "nav-programme", label: "Programme", href: "/#programme", sectionId: "programme", visible: true, order: 4 },
+      { id: "nav-faculty", label: "Faculty & Leadership", href: "/#faculty", sectionId: "faculty", visible: true, order: 5 },
+      { id: "nav-batch", label: "Our Batch", href: "/#our-batch", sectionId: "our-batch", visible: true, order: 6 },
+    ],
+    ctaText: "Meet Students",
+    ctaUrl: "/#our-batch",
+    ctaVisible: true,
+    showAdminLink: true,
+  },
   hero: {
     badge: "Academic Batch 2026–2028",
     title: "Pioneering Budget Studies & Fiscal Governance",
-    titleHighlight: "CBS Collective · Batch 2026–2028",
+    titleHighlight: "CBS CUSAT · Batch 2026–2028",
     subtitle: "Cochin University of Science and Technology (CUSAT)",
     description:
       "The Centre for Budget Studies (CBS), established in 2012 by Cochin University of Science and Technology (CUSAT), is a pioneering institution dedicated to studying budgetary processes, fiscal management and their implications for governance in India.",
     bgImageUrl: "",
     overlayOpacity: 70,
-    primaryBtnText: "Meet Our Scholars",
+    primaryBtnText: "Meet Our Students",
     primaryBtnLink: "#our-batch",
     secondaryBtnText: "Discover CBS",
     secondaryBtnLink: "/about",
   },
   about: {
-    badge: "Institutional Mandate",
-    title: "Advancing Fiscal Governance & Budgetary Science",
+    badge: "CENTRE FOR BUDGET STUDIES · ESTD. 2012 · CUSAT",
+    title: "Pioneering Fiscal Governance & Budgetary Science in India",
     description:
-      "As one of the few institutions in India specializing in budget studies, CBS addresses critical gaps in budgeting practices across national, state, and local governance levels.",
+      "Established in 2012 by Cochin University of Science and Technology (CUSAT), the Centre for Budget Studies is dedicated to advancing empirical knowledge in budgetary processes, public financial management, and their profound implications for governance.",
     paragraphs: [
       "The Centre for Budget Studies (CBS), established in 2012 by Cochin University of Science and Technology (CUSAT), is a pioneering institution dedicated to studying budgetary processes, fiscal management and their implications for governance in India. As one of the few institutions in the country specializing in budget studies, CBS aims to address gaps in budgeting practices at the national, state and local levels.",
       "Through its flagship M.Sc. programme, the Centre provides advanced training in quantitative analysis, econometrics and financial technology, emphasizing research excellence and community engagement. Its vision is to establish itself as a Centre of Excellence in teaching, research and community outreach within the next decade.",
       "Cochin University of Science and Technology (CUSAT) was reconstituted in February 1986 to promote advanced research across applied sciences, technology, commerce, and social sciences. In the NIRF India Rankings 2025, CUSAT secured the 32nd rank in the university category, 50th in the overall category and 6th among state public universities, featured among the top 1,500 universities globally in Times Higher Education World University Rankings.",
     ],
     stats: [
-      { label: "Cohort Scholars", value: "26", helper: "Batch 2026–2028" },
-      { label: "Established", value: "2012", helper: "Pioneering Centre at CUSAT" },
-      { label: "NIRF University", value: "32nd", helper: "6th State Public University" },
-      { label: "Global Standing", value: "Top 1500", helper: "THE World University Rankings" },
+      { label: "Founding Year", value: "2012", helper: "Established by CUSAT" },
+      { label: "NIRF 2025 Rank", value: "32nd", helper: "University Category (CUSAT)" },
+      { label: "State Public Rank", value: "6th", helper: "Among State Public Universities" },
+      { label: "Academic Batch", value: "2026–2028", helper: "26 Enrolled Students" },
     ],
+  },
+  cusat: {
+    title: "Cochin University of Science and Technology (CUSAT)",
+    description:
+      "The University of Cochin was reconstituted as Cochin University of Science and Technology (CUSAT) in February 1986, with the objective of promoting graduate and postgraduate studies and advanced research in Applied Sciences, Technology, Industry, Commerce, Management and Social Sciences.",
+    logoUrl: "/images/cusat-logo.png",
+    statsOrder: "before_cards",
+    statsCards: [
+      {
+        id: "stat-nirf-univ",
+        value: "32nd",
+        title: "NIRF University Category",
+        description: "National Institutional Ranking Framework (NIRF) India Rankings 2025.",
+        icon: "award",
+        visible: true,
+        order: 1,
+      },
+      {
+        id: "stat-state-public",
+        value: "6th",
+        title: "State Public Universities",
+        description: "Ranked 6th nationwide among state public universities in NIRF 2025.",
+        icon: "shield",
+        visible: true,
+        order: 2,
+      },
+      {
+        id: "stat-world-rank",
+        value: "Top 1,500",
+        title: "World University Rankings",
+        description: "Featured in Times Higher Education World Rankings since 2017 & QS World Rankings.",
+        icon: "globe",
+        visible: true,
+        order: 3,
+      },
+      {
+        id: "stat-nirf-overall",
+        value: "50th",
+        title: "NIRF Overall Category",
+        description: "Comprehensive national ranking across all Indian higher education institutions.",
+        icon: "building",
+        visible: true,
+        order: 4,
+      },
+    ],
+    researchCard: {
+      visible: true,
+      title: "Supported by Premier National Agencies & Global MoUs",
+      description:
+        "CUSAT's research activities receive support and funding from central government agencies such as UGC, DST, DBT and MHRD, as well as international research partners through various Memoranda of Understanding (MoUs). The University hosts numerous national and international academic discussions, seminars and workshops every year.",
+      tags: ["UGC Sponsored", "DST Funded", "DBT Supported", "MHRD Recognized", "Global University MoUs"],
+    },
+    recruiterCard: {
+      visible: true,
+      title: "Industry-Ready Graduates",
+      description:
+        "For recruiters, CUSAT provides access to an exceptional talent pool, with a strong record of successful campus placements and graduates equipped with cutting-edge knowledge and industry-ready skills across technology, engineering, commerce and management, prepared to excel in a globally competitive professional environment.",
+      btnText: "Read Full About Dossier",
+      btnUrl: "/about",
+      btnVisible: true,
+      extLabel: "cusat.ac.in",
+      extUrl: "https://cusat.ac.in",
+      extVisible: true,
+    },
   },
   vision_mission: {
     badge: "Guiding Principles",
@@ -149,7 +244,7 @@ export const DEFAULT_CMS_CONTENT: SectionContentMap = {
     title: "Flagship Postgraduate Programme",
     degreeName: "M.Sc. Budget Studies",
     duration: "2 Years (4 Semesters)",
-    intake: "26 Scholars (Academic Batch 2026–2028)",
+    intake: "26 Students (Academic Batch 2026–2028)",
     eligibility:
       "Bachelor's degree with university qualification in Quantitative Economics, Mathematics, Commerce, or allied disciplines.",
     description:
@@ -180,18 +275,45 @@ export const DEFAULT_CMS_CONTENT: SectionContentMap = {
   announcements: {
     enabled: true,
     badge: "Academic Cohort",
-    message: "CBS Collective · Academic Batch 2026–2028 at Centre for Budget Studies, CUSAT.",
-    linkText: "Meet the Scholars",
+    message: "CBS CUSAT · Academic Batch 2026–2028 at Centre for Budget Studies, CUSAT.",
+    linkText: "Meet the Students",
     linkUrl: "#our-batch",
   },
   footer: {
+    logoUrl: "/images/cbs-logo.png",
+    brandTitle: "CBS CUSAT",
+    brandSubtitle: "Academic Batch 2026–2028",
+    description:
+      "Centre for Budget Studies, Cochin University of Science and Technology (CUSAT). Dedicated to public finance governance, fiscal federalism, state budget analysis, and fostering evidence-based economic research.",
     name: "Centre for Budget Studies",
     university: "Cochin University of Science and Technology",
-    tagline: "CBS Collective · Academic Batch 2026–2028",
+    tagline: "CBS CUSAT · Academic Batch 2026–2028",
     address: "Centre for Budget Studies, CUSAT Main Campus, South Kalamassery, Kochi, Kerala 682022, India",
     email: "cbs@cusat.ac.in",
     phone: "+91 484 2577290",
+    exploreHeading: "Explore Sections",
+    exploreLinks: [
+      { id: "f-home", label: "Home", href: "/", visible: true, order: 1 },
+      { id: "f-about", label: "About Centre (Dossier)", href: "/about", visible: true, order: 2 },
+      { id: "f-cusat", label: "About CUSAT & Rankings", href: "/#cusat", visible: true, order: 3 },
+      { id: "f-batch", label: "Our Batch (26 Students)", href: "/#our-batch", visible: true, order: 4 },
+    ],
+    portalsHeading: "Academic & University Portals",
+    cbsWebsiteUrl: "https://cbs.cusat.ac.in/",
+    cbsWebsiteLabel: "Official Website — Centre for Budget Studies",
+    cbsWebsiteVisible: true,
+    cusatPortalUrl: "https://cusat.ac.in",
+    cusatPortalLabel: "CUSAT Official University Portal",
+    cusatPortalVisible: true,
+    programmeCardTitle: "M.Sc. Budget Studies (Flagship Programme)",
+    programmeCardDescription:
+      "Advanced training in quantitative analysis, econometrics and financial technology at CBS, CUSAT.",
+    programmeCardVisible: true,
+    adminLinkLabel: "Administrator Secure Suite",
+    adminLinkVisible: true,
     copyrightYear: "2026",
+    copyrightText: "CBS CUSAT. Centre for Budget Studies, CUSAT. All rights reserved.",
+    bottomBadge: "Academic Batch 2026–2028",
     socialLinks: {
       website: "https://cusat.ac.in",
       linkedin: "https://linkedin.com",

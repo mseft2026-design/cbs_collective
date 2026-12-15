@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition, useEffect } from "react";
+import Link from "next/link";
 import {
   Monitor,
   Tablet,
@@ -28,6 +29,7 @@ import {
   MoveVertical,
   Activity,
   Play,
+  FileEdit,
   Menu,
   PanelBottom,
 } from "lucide-react";
@@ -785,7 +787,7 @@ export function WebsiteBuilder({
                     </div>
                   </div>
                   <div>
-                    <p className="font-bold text-white text-xs leading-none">CBS Collective</p>
+                    <p className="font-bold text-white text-xs leading-none">CBS CUSAT</p>
                     <p className="text-[9px] text-[#d4af37] uppercase tracking-wider mt-0.5">
                       Academic Batch 2026–2028
                     </p>
@@ -802,7 +804,7 @@ export function WebsiteBuilder({
 
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[var(--site-accent)] text-[#070a13]">
-                    Scholars
+                    Students
                   </span>
                 </div>
               </div>
@@ -839,7 +841,7 @@ export function WebsiteBuilder({
               </div>
             ) : (
               <footer className="bg-[#05070c] border-t border-white/10 p-6 text-center text-xs text-white/50 space-y-1">
-                <p className="font-bold text-white/70">CBS Collective · Academic Batch 2026–2028</p>
+                <p className="font-bold text-white/70">CBS CUSAT · Academic Batch 2026–2028</p>
                 <p className="text-[11px] text-white/40">Centre for Budget Studies, Cochin University of Science and Technology</p>
               </footer>
             )}
@@ -1068,19 +1070,18 @@ export function WebsiteBuilder({
                     {activeSection.type === "cusat" && (
                       <div className="space-y-3 pt-2 border-t border-white/8">
                         <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--site-accent)]">
-                          CUSAT Institutional Profile
+                          CUSAT Institutional Profile &amp; Accolades
                         </p>
-                        <div>
-                          <label className="block text-[11px] text-white/60 mb-1">
-                            Funding Agencies Badge Text
-                          </label>
-                          <input
-                            type="text"
-                            value={activeSection.content.fundingAgencies || ""}
-                            onChange={(e) => updateSectionContent("fundingAgencies", e.target.value)}
-                            className="input-site text-xs py-1.5"
-                          />
-                        </div>
+                        <p className="text-[11px] text-white/50 leading-relaxed">
+                          Manage the NIRF rankings, statistics cards, research funding, and recruiter pipeline cards directly in the Visual CMS Studio.
+                        </p>
+                        <Link
+                          href="/admin/content/cusat"
+                          className="btn-outline text-xs py-2 px-3 flex items-center justify-center gap-1.5 w-full text-center"
+                        >
+                          <FileEdit size={13} />
+                          <span>Open CUSAT Section Editor</span>
+                        </Link>
                       </div>
                     )}
 

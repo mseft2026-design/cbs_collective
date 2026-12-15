@@ -1,7 +1,7 @@
 import { Variants, Transition } from "framer-motion";
 import { EntranceAnimation, MotionIntensity } from "@/types/builder";
 
-// ── PREMIUM MOTION DESIGN SYSTEM (CBS COLLECTIVE 2026) ──────────────────────
+// ── PREMIUM MOTION DESIGN SYSTEM (CBS CUSAT 2026) ──────────────────────
 // Academic, restrained, cinematic easing curves and spring physics.
 
 export const EASINGS = {
