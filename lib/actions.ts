@@ -527,7 +527,12 @@ function normalizePageSectionsConfig(config: any, initialConfig: any) {
 
   return {
     ...config,
-    sections: sections.map((s: any, idx: number) => ({ ...s, order: idx })),
+    sections: sections.map((s: any, idx: number) => {
+      if (s.type === "stats" && s.content?.stat1Label === "Scholars") {
+        return { ...s, order: idx, content: { ...s.content, stat1Label: "Students" } };
+      }
+      return { ...s, order: idx };
+    }),
   };
 }
 

@@ -145,7 +145,7 @@ export function SectionRenderer({
               <Counter value={content.stat1Value || "26"} />
             </div>
             <div className="text-base font-semibold text-[var(--ink)] mt-1">
-              {content.stat1Label || "Students"}
+              {(content.stat1Label || "Students").replace(/Scholars/gi, "Students")}
             </div>
             <p className="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
               Academic Batch 2026–2028 enrolled in the M.Sc. programme.

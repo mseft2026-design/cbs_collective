@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -21,11 +21,23 @@ const DEFAULT_NAV_LINKS: HeaderNavLink[] = [
   { id: "nav-students", label: "Students", href: "/#our-batch", sectionId: "our-batch", visible: true, order: 8 },
 ];
 
+const SCROLL_SPY_IDS = [
+  "cusat",
+  "programme",
+  "technical-skills",
+  "internship-experience",
+  "faculty",
+  "our-batch",
+] as const;
+
 export function Navbar({ header }: { header?: HeaderContent }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
+
+  const isClickScrollingRef = useRef(false);
+  const scrollLockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -41,37 +53,90 @@ export function Navbar({ header }: { header?: HeaderContent }) {
   const ctaUrl = "/#our-batch";
   const showAdminLink = header?.showAdminLink !== false;
 
+  const lockScrollSpyBriefly = useCallback(() => {
+    isClickScrollingRef.current = true;
+    if (scrollLockTimerRef.current) clearTimeout(scrollLockTimerRef.current);
+    scrollLockTimerRef.current = setTimeout(() => {
+      isClickScrollingRef.current = false;
+    }, 850);
+  }, []);
+
+  // Scroll-position based spy against actual <section> bounds (never 0px anchor divs)
   useEffect(() => {
     if (pathname !== "/") return;
-    const sectionIds = [
-      "hero",
-      "about-centre",
-      "cusat",
-      "programme",
-      "technical-skills",
-      "internship-experience",
-      "faculty",
-      "our-batch",
-    ];
-    const observers: IntersectionObserver[] = [];
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) setActiveSection(id);
-          });
-        },
-        { rootMargin: "-25% 0px -55% 0px" }
-      );
-      observer.observe(el);
-      observers.push(observer);
-    });
+    let rafId = 0;
 
-    return () => observers.forEach((obs) => obs.disconnect());
+    const updateActiveFromScroll = () => {
+      if (isClickScrollingRef.current) return;
+
+      if (window.scrollY < 140) {
+        setActiveSection((prev) => (prev === "" ? prev : ""));
+        return;
+      }
+
+      // Trigger line sits just below the 64px sticky header
+      const triggerY = 160;
+      let current = "";
+
+      for (const id of SCROLL_SPY_IDS) {
+        const anchor = document.getElementById(id);
+        const sectionEl = anchor?.closest("section") || anchor;
+        if (!sectionEl) continue;
+        const rect = sectionEl.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = id;
+        }
+      }
+
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateActiveFromScroll();
+      });
+    };
+
+    const handleScrollEnd = () => {
+      isClickScrollingRef.current = false;
+      if (scrollLockTimerRef.current) clearTimeout(scrollLockTimerRef.current);
+      updateActiveFromScroll();
+    };
+
+    updateActiveFromScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scrollend", handleScrollEnd, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (scrollLockTimerRef.current) clearTimeout(scrollLockTimerRef.current);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scrollend", handleScrollEnd);
+    };
   }, [pathname]);
+
+  // Smooth scroll to section on initial hash load (e.g. from /about -> /#cusat)
+  useEffect(() => {
+    if (pathname !== "/" || typeof window === "undefined" || !window.location.hash) return;
+    const targetId = window.location.hash.replace("#", "");
+    if (!targetId) return;
+
+    const timer = setTimeout(() => {
+      const anchor = document.getElementById(targetId);
+      const sectionEl = anchor?.closest("section") || anchor;
+      if (sectionEl) {
+        lockScrollSpyBriefly();
+        setActiveSection(targetId);
+        const targetY = Math.max(0, sectionEl.getBoundingClientRect().top + window.scrollY - 76);
+        window.scrollTo({ top: targetY, behavior: shouldReduceMotion ? "auto" : "smooth" });
+      }
+    }, 120);
+
+    return () => clearTimeout(timer);
+  }, [pathname, lockScrollSpyBriefly, shouldReduceMotion]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -80,17 +145,20 @@ export function Navbar({ header }: { header?: HeaderContent }) {
   const scrollToSection = (targetId: string) => {
     setMobileMenuOpen(false);
     if (pathname === "/") {
+      lockScrollSpyBriefly();
       if (!targetId || targetId === "hero") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        window.history.pushState(null, "", "/");
         setActiveSection("");
+        window.scrollTo({ top: 0, behavior: shouldReduceMotion ? "auto" : "smooth" });
+        window.history.pushState(null, "", "/");
         return;
       }
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        window.history.pushState(null, "", `/#${targetId}`);
+      const anchor = document.getElementById(targetId);
+      const sectionEl = anchor?.closest("section") || anchor;
+      if (sectionEl) {
         setActiveSection(targetId);
+        const targetY = Math.max(0, sectionEl.getBoundingClientRect().top + window.scrollY - 76);
+        window.scrollTo({ top: targetY, behavior: shouldReduceMotion ? "auto" : "smooth" });
+        window.history.pushState(null, "", `/#${targetId}`);
       }
     } else {
       window.location.href = targetId ? `/#${targetId}` : "/";
@@ -125,7 +193,7 @@ export function Navbar({ header }: { header?: HeaderContent }) {
             </span>
           </Link>
 
-          <nav aria-label="Main Navigation" className="hidden xl:flex items-center gap-0.5">
+          <nav aria-label="Main Navigation" className="relative z-0 hidden xl:flex items-center gap-0.5">
             {navLinks.map((link) => {
               const isHome = link.href === "/";
               const isAbout = link.href === "/about";
@@ -161,12 +229,12 @@ export function Navbar({ header }: { header?: HeaderContent }) {
                       transition={
                         shouldReduceMotion
                           ? { duration: 0 }
-                          : { type: "spring", stiffness: 420, damping: 34 }
+                          : { type: "spring", stiffness: 380, damping: 32, mass: 0.8 }
                       }
-                      className="absolute inset-0 rounded-md bg-[var(--bg)] border border-[var(--border)] -z-10"
+                      className="absolute inset-0 rounded-md bg-[var(--bg)] border border-[var(--border)] z-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                     />
                   )}
-                  <span>{link.label}</span>
+                  <span className="relative z-10">{link.label}</span>
                 </Link>
               );
             })}
@@ -234,26 +302,41 @@ export function Navbar({ header }: { header?: HeaderContent }) {
             className="xl:hidden overflow-hidden border-t border-[var(--border)] bg-[var(--surface)]"
           >
             <nav aria-label="Mobile Navigation" className="container-site py-4 flex flex-col gap-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.id}
-                  href={link.href}
-                  onClick={(e) => {
-                    if (link.href.startsWith("/#") && pathname === "/") {
-                      e.preventDefault();
-                      scrollToSection(link.sectionId);
-                    } else if (link.href === "/" && pathname === "/") {
-                      e.preventDefault();
-                      scrollToSection("");
-                    } else {
-                      setMobileMenuOpen(false);
-                    }
-                  }}
-                  className="px-3 py-2.5 rounded-md text-sm font-medium text-[var(--text)] hover:bg-[var(--bg)]"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const isHome = link.href === "/";
+                const isAbout = link.href === "/about";
+                const isCurrent = isAbout
+                  ? pathname === "/about"
+                  : isHome
+                  ? pathname === "/" && !activeSection
+                  : pathname === "/" && activeSection === link.sectionId;
+
+                return (
+                  <Link
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => {
+                      if (link.href.startsWith("/#") && pathname === "/") {
+                        e.preventDefault();
+                        scrollToSection(link.sectionId);
+                      } else if (link.href === "/" && pathname === "/") {
+                        e.preventDefault();
+                        scrollToSection("");
+                      } else {
+                        setMobileMenuOpen(false);
+                      }
+                    }}
+                    className={cn(
+                      "px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
+                      isCurrent
+                        ? "bg-[var(--bg)] text-[var(--ink)] font-semibold border border-[var(--border)]"
+                        : "text-[var(--text)] hover:bg-[var(--bg)]"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
               <div className="pt-3 mt-2 border-t border-[var(--border)] flex flex-col gap-2">
                 <Link
                   href={ctaUrl}

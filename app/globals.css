@@ -490,7 +490,6 @@
 
   .input-site {
     width: 100%;
-    padding: 0.65rem 0.9rem;
     border: 1px solid var(--site-border);
     border-radius: 8px;
     font-size: 0.875rem;
@@ -498,6 +497,10 @@
     color: var(--site-text);
     outline: none;
     transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  :where(.input-site) {
+    padding: 0.65rem 0.9rem;
   }
 
   .input-site:focus {
