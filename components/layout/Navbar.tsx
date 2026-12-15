@@ -93,9 +93,10 @@ export function Navbar({ header }: { header?: HeaderContent }) {
       "about-centre",
       "cusat",
       "programme",
+      "technical-skills",
+      "internship-experience",
       "vision-mission",
       "milestones",
-      "research",
       "faculty",
       "our-batch",
     ];

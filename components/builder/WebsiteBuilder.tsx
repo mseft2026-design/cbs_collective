@@ -1085,6 +1085,39 @@ export function WebsiteBuilder({
                       </div>
                     )}
 
+                    {/* Technical Skills & Internship Experience & Faculty fields */}
+                    {(activeSection.type === "technical_skills" ||
+                      activeSection.type === "internship_experience" ||
+                      activeSection.type === "faculty") && (
+                      <div className="space-y-3 pt-2 border-t border-white/8">
+                        {(activeSection.type === "technical_skills" ||
+                          activeSection.type === "internship_experience") && (
+                          <div>
+                            <label className="block text-xs font-bold text-white/70 uppercase tracking-wider mb-1">
+                              Subtitle
+                            </label>
+                            <input
+                              type="text"
+                              value={activeSection.content.subtitle || ""}
+                              onChange={(e) => updateSectionContent("subtitle", e.target.value)}
+                              placeholder="Section subtitle"
+                              className="input-site text-xs py-2"
+                            />
+                          </div>
+                        )}
+                        <p className="text-[11px] text-white/50 leading-relaxed">
+                          Manage individual items, logos, categories, reordering, and visibility in the Visual CMS Studio.
+                        </p>
+                        <Link
+                          href={`/admin/content/${activeSection.type}`}
+                          className="btn-outline text-xs py-2 px-3 flex items-center justify-center gap-1.5 w-full text-center"
+                        >
+                          <FileEdit size={13} />
+                          <span>Open Section Item Editor</span>
+                        </Link>
+                      </div>
+                    )}
+
                     {/* Programme fields */}
                     {activeSection.type === "programme" && (
                       <div className="space-y-3 pt-2 border-t border-white/8">

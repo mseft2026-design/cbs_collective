@@ -549,7 +549,9 @@ export default async function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(facultyCms?.members && facultyCms.members.length > 0 ? facultyCms.members : faculty).map((member: any) => (
+            {(facultyCms?.members && facultyCms.members.length > 0 ? facultyCms.members : faculty)
+              .filter((member: any) => !member.isHidden)
+              .map((member: any) => (
               <FacultyCard key={member.id} member={member} />
             ))}
           </div>

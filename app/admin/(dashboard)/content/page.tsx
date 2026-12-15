@@ -17,6 +17,8 @@ import {
   CheckCircle2,
   Palette,
   FileEdit,
+  Cpu,
+  Briefcase,
 } from "lucide-react";
 import { CMS_SECTIONS, getAllCmsContent } from "@/lib/cms";
 import { SectionKey } from "@/types/cms";
@@ -36,6 +38,8 @@ const iconMap: Record<string, any> = {
   Footprints,
   Landmark,
   PanelTop,
+  Cpu,
+  Briefcase,
 };
 
 export default async function AdminContentPage() {

@@ -30,7 +30,7 @@
         "title": "Pioneering Budget Studies & Fiscal Governance",
         "titleHighlight": "CBS CUSAT · Batch 2026–2028",
         "description": "The Centre for Budget Studies (CBS), established in 2012 by Cochin University of Science and Technology (CUSAT), is a pioneering institution dedicated to studying budgetary processes, fiscal management and their implications for governance in India.",
-        "primaryBtnText": "Meet Our Interns",
+        "primaryBtnText": "Meet Our Students",
         "primaryBtnLink": "#our-batch",
         "secondaryBtnText": "Discover CBS",
         "secondaryBtnLink": "/about",
@@ -159,34 +159,56 @@
       }
     },
     {
-      "id": "sec-research",
-      "type": "research",
-      "title": "Research Focus Domains",
+      "id": "sec-technical-skills",
+      "type": "technical_skills",
+      "title": "Technical Skills",
       "order": 5,
       "isHidden": false,
       "isDeleted": false,
       "layout": {
         "spacing": "comfortable",
         "headingSize": "large",
-        "showEyebrow": true,
+        "showEyebrow": false,
         "contentWidth": "wide",
-        "layoutPreset": "four-column-cards",
+        "layoutPreset": "single-column",
         "verticalAlign": "center",
         "horizontalAlign": "left",
         "mobileTextCenter": false,
         "mobileStackReverse": false
       },
       "content": {
-        "eyebrow": "Research Domains",
-        "title": "Research Focus & Specialisations",
-        "description": "Key focus areas guiding empirical enquiry and student research thesis projects."
+        "title": "Technical Skills",
+        "subtitle": ""
+      }
+    },
+    {
+      "id": "sec-internship-experience",
+      "type": "internship_experience",
+      "title": "Internship Experience",
+      "order": 6,
+      "isHidden": false,
+      "isDeleted": false,
+      "layout": {
+        "spacing": "comfortable",
+        "headingSize": "large",
+        "showEyebrow": false,
+        "contentWidth": "wide",
+        "layoutPreset": "single-column",
+        "verticalAlign": "center",
+        "horizontalAlign": "left",
+        "mobileTextCenter": false,
+        "mobileStackReverse": false
+      },
+      "content": {
+        "title": "Internship Experience",
+        "subtitle": "CBS students have previously interned at these organisations."
       }
     },
     {
       "id": "sec-vision-mission",
       "type": "vision_mission",
       "title": "Vision & Strategic Mission",
-      "order": 6,
+      "order": 7,
       "isHidden": false,
       "isDeleted": false,
       "layout": {
@@ -211,7 +233,7 @@
       "id": "sec-milestones",
       "type": "milestones",
       "title": "Achievements & Milestones",
-      "order": 7,
+      "order": 8,
       "isHidden": false,
       "isDeleted": false,
       "layout": {
@@ -235,7 +257,7 @@
       "id": "sec-faculty",
       "type": "faculty",
       "title": "Academic Leadership & Mentorship",
-      "order": 8,
+      "order": 9,
       "isHidden": false,
       "isDeleted": false,
       "layout": {
@@ -259,7 +281,7 @@
       "id": "sec-students",
       "type": "students",
       "title": "Our Batch (26 Students Directory)",
-      "order": 9,
+      "order": 10,
       "isHidden": false,
       "isDeleted": false,
       "isProtected": true,

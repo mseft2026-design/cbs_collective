@@ -20,26 +20,28 @@ const TYPE_TO_ANCHOR: Record<string, string> = {
   cusat: "cusat",
   vision_mission: "vision-mission",
   curriculum: "curriculum",
+  technical_skills: "technical-skills",
+  internship_experience: "internship-experience",
   programme: "programme",
   faculty: "faculty",
   students: "our-batch",
   milestones: "milestones",
-  research: "research",
 };
 
 // Map from section type → human-readable rail label
 const TYPE_TO_LABEL: Record<string, { label: string; shortLabel: string }> = {
-  hero:           { label: "Executive Briefing",   shortLabel: "Overview"   },
-  stats:          { label: "Key Statistics",        shortLabel: "Stats"      },
-  about:          { label: "About the Centre",      shortLabel: "About"      },
-  cusat:          { label: "About CUSAT",           shortLabel: "CUSAT"      },
-  vision_mission: { label: "Vision & Mission",      shortLabel: "Vision"     },
-  curriculum:     { label: "Curriculum",            shortLabel: "Curriculum" },
-  programme:      { label: "M.Sc. Programme",       shortLabel: "Programme"  },
-  faculty:        { label: "Faculty & Leadership",  shortLabel: "Faculty"    },
-  students:       { label: "2026–2028 Students",    shortLabel: "Students"   },
-  milestones:     { label: "Milestones",            shortLabel: "Milestones" },
-  research:       { label: "Research",             shortLabel: "Research"   },
+  hero:                  { label: "Executive Briefing",     shortLabel: "Overview"    },
+  stats:                 { label: "Key Statistics",         shortLabel: "Stats"       },
+  about:                 { label: "About the Centre",       shortLabel: "About"       },
+  cusat:                 { label: "About CUSAT",            shortLabel: "CUSAT"       },
+  vision_mission:        { label: "Vision & Mission",       shortLabel: "Vision"      },
+  curriculum:            { label: "Curriculum",             shortLabel: "Curriculum"  },
+  technical_skills:      { label: "Technical Skills",       shortLabel: "Skills"      },
+  internship_experience: { label: "Internship Experience",  shortLabel: "Internships" },
+  programme:             { label: "M.Sc. Programme",        shortLabel: "Programme"   },
+  faculty:               { label: "Faculty & Leadership",   shortLabel: "Faculty"     },
+  students:              { label: "2026–2028 Students",     shortLabel: "Students"    },
+  milestones:            { label: "Milestones",             shortLabel: "Milestones"  },
 };
 
 export interface RailSection {

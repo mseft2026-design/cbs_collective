@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" fill="none">
+  <!-- pandas icon -->
+  <g transform="translate(52,8)">
+    <rect x="12" y="14" width="11" height="24" rx="1" fill="#130754"/>
+    <rect x="12" y="54" width="11" height="24" rx="1" fill="#130754"/>
+    <rect x="12" y="41" width="11" height="10" rx="1" fill="#FFCA00"/>
+    <rect x="29" y="0" width="11" height="68" rx="1" fill="#130754"/>
+    <rect x="46" y="4" width="11" height="24" rx="1" fill="#130754"/>
+    <rect x="46" y="44" width="11" height="24" rx="1" fill="#130754"/>
+    <rect x="46" y="31" width="11" height="10" rx="1" fill="#E70488"/>
+    <rect x="63" y="10" width="11" height="68" rx="1" fill="#130754"/>
+  </g>
+  <text x="90" y="114" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="30" fill="#130754" letter-spacing="-0.5">pandas</text>
+</svg>

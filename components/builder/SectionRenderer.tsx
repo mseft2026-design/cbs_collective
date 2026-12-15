@@ -45,6 +45,8 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { EASINGS, VIEWPORT_ONCE, staggerChild } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { FacultyCard } from "@/components/institution/FacultyCard";
+import { TechnicalSkillsSection } from "@/components/institution/TechnicalSkillsSection";
+import { InternshipExperienceSection } from "@/components/institution/InternshipExperienceSection";
 import { faculty as defaultFaculty } from "@/config/faculty";
 
 // Map section types → anchor IDs expected by Navbar hash-links
@@ -55,11 +57,12 @@ const SECTION_ANCHOR_MAP: Partial<Record<string, string>> = {
   cusat: "cusat",
   vision_mission: "vision-mission",
   curriculum: "curriculum",
+  technical_skills: "technical-skills",
+  internship_experience: "internship-experience",
   programme: "programme",
   faculty: "faculty",
   students: "our-batch",
   milestones: "milestones",
-  research: "research",
 };
 
 interface SectionRendererProps {
@@ -688,58 +691,34 @@ export function SectionRenderer({
         />
       )}
 
-      {/* ── 7. RESEARCH ───────────────────────────────────────────── */}
-      {type === "research" && (
-        <div>
-          <div className="max-w-2xl mb-12">
-            <MaskedHeading
-              as="h2"
-              className={cn("font-extrabold text-[var(--site-text)] tracking-tight", headingSizeCls)}
-              stagger={0.08}
-            >
-              {title || "Research Focus & Specialisations"}
-            </MaskedHeading>
-            {description && (
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.5, delay: 0.3, ease: EASINGS.smoothOut }}
-                className="text-sm text-[var(--site-text-muted)] mt-3"
-              >
-                {description}
-              </motion.p>
-            )}
-          </div>
+      {/* ── 7A. TECHNICAL SKILLS ──────────────────────────────────── */}
+      {type === "technical_skills" && (
+        <TechnicalSkillsSection
+          data={{
+            ...(cmsFallback?.technical_skills || { title: "Technical Skills", skills: [] }),
+            ...(content?.title ? { title: content.title } : {}),
+            ...(content?.subtitle !== undefined ? { subtitle: content.subtitle } : {}),
+          }}
+          headingSizeCls={headingSizeCls}
+        />
+      )}
 
-          <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
-            }}
-          >
-            {(cmsFallback?.research?.areas || []).map((area: any, i: number) => (
-              <motion.div key={i} variants={staggerChild}>
-                <TiltCard
-                  className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-6 flex flex-col justify-between hover:border-[var(--site-accent)]/40 transition-colors h-full shadow-sm"
-                  maxTilt={7}
-                >
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-4">
-                      <Microscope size={20} />
-                    </div>
-                    <h3 className="text-base font-bold text-[var(--site-text)] mb-2">{area.title}</h3>
-                    <p className="text-xs text-[var(--site-text-muted)] leading-relaxed">{area.description}</p>
-                  </div>
-                </TiltCard>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
+      {/* ── 7B. INTERNSHIP EXPERIENCE ─────────────────────────────── */}
+      {type === "internship_experience" && (
+        <InternshipExperienceSection
+          data={{
+            ...(cmsFallback?.internship_experience || {
+              title: "Internship Experience",
+              subtitle: "CBS students have previously interned at these organisations.",
+              categories: [],
+              capstoneTitle: "Industry-Guided Capstone Projects",
+              capstoneAreas: [],
+            }),
+            ...(content?.title ? { title: content.title } : {}),
+            ...(content?.subtitle ? { subtitle: content.subtitle } : {}),
+          }}
+          headingSizeCls={headingSizeCls}
+        />
       )}
 
       {/* ── 8. FACULTY ────────────────────────────────────────────── */}
@@ -779,7 +758,9 @@ export function SectionRenderer({
             {(cmsFallback?.faculty?.members?.length
               ? cmsFallback.faculty.members
               : defaultFaculty
-            ).map((fac: any, i: number) => (
+            )
+              .filter((fac: any) => !fac.isHidden)
+              .map((fac: any, i: number) => (
               <motion.div key={fac.id || i} variants={staggerChild} className="h-full">
                 <FacultyCard member={fac} />
               </motion.div>

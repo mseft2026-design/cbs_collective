@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100" fill="none">
+  <!-- NumPy 3D Cube -->
+  <g transform="translate(8,8)">
+    <!-- Top face -->
+    <polygon points="44,4 78,20 44,36 10,20" fill="#4DABCF"/>
+    <line x1="27" y1="12" x2="61" y2="28" stroke="#FFFFFF" stroke-width="2.5"/>
+    <line x1="61" y1="12" x2="27" y2="28" stroke="#FFFFFF" stroke-width="2.5"/>
+    <!-- Left face (N) -->
+    <polygon points="8,24 41,40 41,80 8,64" fill="#2265B6"/>
+    <path d="M16 60V34l18 22V38" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Right face -->
+    <polygon points="47,40 80,24 80,64 47,80" fill="#4DABCF"/>
+    <line x1="63.5" y1="32" x2="63.5" y2="72" stroke="#FFFFFF" stroke-width="2.5"/>
+    <line x1="47" y1="60" x2="80" y2="44" stroke="#FFFFFF" stroke-width="2.5"/>
+  </g>
+  <!-- NumPy Wordmark -->
+  <text x="102" y="61" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="30" fill="#2265B6" letter-spacing="-0.5">NumPy</text>
+</svg>

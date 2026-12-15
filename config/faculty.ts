@@ -13,6 +13,7 @@ export interface Faculty {
   email?: string;
   photo: string;
   bio?: string;
+  isHidden?: boolean;
 }
 
 export const faculty: Faculty[] = [
@@ -35,5 +36,12 @@ export const faculty: Faculty[] = [
     title: "Assistant Professor",
     department: "Centre for Budget Studies",
     photo: "/images/faculty/dr-elizabeth-joy.png",
+  },
+  {
+    id: "faculty-haseena-akbar",
+    name: "Dr. Haseena Akbar",
+    title: "Assistant Professor",
+    department: "Centre for Budget Studies",
+    photo: "/images/faculty/dr-haseena-akbar.jpg",
   },
 ];

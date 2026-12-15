@@ -19,6 +19,11 @@ import {
 } from "lucide-react";
 import { SectionKey } from "@/types/cms";
 import { saveSectionContent, uploadCmsAsset } from "@/lib/actions";
+import { TechnicalSkillsEditor } from "@/components/admin/cms/TechnicalSkillsEditor";
+import { InternshipExperienceEditor } from "@/components/admin/cms/InternshipExperienceEditor";
+import { FacultyEditor } from "@/components/admin/cms/FacultyEditor";
+import { TechnicalSkillsSection } from "@/components/institution/TechnicalSkillsSection";
+import { InternshipExperienceSection } from "@/components/institution/InternshipExperienceSection";
 
 interface SectionEditorProps {
   sectionKey: SectionKey;
@@ -65,6 +70,23 @@ export function SectionEditor({
     } finally {
       setSaving(false);
       setPublishing(false);
+    }
+  }
+
+  async function uploadAssetFile(file: File): Promise<string> {
+    setUploadingAsset(true);
+    setStatusMsg(null);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await uploadCmsAsset(formData);
+      setStatusMsg({ type: "success", text: "Image uploaded successfully." });
+      return res.url;
+    } catch (err: any) {
+      setStatusMsg({ type: "error", text: err.message || "Upload failed" });
+      throw err;
+    } finally {
+      setUploadingAsset(false);
     }
   }
 
@@ -454,7 +476,7 @@ export function SectionEditor({
                     value={content.titleHighlight || ""}
                     onChange={(e) => updateField("titleHighlight", e.target.value)}
                     className="input-site text-sm"
-                    placeholder="CBS Collective"
+                    placeholder="CBS CUSAT"
                   />
                 </div>
               </div>
@@ -1795,8 +1817,32 @@ export function SectionEditor({
             </div>
           )}
 
-          {/* Fallback for other sections (curriculum, research, faculty) - JSON/General editor */}
-          {!["header", "hero", "about", "cusat", "vision_mission", "achievements", "programme", "announcements", "footer"].includes(
+          {sectionKey === "technical_skills" && (
+            <TechnicalSkillsEditor
+              content={content}
+              onChange={setContent}
+              onUploadImage={uploadAssetFile}
+            />
+          )}
+
+          {sectionKey === "internship_experience" && (
+            <InternshipExperienceEditor
+              content={content}
+              onChange={setContent}
+              onUploadImage={uploadAssetFile}
+            />
+          )}
+
+          {sectionKey === "faculty" && (
+            <FacultyEditor
+              content={content}
+              onChange={setContent}
+              onUploadImage={uploadAssetFile}
+            />
+          )}
+
+          {/* Fallback for other sections (curriculum, research) - JSON/General editor */}
+          {!["header", "hero", "about", "cusat", "vision_mission", "achievements", "programme", "announcements", "footer", "technical_skills", "internship_experience", "faculty"].includes(
             sectionKey
           ) && (
             <div className="space-y-4">
@@ -1851,35 +1897,43 @@ export function SectionEditor({
           </div>
 
           <div className="p-6 rounded-2xl bg-[#090d16] border border-white/10 space-y-4">
-            {content.badge && (
-              <span className="section-label">{content.badge}</span>
-            )}
-            <h2 className="text-2xl md:text-3xl font-extrabold text-white">
-              {content.title || title}{" "}
-              {content.titleHighlight && (
-                <span className="text-[var(--site-accent)]">{content.titleHighlight}</span>
-              )}
-            </h2>
-            {content.subtitle && (
-              <p className="text-sm font-semibold text-white/70">{content.subtitle}</p>
-            )}
-            {content.description && (
-              <p className="text-sm text-white/60 leading-relaxed max-w-3xl">
-                {content.description}
-              </p>
-            )}
-
-            {content.primaryBtnText && (
-              <div className="pt-2 flex gap-3">
-                <span className="btn-primary text-xs py-2 px-4 cursor-default">
-                  {content.primaryBtnText}
-                </span>
-                {content.secondaryBtnText && (
-                  <span className="btn-outline text-xs py-2 px-4 cursor-default">
-                    {content.secondaryBtnText}
-                  </span>
+            {sectionKey === "technical_skills" ? (
+              <TechnicalSkillsSection data={content} />
+            ) : sectionKey === "internship_experience" ? (
+              <InternshipExperienceSection data={content} />
+            ) : (
+              <>
+                {content.badge && (
+                  <span className="section-label">{content.badge}</span>
                 )}
-              </div>
+                <h2 className="text-2xl md:text-3xl font-extrabold text-white">
+                  {content.title || title}{" "}
+                  {content.titleHighlight && (
+                    <span className="text-[var(--site-accent)]">{content.titleHighlight}</span>
+                  )}
+                </h2>
+                {content.subtitle && (
+                  <p className="text-sm font-semibold text-white/70">{content.subtitle}</p>
+                )}
+                {content.description && (
+                  <p className="text-sm text-white/60 leading-relaxed max-w-3xl">
+                    {content.description}
+                  </p>
+                )}
+
+                {content.primaryBtnText && (
+                  <div className="pt-2 flex gap-3">
+                    <span className="btn-primary text-xs py-2 px-4 cursor-default">
+                      {content.primaryBtnText}
+                    </span>
+                    {content.secondaryBtnText && (
+                      <span className="btn-outline text-xs py-2 px-4 cursor-default">
+                        {content.secondaryBtnText}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>

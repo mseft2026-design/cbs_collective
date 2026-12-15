@@ -7,6 +7,8 @@ export type SectionKey =
   | "achievements"
   | "programme"
   | "curriculum"
+  | "technical_skills"
+  | "internship_experience"
   | "research"
   | "faculty"
   | "announcements"
@@ -133,6 +135,7 @@ export interface FacultyItem {
   email?: string;
   photo?: string;
   bio?: string;
+  isHidden?: boolean;
 }
 
 export interface FacultyContent {
@@ -140,6 +143,58 @@ export interface FacultyContent {
   title: string;
   description: string;
   members: FacultyItem[];
+}
+
+export interface TechnicalSkillItem {
+  id: string;
+  name: string;
+  logoUrl: string;
+  description?: string;
+  invertInDark?: boolean;
+  isHidden?: boolean;
+  order: number;
+}
+
+export interface TechnicalSkillsContent {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+  skills: TechnicalSkillItem[];
+}
+
+export interface InternshipOrganisationItem {
+  id: string;
+  name: string;
+  logoUrl?: string;
+  description?: string;
+  isHidden?: boolean;
+  order: number;
+}
+
+export interface InternshipCategoryItem {
+  id: string;
+  name: string;
+  isHidden?: boolean;
+  order: number;
+  organisations: InternshipOrganisationItem[];
+}
+
+export interface CapstoneProjectAreaItem {
+  id: string;
+  title: string;
+  description?: string;
+  icon?: string;
+  isHidden?: boolean;
+  order: number;
+}
+
+export interface InternshipExperienceContent {
+  title: string;
+  subtitle: string;
+  categories: InternshipCategoryItem[];
+  capstoneTitle: string;
+  capstoneHidden?: boolean;
+  capstoneAreas: CapstoneProjectAreaItem[];
 }
 
 export interface AnnouncementContent {
@@ -241,6 +296,8 @@ export type SectionContentMap = {
   achievements: AchievementsContent;
   programme: ProgrammeContent;
   curriculum: CurriculumContent;
+  technical_skills: TechnicalSkillsContent;
+  internship_experience: InternshipExperienceContent;
   research: ResearchContent;
   faculty: FacultyContent;
   announcements: AnnouncementContent;

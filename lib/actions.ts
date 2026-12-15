@@ -507,6 +507,30 @@ export async function adminLogout() {
 
 // ── VISUAL BUILDER CONFIG ACTIONS ────────────────────────────────────────────
 
+function normalizePageSectionsConfig(config: any, initialConfig: any) {
+  if (!config || !Array.isArray(config.sections)) return initialConfig;
+  const sections = config.sections.filter((s: any) => s.type !== "research");
+  const hasTech = sections.some((s: any) => s.type === "technical_skills");
+  const hasIntern = sections.some((s: any) => s.type === "internship_experience");
+
+  if (!hasTech || !hasIntern) {
+    const defaultTech = initialConfig.sections.find((s: any) => s.type === "technical_skills");
+    const defaultIntern = initialConfig.sections.find((s: any) => s.type === "internship_experience");
+    const progIdx = sections.findIndex((s: any) => s.type === "programme");
+    const insertAt = progIdx >= 0 ? progIdx + 1 : Math.min(5, sections.length);
+    const toInsert = [
+      ...(!hasTech && defaultTech ? [defaultTech] : []),
+      ...(!hasIntern && defaultIntern ? [defaultIntern] : []),
+    ];
+    sections.splice(insertAt, 0, ...toInsert);
+  }
+
+  return {
+    ...config,
+    sections: sections.map((s: any, idx: number) => ({ ...s, order: idx })),
+  };
+}
+
 export async function getPageSectionsConfig(previewDraft = false): Promise<any> {
   const { INITIAL_PAGE_CONFIG } = await import("@/lib/builder");
 
@@ -524,7 +548,7 @@ export async function getPageSectionsConfig(previewDraft = false): Promise<any> 
 
     const { data, error } = await query.maybeSingle();
     if (!error && data?.value?.sections?.length) {
-      return data.value;
+      return normalizePageSectionsConfig(data.value, INITIAL_PAGE_CONFIG);
     }
   } catch {
     // Supabase query failed or table not found
@@ -538,7 +562,7 @@ export async function getPageSectionsConfig(previewDraft = false): Promise<any> 
       if (!previewDraft && local.status !== "published") {
         return INITIAL_PAGE_CONFIG;
       }
-      return local;
+      return normalizePageSectionsConfig(local, INITIAL_PAGE_CONFIG);
     }
   } catch {
     // Ignore fallback errors

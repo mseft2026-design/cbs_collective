@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" fill="none">
+  <!-- Right spreadsheet body -->
+  <rect x="34" y="10" width="74" height="90" rx="6" fill="#185C37"/>
+  <rect x="34" y="10" width="74" height="22.5" rx="6" fill="#21A366"/>
+  <rect x="34" y="32.5" width="37" height="22.5" fill="#107C41"/>
+  <rect x="71" y="32.5" width="37" height="22.5" fill="#21A366"/>
+  <rect x="34" y="55" width="37" height="22.5" fill="#185C37"/>
+  <rect x="71" y="55" width="37" height="22.5" fill="#107C41"/>
+  <rect x="71" y="10" width="37" height="22.5" rx="4" fill="#33C481"/>
+  <!-- Left X badge -->
+  <rect x="10" y="28" width="54" height="54" rx="7" fill="#107C41"/>
+  <path d="M25 41l12 14-12 14h7l8.5-10.2L49 69h7L44 55l12-14h-7l-8.5 10.2L32 41h-7z" fill="#FFFFFF"/>
+</svg>

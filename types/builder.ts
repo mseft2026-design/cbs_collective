@@ -6,6 +6,8 @@ export type SectionType =
   | "vision_mission"
   | "programme"
   | "curriculum"
+  | "technical_skills"
+  | "internship_experience"
   | "milestones"
   | "research"
   | "faculty"
