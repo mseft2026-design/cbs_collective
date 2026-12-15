@@ -6,7 +6,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { FileText, User } from "lucide-react";
 import { LinkedInIcon } from "@/components/icons/LinkedInIcon";
 import { StudentWithUrls } from "@/types/student";
-import { VIEWPORT_ONCE } from "@/lib/motion";
 
 interface StudentCardProps {
   student: StudentWithUrls;
@@ -22,12 +21,12 @@ export function StudentCard({ student, index = 0 }: StudentCardProps) {
 
   return (
     <motion.article
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={VIEWPORT_ONCE}
+      viewport={{ once: true, amount: "some", margin: "120px 0px 80px 0px" }}
       transition={{
-        duration: 0.35,
-        delay: shouldReduceMotion ? 0 : Math.min((index % 4) * 0.05, 0.2),
+        duration: 0.3,
+        delay: shouldReduceMotion ? 0 : Math.min((index % 4) * 0.04, 0.15),
         ease: [0.16, 1, 0.3, 1],
       }}
       className="group relative flex flex-col h-full rounded-xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-hover)] hover:border-[var(--accent)]/60"

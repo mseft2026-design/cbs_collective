@@ -935,9 +935,9 @@ export function SectionRenderer({
 
   const anchorId = SECTION_ANCHOR_MAP[section.type];
 
-  // If hero type, HeroReveal already handles its internal animation; otherwise wrap in ScrollReveal
+  // Hero and Students sections manage their own visibility so hash-navigation never waits on tall containers
   const renderedContent =
-    type === "hero" ? (
+    type === "hero" || type === "students" ? (
       innerContent
     ) : (
       <ScrollReveal

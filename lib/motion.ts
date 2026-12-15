@@ -210,14 +210,14 @@ export const cardInteractiveVariants = {
 // ── DEFAULT VIEWPORT TRIGGER ─────────────────────────────────────────────────
 export const VIEWPORT_ONCE = {
   once: true,
-  margin: "-60px",
-  amount: 0.15 as const,
+  margin: "80px 0px -20px 0px",
+  amount: "some" as const,
 };
 
 export const VIEWPORT_EAGER = {
   once: true,
-  margin: "-40px",
-  amount: 0.1 as const,
+  margin: "120px 0px 0px 0px",
+  amount: "some" as const,
 };
 
 // ── STAGGER CHILDREN (each child gets a fade-up) ────────────────────────────
