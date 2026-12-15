@@ -2,8 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { TechnicalSkillsContent, TechnicalSkillItem } from "@/types/cms";
-import { MaskedHeading } from "@/components/motion/MaskedHeading";
-import { EASINGS, VIEWPORT_ONCE } from "@/lib/motion";
+import { VIEWPORT_ONCE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface TechnicalSkillsSectionProps {
@@ -11,10 +10,9 @@ interface TechnicalSkillsSectionProps {
   headingSizeCls?: string;
 }
 
-export function TechnicalSkillsSection({
-  data,
-  headingSizeCls = "text-3xl sm:text-4xl",
-}: TechnicalSkillsSectionProps) {
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+
+export function TechnicalSkillsSection({ data }: TechnicalSkillsSectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   const visibleSkills: TechnicalSkillItem[] = (data?.skills || [])
@@ -24,29 +22,25 @@ export function TechnicalSkillsSection({
 
   return (
     <div>
-      <div className="max-w-2xl mb-10">
-        <MaskedHeading
-          as="h2"
-          className={cn("font-extrabold text-[var(--site-text)] tracking-tight", headingSizeCls)}
-          stagger={0.07}
-        >
-          {data?.title || "Technical Skills"}
-        </MaskedHeading>
-        {data?.subtitle && (
-          <motion.p
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.45, delay: 0.15, ease: EASINGS.smoothOut }}
-            className="text-sm sm:text-base text-[var(--site-text-muted)] mt-2.5 leading-relaxed"
-          >
-            {data.subtitle}
-          </motion.p>
-        )}
-      </div>
-
       <motion.div
-        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5"
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={VIEWPORT_ONCE}
+        transition={{ duration: 0.45, ease: EASE_OUT }}
+        className="max-w-2xl mb-8"
+      >
+        <span className="section-label">Curriculum Tooling</span>
+        <h2 className="mt-2 font-semibold text-[var(--ink)]">
+          {data?.title || "Technical Skills"}
+        </h2>
+        <p className="text-sm text-[var(--muted)] mt-2">
+          {data?.subtitle ||
+            "Statistical, econometric, and data analysis software covered across the programme."}
+        </p>
+      </motion.div>
+
+      <motion.ul
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"
         initial={shouldReduceMotion ? "visible" : "hidden"}
         whileInView="visible"
         viewport={VIEWPORT_ONCE}
@@ -55,28 +49,28 @@ export function TechnicalSkillsSection({
           visible: {
             transition: {
               staggerChildren: shouldReduceMotion ? 0 : 0.045,
-              delayChildren: shouldReduceMotion ? 0 : 0.1,
             },
           },
         }}
       >
         {visibleSkills.map((skill) => (
-          <motion.div
+          <motion.li
             key={skill.id}
             variants={{
-              hidden: { opacity: 0, y: 16 },
+              hidden: { opacity: 0, y: 14, scale: 0.97 },
               visible: {
                 opacity: 1,
                 y: 0,
-                transition: { duration: 0.45, ease: EASINGS.smoothOut },
+                scale: 1,
+                transition: { duration: 0.4, ease: EASE_OUT },
               },
             }}
-            className="group bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-5 flex flex-col items-center justify-between text-center hover:-translate-y-1 hover:shadow-md hover:border-[var(--site-accent)]/40 transition-[transform,box-shadow,border-color] duration-300 ease-out will-change-transform"
+            className="group bg-[var(--surface)] border border-[var(--border)] rounded-xl p-4 h-28 flex flex-col items-center justify-center text-center shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-hover)] hover:border-[var(--accent)]/60"
           >
             <div
               className={cn(
-                "w-full h-16 flex items-center justify-center px-2 py-1.5 transition-colors duration-300",
-                !skill.invertInDark && "dark:bg-white/95 dark:rounded-xl"
+                "h-12 w-full flex items-center justify-center px-2 py-1 transition-colors duration-200",
+                !skill.invertInDark && "dark:bg-white/95 dark:rounded-lg"
               )}
             >
               {skill.logoUrl ? (
@@ -85,30 +79,22 @@ export function TechnicalSkillsSection({
                   alt={skill.name}
                   loading="lazy"
                   className={cn(
-                    "max-h-12 max-w-full w-auto h-auto object-contain transition-transform duration-300 ease-out group-hover:scale-105",
+                    "max-h-10 max-w-[110px] w-auto h-auto object-contain transition-transform duration-200 ease-out group-hover:scale-105",
                     skill.invertInDark && "dark:invert"
                   )}
                 />
               ) : (
-                <span className="text-sm font-bold text-[var(--site-text-muted)]">
+                <span className="text-sm font-semibold text-[var(--muted)]">
                   {skill.name}
                 </span>
               )}
             </div>
-
-            <div className="mt-3 w-full">
-              <h3 className="text-xs sm:text-sm font-semibold text-[var(--site-text)] leading-snug transition-colors duration-200 group-hover:text-[var(--site-accent)]">
-                {skill.name}
-              </h3>
-              {skill.description && (
-                <p className="text-[11px] text-[var(--site-text-muted)] mt-1 leading-relaxed line-clamp-2">
-                  {skill.description}
-                </p>
-              )}
-            </div>
-          </motion.div>
+            <span className="mt-2 text-xs font-medium text-[var(--text)] transition-colors duration-150 group-hover:text-[var(--ink)]">
+              {skill.name}
+            </span>
+          </motion.li>
         ))}
-      </motion.div>
+      </motion.ul>
     </div>
   );
 }

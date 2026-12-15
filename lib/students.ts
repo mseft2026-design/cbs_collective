@@ -1,6 +1,30 @@
 import { StudentWithUrls } from "@/types/student";
-import { getStorageUrl } from "@/lib/utils";
+import {
+  getStorageUrl,
+  normalizeSkillTags,
+  normalizeStudentName,
+  slugifyStudentName,
+} from "@/lib/utils";
 import { placeholderStudents } from "@/lib/placeholder-students";
+
+function enrichStudent(row: any, usedSlugs: Set<string>): StudentWithUrls {
+  const normalizedName = normalizeStudentName(row.full_name || "");
+  let slug = slugifyStudentName(normalizedName);
+  if (usedSlugs.has(slug)) {
+    const suffix = String(row.id || "").slice(0, 6);
+    slug = suffix ? `${slug}-${suffix}` : `${slug}-${usedSlugs.size + 1}`;
+  }
+  usedSlugs.add(slug);
+
+  return {
+    ...row,
+    full_name: normalizedName || row.full_name,
+    interests: normalizeSkillTags(row.interests),
+    slug,
+    photo_url: getStorageUrl("student-photos", row.photo_path),
+    cv_url: row.cv_path ? `/api/cv/${slug}` : null,
+  };
+}
 
 export async function getPublishedStudents(): Promise<StudentWithUrls[]> {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -27,12 +51,24 @@ export async function getPublishedStudents(): Promise<StudentWithUrls[]> {
       return placeholderStudents;
     }
 
-    return data.map((s) => ({
-      ...s,
-      photo_url: getStorageUrl("student-photos", s.photo_path),
-      cv_url: getStorageUrl("student-cvs", s.cv_path),
-    }));
+    const usedSlugs = new Set<string>();
+    return data.map((s) => enrichStudent(s, usedSlugs));
   } catch {
     return placeholderStudents;
   }
+}
+
+export async function getPublishedStudentBySlugOrId(
+  slugOrId: string
+): Promise<{ student: StudentWithUrls | null; matchedById: boolean }> {
+  const students = await getPublishedStudents();
+  const bySlug = students.find((s) => s.slug === slugOrId);
+  if (bySlug) {
+    return { student: bySlug, matchedById: false };
+  }
+  const byId = students.find((s) => s.id === slugOrId);
+  if (byId) {
+    return { student: byId, matchedById: true };
+  }
+  return { student: null, matchedById: false };
 }

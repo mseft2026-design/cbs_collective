@@ -610,7 +610,7 @@ export function ThemeStudio({ initialTheme }: ThemeStudioProps) {
                     borderRadius: theme.layout.cardRadius,
                   }}
                 >
-                  Explore Cohort
+                  Meet the Students
                 </button>
                 <button
                   type="button"

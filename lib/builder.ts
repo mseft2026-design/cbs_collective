@@ -185,7 +185,7 @@ export const SECTION_LIBRARY: SectionLibraryItem[] = [
     },
     defaultContent: {
       eyebrow: "Flagship Postgraduate Program",
-      degreeName: "M.Sc. Budget Studies",
+      degreeName: "M.Sc. Econometrics and Financial Technology",
       description: "Through its flagship M.Sc. programme, the Centre provides advanced training in quantitative analysis, econometrics and financial technology, emphasizing research excellence and community engagement.",
       duration: "2 Years (4 Semesters)",
       intake: "26 Enrolled Students",
@@ -469,7 +469,7 @@ export const INITIAL_SECTIONS: SectionInstance[] = [
     },
     content: {
       eyebrow: "Flagship Postgraduate Program",
-      degreeName: "M.Sc. Budget Studies",
+      degreeName: "M.Sc. Econometrics and Financial Technology",
       description: "Through its flagship M.Sc. programme, the Centre provides advanced training in quantitative analysis, econometrics and financial technology, emphasizing research excellence and community engagement.",
       duration: "2 Years (4 Semesters)",
       intake: "26 Enrolled Students",
@@ -569,7 +569,7 @@ export const INITIAL_SECTIONS: SectionInstance[] = [
     content: {
       eyebrow: "Academic Mentorship",
       title: "Faculty & Institutional Leadership",
-      description: "Distinguished university leaders, senior professors, and research mentors guiding the Academic Batch 2026–2028.",
+      description: "University leaders, faculty members, and academic mentors guiding our Class of 2026–2028.",
     },
   },
   {
@@ -587,9 +587,9 @@ export const INITIAL_SECTIONS: SectionInstance[] = [
       spacing: "spacious",
     },
     content: {
-      eyebrow: "Academic Batch 2026–2028",
-      title: "Our Batch",
-      description: "Meet all 26 students in Academic Batch 2026–2028 at the Centre for Budget Studies. Browse specialisations, backgrounds, and access verified CVs.",
+      eyebrow: "Class of 2026–2028",
+      title: "Meet the Students",
+      description: "Meet our classmates from the Class of 2026–2028 at the Centre for Budget Studies. Search by name or skill to view student profiles and CVs.",
     },
   },
 ];

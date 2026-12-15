@@ -6,6 +6,8 @@ export interface Student {
   photo_path: string | null;
   interests: string[] | null;
   introduction: string | null;
+  summary?: string | null;
+  interested_in?: string | null;
   linkedin_url: string | null;
   cv_path: string | null;
   published: boolean;
@@ -18,12 +20,15 @@ export interface StudentFormData {
   full_name: string;
   interests: string[];
   introduction: string;
+  summary?: string;
+  interested_in?: string;
   linkedin_url: string;
   display_order: number;
   published: boolean;
 }
 
 export type StudentWithUrls = Student & {
+  slug: string;
   photo_url: string | null;
   cv_url: string | null;
 };

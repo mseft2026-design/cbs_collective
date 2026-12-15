@@ -18,9 +18,14 @@ export default async function PublicLayout({
   const showFooter = sectionsConfig?.showFooter !== false;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--site-bg)] text-[var(--site-text)]">
+    <div className="flex flex-col min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      <a href="#main-content" className="skip-to-content">
+        Skip to content
+      </a>
       {showHeader && <Navbar header={headerContent} />}
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1" tabIndex={-1}>
+        {children}
+      </main>
       {showFooter && <Footer />}
     </div>
   );

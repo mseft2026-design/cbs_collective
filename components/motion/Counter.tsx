@@ -13,7 +13,7 @@ interface CounterProps {
 
 export function Counter({
   value,
-  duration = 1.4,
+  duration = 0.6,
   className = "",
   suffix = "",
   prefix = "",
@@ -22,7 +22,6 @@ export function Counter({
   const isInView = useInView(ref, { once: true, margin: "-40px" });
   const shouldReduceMotion = useReducedMotion();
 
-  // Extract numerical part and any existing non-numeric suffix/prefix if value is string (e.g. "26", "6+")
   const strVal = String(value).trim();
   const match = strVal.match(/^([^0-9]*)(\d+)(.*)$/);
 
@@ -30,15 +29,16 @@ export function Counter({
   const targetNumber = match ? parseInt(match[2], 10) : NaN;
   const parsedSuffix = suffix || (match ? match[3] : "");
 
-  const [currentNumber, setCurrentNumber] = useState(0);
+  // Never animate years or large numbers (>= 1000); render final value by default
+  const shouldAnimate =
+    !isNaN(targetNumber) && targetNumber > 0 && targetNumber < 1000 && !shouldReduceMotion;
+
+  const [displayNumber, setDisplayNumber] = useState<number>(targetNumber);
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (isNaN(targetNumber) || !isInView) return;
-
-    if (shouldReduceMotion) {
-      setCurrentNumber(targetNumber);
-      return;
-    }
+    if (!shouldAnimate || !isInView || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
 
     let startTime: number | null = null;
     let animationFrameId: number;
@@ -46,33 +46,32 @@ export function Counter({
     const step = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-
-      // Ease-out cubic: 1 - pow(1 - progress, 3)
       const easeProgress = 1 - Math.pow(1 - progress, 3);
-      setCurrentNumber(Math.round(easeProgress * targetNumber));
+      setDisplayNumber(Math.max(1, Math.round(easeProgress * targetNumber)));
 
       if (progress < 1) {
         animationFrameId = requestAnimationFrame(step);
+      } else {
+        setDisplayNumber(targetNumber);
       }
     };
 
     animationFrameId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(animationFrameId);
-  }, [isInView, targetNumber, duration, shouldReduceMotion]);
+  }, [isInView, shouldAnimate, targetNumber, duration]);
 
-  // If non-numeric (e.g. "CUSAT"), render static
   if (isNaN(targetNumber)) {
     return (
-      <span ref={ref} className={className}>
+      <span ref={ref} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
         {value}
       </span>
     );
   }
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
       {parsedPrefix}
-      {isInView ? currentNumber : 0}
+      {shouldAnimate ? displayNumber : targetNumber}
       {parsedSuffix}
     </span>
   );

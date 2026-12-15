@@ -33,9 +33,9 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--navy-950)] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#070a10] text-[#f3f5f8] flex items-center justify-center p-4">
       {/* Gold accent top bar */}
-      <div className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[var(--gold-500)] via-[var(--gold-300)] to-transparent" />
+      <div className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#d4af37] via-[#f0d57a] to-transparent" />
 
       <div className="w-full max-w-sm">
         {/* Logo */}
@@ -51,16 +51,16 @@ export default function AdminLoginPage() {
             />
           </div>
           <h1 className="text-white text-xl font-bold">CBS CUSAT</h1>
-          <p className="text-white/40 text-sm mt-1">Administrator Sign In</p>
+          <p className="text-white/50 text-sm mt-1">Administrator Sign In</p>
         </div>
 
         {/* Card */}
-        <div className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-7">
+        <div className="bg-[#0e1522] border border-white/10 rounded-xl p-7 shadow-xl">
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             <div>
               <label
                 htmlFor="admin-email"
-                className="block text-xs font-medium text-white/60 mb-1.5"
+                className="block text-xs font-medium text-white/70 mb-1.5"
               >
                 Email address
               </label>
@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
                 type="email"
                 required
                 autoComplete="email"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-white/8 border border-white/15 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[var(--gold-500)] focus:ring-1 focus:ring-[var(--gold-500)]/30 transition"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#151e2e] border border-white/15 text-white text-sm placeholder:text-white/35 focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37]/30 transition"
                 placeholder="admin@example.com"
               />
             </div>
@@ -78,7 +78,7 @@ export default function AdminLoginPage() {
             <div>
               <label
                 htmlFor="admin-password"
-                className="block text-xs font-medium text-white/60 mb-1.5"
+                className="block text-xs font-medium text-white/70 mb-1.5"
               >
                 Password
               </label>
@@ -89,13 +89,13 @@ export default function AdminLoginPage() {
                   type={showPassword ? "text" : "password"}
                   required
                   autoComplete="current-password"
-                  className="w-full px-3.5 py-2.5 pr-10 rounded-lg bg-white/8 border border-white/15 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[var(--gold-500)] focus:ring-1 focus:ring-[var(--gold-500)]/30 transition"
+                  className="w-full px-3.5 py-2.5 pr-10 rounded-lg bg-[#151e2e] border border-white/15 text-white text-sm placeholder:text-white/35 focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37]/30 transition"
                   placeholder="••••••••"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-white/80 transition-colors"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -115,7 +115,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-lg bg-[var(--gold-500)] text-[var(--navy-950)] font-semibold text-sm hover:bg-[var(--gold-400)] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full py-2.5 rounded-lg bg-[#d4af37] text-[#070a10] font-semibold text-sm hover:bg-[#e5c158] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>

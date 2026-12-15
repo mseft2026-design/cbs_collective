@@ -165,12 +165,12 @@ export default async function AboutPage() {
                 </ul>
               </div>
 
-              {/* Student Cohort Callout */}
+              {/* Our Class Callout */}
               <div className="p-6 rounded-2xl bg-[var(--site-surface)] border border-[var(--site-border)] space-y-3 shadow-xs">
                 <span className="text-[10px] uppercase font-bold tracking-wider text-[var(--site-accent)]">
-                  Active Cohort
+                  Class of 2026–2028
                 </span>
-                <h3 className="text-base font-bold text-[var(--site-text)]">Academic Batch 2026–2028</h3>
+                <h3 className="text-base font-bold text-[var(--site-text)]">Our Class</h3>
                 <p className="text-xs text-[var(--site-text-muted)] leading-relaxed font-normal">
                   26 students selected through competitive university evaluation, undergoing intensive instruction in quantitative methods, econometrics, and fiscal systems.
                 </p>
@@ -248,7 +248,7 @@ export default async function AboutPage() {
                   <PublicFinanceDomainEmblem size={20} />
                 </div>
                 <h3 className="text-lg font-bold text-[var(--site-text)]">
-                  {cusat?.researchCard?.title || "Supported by Premier National Agencies & Global MoUs"}
+                  {cusat?.researchCard?.title || "Sponsored Research & Academic Collaborations"}
                 </h3>
                 <p className="text-sm text-[var(--site-text-muted)] leading-relaxed font-normal">
                   {cusat?.researchCard?.description || "The University has established collaborations with reputed universities and institutions worldwide and hosts numerous national and international academic discussions, seminars and workshops every year. Its research activities receive support and funding from central government agencies such as UGC, DST, DBT and MHRD, as well as international research partners through various Memoranda of Understanding (MoUs)."}
@@ -368,7 +368,7 @@ export default async function AboutPage() {
 
             <div className="p-6 rounded-xl bg-[var(--site-surface)] border border-[var(--site-border)] space-y-1 shadow-xs">
               <span className="text-[10px] uppercase font-bold tracking-wider text-[var(--site-text-subtle)]">
-                Cohort Intake
+                Class Size
               </span>
               <p className="text-base font-bold text-[var(--site-text)]">{programme?.intake || "26 Enrolled Students"}</p>
               <p className="text-xs text-[var(--site-text-muted)]">Academic Batch 2026–2028</p>
@@ -433,7 +433,7 @@ export default async function AboutPage() {
             <h3 className="text-base font-bold text-[var(--site-text)] tracking-wide">
               Core Commitments Defining CBS Governance
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1120px]">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-sm font-bold text-[var(--site-text)]">
                   <IntegrityPillarEmblem size={15} className="text-[var(--site-accent)] shrink-0" />
@@ -548,7 +548,7 @@ export default async function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1120px]">
             {(facultyCms?.members && facultyCms.members.length > 0 ? facultyCms.members : faculty)
               .filter((member: any) => !member.isHidden)
               .map((member: any) => (

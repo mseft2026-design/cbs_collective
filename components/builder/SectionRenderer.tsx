@@ -101,20 +101,17 @@ export function SectionRenderer({
 
   const innerContent = (
     <>
-      {/* ── 1. HERO / EXECUTIVE WELCOME (CINEMATIC MOTION REVEAL) ─── */}
+      {/* ── 1. HERO ───────────────────────────────────────────────── */}
       {type === "hero" && (
         <HeroReveal
-          eyebrow={eyebrow}
-          title={title}
-          titleHighlight={content.titleHighlight}
-          description={description}
-          primaryBtnText={content.primaryBtnText}
-          primaryBtnLink={content.primaryBtnLink}
-          secondaryBtnText={content.secondaryBtnText}
-          secondaryBtnLink={content.secondaryBtnLink}
-          batchLabel={content.batchLabel}
-          enrolledCount={content.enrolledCount}
-          location={content.location}
+          eyebrow={eyebrow || "Centre for Budget Studies, CUSAT"}
+          title="M.Sc. Econometrics and Financial Technology, Batch 2026–2028"
+          description="Our students are studying quantitative economics, applied econometrics, public finance, and financial technology at Cochin University of Science and Technology."
+          primaryBtnText="Meet the students"
+          primaryBtnLink="#our-batch"
+          secondaryBtnText="About the Centre"
+          secondaryBtnLink="/about"
+          location={content.location || "Kalamassery, Kochi"}
           headingSizeCls={headingSizeCls}
           textAlignCls={textAlignCls}
           showEyebrow={layout?.showEyebrow}
@@ -122,67 +119,84 @@ export function SectionRenderer({
         />
       )}
 
-      {/* ── 2. STATS (INTERACTIVE CARDS & ANIMATED COUNTERS) ─────── */}
+      {/* ── 2. STATS ─────────────────────────────────────────────── */}
       {type === "stats" && (
         <motion.div
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
-          initial="hidden"
+          initial={shouldReduceMotion ? "visible" : "hidden"}
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
           variants={{
             hidden: {},
-            visible: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } },
+            visible: {
+              transition: { staggerChildren: shouldReduceMotion ? 0 : 0.08 },
+            },
           }}
         >
-          <motion.div variants={staggerChild}>
-            <TiltCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 shadow-sm flex flex-col justify-between hover:border-[var(--site-accent)]/50 transition-colors h-full" maxTilt={5}>
-              <div>
-                <div className="h-1 w-12 bg-[var(--site-accent)] rounded-full mb-5" />
-                <div className="text-4xl sm:text-5xl font-black text-[var(--site-accent)] tracking-tight font-mono">
-                  <Counter value={content.stat1Value || "26"} />
-                </div>
-                <div className="text-base font-bold text-[var(--site-text)] mt-1">
-                  {content.stat1Label || "Students"}
-                </div>
-                <p className="text-xs text-[var(--site-text-muted)] mt-1.5 leading-relaxed">
-                  {content.stat1Desc || "Academic Batch 2026–2028 enrolled in specialized economic studies."}
-                </p>
-              </div>
-            </TiltCard>
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 14 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASINGS.smoothOut } },
+            }}
+            className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 shadow-[var(--shadow-card)] hover:-translate-y-0.5 hover:border-[var(--accent)]/60 transition-[transform,border-color] duration-200"
+          >
+            <div className="h-0.5 w-10 bg-[var(--accent)] mb-4" />
+            <div className="text-3xl sm:text-4xl font-semibold text-[var(--ink)] font-mono tabular-nums">
+              <Counter value={content.stat1Value || "26"} />
+            </div>
+            <div className="text-base font-semibold text-[var(--ink)] mt-1">
+              {content.stat1Label || "Students"}
+            </div>
+            <p className="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
+              Academic Batch 2026–2028 enrolled in the M.Sc. programme.
+            </p>
           </motion.div>
 
-          <motion.div variants={staggerChild}>
-            <TiltCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 shadow-sm flex flex-col justify-between hover:border-[var(--site-accent)]/50 transition-colors h-full" maxTilt={5}>
-              <div>
-                <div className="h-1 w-12 bg-[var(--site-border)] rounded-full mb-5" />
-                <div className="text-4xl sm:text-5xl font-black text-[var(--site-text)] tracking-tight">
-                  {content.stat2Value || "CUSAT"}
-                </div>
-                <div className="text-base font-bold text-[var(--site-text)] mt-1">
-                  {content.stat2Label || "University"}
-                </div>
-                <p className="text-xs text-[var(--site-text-muted)] mt-1.5 leading-relaxed">
-                  {content.stat2Desc || "Cochin University of Science and Technology."}
-                </p>
-              </div>
-            </TiltCard>
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 14 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASINGS.smoothOut } },
+            }}
+            className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 shadow-[var(--shadow-card)] hover:-translate-y-0.5 hover:border-[var(--accent)]/60 transition-[transform,border-color] duration-200"
+          >
+            <div className="h-0.5 w-10 bg-[var(--ink)] mb-4" />
+            <div className="text-3xl sm:text-4xl font-semibold text-[var(--ink)] font-mono tabular-nums">
+              32nd
+            </div>
+            <div className="text-base font-semibold text-[var(--ink)] mt-1">
+              NIRF University Rank
+            </div>
+            <p className="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
+              CUSAT ranked 32nd in university category and 6th among state public universities (NIRF 2025,{" "}
+              <a
+                href="https://www.nirfindia.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-[var(--ink)]"
+              >
+                nirfindia.org
+              </a>
+              ; to be verified).
+            </p>
           </motion.div>
 
-          <motion.div variants={staggerChild}>
-            <TiltCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 shadow-sm flex flex-col justify-between hover:border-[var(--site-accent)]/50 transition-colors h-full" maxTilt={5}>
-              <div>
-                <div className="h-1 w-12 bg-[#a81d34] rounded-full mb-5" />
-                <div className="text-4xl sm:text-5xl font-black text-[var(--site-text)] tracking-tight font-mono">
-                  <Counter value={content.stat3Value || "6+"} />
-                </div>
-                <div className="text-base font-bold text-[var(--site-text)] mt-1">
-                  {content.stat3Label || "Focus Areas"}
-                </div>
-                <p className="text-xs text-[var(--site-text-muted)] mt-1.5 leading-relaxed">
-                  {content.stat3Desc || "Fiscal policy, state budgeting, and federal finances."}
-                </p>
-              </div>
-            </TiltCard>
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 14 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASINGS.smoothOut } },
+            }}
+            className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 shadow-[var(--shadow-card)] hover:-translate-y-0.5 hover:border-[var(--accent)]/60 transition-[transform,border-color] duration-200"
+          >
+            <div className="h-0.5 w-10 bg-[var(--accent)] mb-4" />
+            <div className="text-3xl sm:text-4xl font-semibold text-[var(--ink)] font-mono tabular-nums">
+              <Counter value="2012" />
+            </div>
+            <div className="text-base font-semibold text-[var(--ink)] mt-1">
+              CBS Established
+            </div>
+            <p className="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">
+              Dedicated to budget studies, fiscal management, and public governance.
+            </p>
           </motion.div>
         </motion.div>
       )}
@@ -323,7 +337,7 @@ export function SectionRenderer({
               id: "stat-world-rank",
               value: "Top 1,500",
               title: "World University Rankings",
-              description: "Featured in Times Higher Education World Rankings since 2017 & QS World Rankings.",
+              description: "Featured in Times Higher Education World Rankings since 2017 & QS World Rankings (to be verified).",
               icon: "globe",
               visible: true,
               order: 3,
@@ -332,7 +346,7 @@ export function SectionRenderer({
               id: "stat-nirf-overall",
               value: "50th",
               title: "NIRF Overall Category",
-              description: "Comprehensive national ranking across all Indian higher education institutions.",
+              description: "NIRF India Rankings 2025 (nirfindia.org; to be verified).",
               icon: "building",
               visible: true,
               order: 4,
@@ -340,17 +354,17 @@ export function SectionRenderer({
           ],
           researchCard: {
             visible: true,
-            title: "Supported by Premier National Agencies & Global MoUs",
+            title: "Sponsored Research & Academic Collaborations",
             description:
-              "CUSAT's research activities receive support and funding from central government agencies such as UGC, DST, DBT and MHRD, as well as international research partners through various Memoranda of Understanding (MoUs). The University hosts numerous national and international academic discussions, seminars and workshops every year.",
-            tags: ["UGC Sponsored", "DST Funded", "DBT Supported", "MHRD Recognized", "Global University MoUs"],
+              "CUSAT receives research funding from national agencies including UGC, DST, and DBT (to be verified), and hosts national and international academic seminars and workshops.",
+            tags: [],
           },
           recruiterCard: {
             visible: true,
-            title: "Industry-Ready Graduates",
+            title: "Graduate Recruitment & Placements",
             description:
-              "For recruiters, CUSAT provides access to an exceptional talent pool, with a strong record of successful campus placements and graduates equipped with cutting-edge knowledge and industry-ready skills across technology, engineering, commerce and management, prepared to excel in a globally competitive professional environment.",
-            btnText: "Read Full About Dossier",
+              "CUSAT graduates work across technology, engineering, commerce, management, and public policy roles.",
+            btnText: "About the Centre",
             btnUrl: "/about",
             btnVisible: true,
             extLabel: "cusat.ac.in",
@@ -426,64 +440,48 @@ export function SectionRenderer({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               {research.visible !== false && (
                 <div className={cn(
-                  "bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-8 space-y-5 shadow-sm",
+                  "bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 space-y-3 shadow-[0_1px_2px_rgba(0,0,0,0.06)]",
                   recruiter.visible !== false ? "lg:col-span-7" : "lg:col-span-12"
                 )}>
-                  <h3 className="text-lg font-bold text-[var(--site-text)]">
-                    {research.title || "Supported by Premier National Agencies & Global MoUs"}
+                  <h3 className="text-lg font-semibold text-[var(--ink)]">
+                    Sponsored Research &amp; Academic Collaborations
                   </h3>
-                  <p className="text-sm text-[var(--site-text-muted)] leading-relaxed font-normal">
-                    {research.description}
+                  <p className="text-sm text-[var(--muted)] leading-relaxed">
+                    CUSAT receives research funding from national agencies including UGC, DST, and DBT (to be verified), and hosts national and international academic seminars and workshops.
                   </p>
-                  {research.tags && research.tags.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2 pt-2">
-                      {research.tags.map((item: string) => (
-                        <span
-                          key={item}
-                          className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--site-surface-hover)] border border-[var(--site-border)] text-[var(--site-text)]"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
               )}
 
               {recruiter.visible !== false && (
                 <div className={cn(
-                  "bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-8 space-y-4 flex flex-col justify-between shadow-sm",
+                  "bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 space-y-4 flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.06)]",
                   research.visible !== false ? "lg:col-span-5" : "lg:col-span-12"
                 )}>
-                  <div className="space-y-3">
-                    <h3 className="text-lg font-bold text-[var(--site-text)]">
-                      {recruiter.title || "Industry-Ready Graduates"}
+                  <div className="space-y-2">
+                    <h3 className="text-lg font-semibold text-[var(--ink)]">
+                      Graduate Recruitment &amp; Placements
                     </h3>
-                    <p className="text-xs text-[var(--site-text-muted)] leading-relaxed font-normal">
-                      {recruiter.description}
+                    <p className="text-sm text-[var(--muted)] leading-relaxed">
+                      CUSAT graduates work across technology, engineering, commerce, management, and public policy roles.
                     </p>
                   </div>
-                  <div className="pt-4 border-t border-[var(--site-border)] flex items-center justify-between">
-                    {recruiter.btnVisible !== false && (
-                      <Link
-                        href={recruiter.btnUrl || "/about"}
-                        className="btn-primary text-xs py-2.5 px-4 inline-flex items-center gap-1.5"
-                      >
-                        <span>{recruiter.btnText || "Read Full About Dossier"}</span>
-                        <ArrowRight size={13} />
-                      </Link>
-                    )}
-                    {recruiter.extVisible !== false && (
-                      <a
-                        href={recruiter.extUrl || "https://cusat.ac.in"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-[var(--site-text-muted)] hover:text-[var(--site-accent)] inline-flex items-center gap-1"
-                      >
-                        <span>{recruiter.extLabel || "cusat.ac.in"}</span>
-                        <ExternalLink size={12} />
-                      </a>
-                    )}
+                  <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
+                    <Link
+                      href="/about"
+                      className="btn-outline text-xs py-2 px-4 inline-flex items-center gap-1.5"
+                    >
+                      <span>About the Centre</span>
+                      <ArrowRight size={13} aria-hidden />
+                    </Link>
+                    <a
+                      href="https://cusat.ac.in"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center gap-1"
+                    >
+                      <span>cusat.ac.in</span>
+                      <ExternalLink size={12} aria-hidden />
+                    </a>
                   </div>
                 </div>
               )}
@@ -513,23 +511,18 @@ export function SectionRenderer({
                 </motion.p>
               </div>
 
-              {/* Official CUSAT Logo */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.5, ease: EASINGS.smoothOut }}
-                className="shrink-0 self-start md:self-center"
-              >
+              {/* CUSAT Seal */}
+              <div className="shrink-0 self-start md:self-center dark:bg-white/95 dark:p-2 dark:rounded-xl">
                 <Image
                   src={logoSrc}
-                  alt="Cochin University of Science and Technology (CUSAT) Official Seal"
-                  width={140}
-                  height={140}
-                  className="h-24 sm:h-28 w-auto object-contain"
-                  priority
+                  alt="Cochin University of Science and Technology (CUSAT) Seal"
+                  width={112}
+                  height={112}
+                  sizes="112px"
+                  className="h-24 w-auto object-contain"
+                  loading="lazy"
                 />
-              </motion.div>
+              </div>
             </div>
 
             {/* Configurable Block Ordering: Stats First OR Details First */}
@@ -746,13 +739,15 @@ export function SectionRenderer({
           </div>
 
           <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-            initial="hidden"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1120px]"
+            initial={shouldReduceMotion ? "visible" : "hidden"}
             whileInView="visible"
             viewport={VIEWPORT_ONCE}
             variants={{
               hidden: {},
-              visible: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
+              visible: {
+                transition: { staggerChildren: shouldReduceMotion ? 0 : 0.08 },
+              },
             }}
           >
             {(cmsFallback?.faculty?.members?.length
@@ -761,10 +756,16 @@ export function SectionRenderer({
             )
               .filter((fac: any) => !fac.isHidden)
               .map((fac: any, i: number) => (
-              <motion.div key={fac.id || i} variants={staggerChild} className="h-full">
-                <FacultyCard member={fac} />
-              </motion.div>
-            ))}
+                <motion.div
+                  key={fac.id || i}
+                  variants={{
+                    hidden: { opacity: 0, y: 14 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASINGS.smoothOut } },
+                  }}
+                >
+                  <FacultyCard member={fac} />
+                </motion.div>
+              ))}
           </motion.div>
         </div>
       )}
@@ -779,7 +780,7 @@ export function SectionRenderer({
                 className={cn("font-extrabold text-[var(--site-text)] tracking-tight", headingSizeCls)}
                 stagger={0.08}
               >
-                {title || "Our Batch"}
+                {title || "Meet the Students"}
               </MaskedHeading>
               <motion.p
                 initial={{ opacity: 0, y: 10 }}
@@ -789,21 +790,15 @@ export function SectionRenderer({
                 className="text-sm sm:text-base text-[var(--site-text-muted)] mt-3 leading-relaxed"
               >
                 {description ||
-                  "Meet all students in the Academic Batch 2026–2028 at the Centre for Budget Studies. Browse specialisations, backgrounds, and access verified CVs."}
+                  "Meet our classmates from the Class of 2026–2028 at the Centre for Budget Studies. Search by name or skill to view student profiles and CVs."}
               </motion.p>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.5, delay: 0.4, ease: EASINGS.smoothOut }}
-              className="px-4 py-2.5 rounded-xl bg-[var(--site-surface)] border border-[var(--site-border)] text-xs text-[var(--site-text-muted)] self-start md:self-auto flex items-center gap-2 shadow-xs"
-            >
-              <span className="w-2 h-2 rounded-full bg-[var(--site-accent)]" />
-              <span className="font-semibold text-[var(--site-text)]">{students.length} Students</span>
-              <span>· Verified Cohort</span>
-            </motion.div>
+            <div className="px-3.5 py-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--muted)] self-start md:self-auto flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[var(--accent)]" aria-hidden />
+              <span className="font-semibold text-[var(--ink)] font-mono tabular-nums">{students.length} Students</span>
+              <span>Class of 2026–2028</span>
+            </div>
           </div>
 
           <StudentGrid students={students} />
@@ -859,8 +854,8 @@ export function SectionRenderer({
       {type === "programme" && (
         <div className="space-y-10">
           <div className="max-w-3xl">
-            <h2 className={cn("font-extrabold text-[var(--site-text)] tracking-tight leading-tight", headingSizeCls)}>
-              {content.degreeName || "M.Sc. Budget Studies"}
+            <h2 className={cn("font-semibold text-[var(--ink)] tracking-tight leading-tight", headingSizeCls)}>
+              {content.degreeName || "M.Sc. Econometrics and Financial Technology"}
             </h2>
             <p className="text-sm sm:text-base text-[var(--site-text-muted)] mt-3 leading-relaxed">
               {description ||
@@ -880,38 +875,38 @@ export function SectionRenderer({
                   Rigorous mathematical modeling, public revenue estimation, and quantitative techniques for analyzing fiscal policy and governance.
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-[var(--site-border)] text-[11px] font-mono text-[var(--site-accent)]">
-                Pillar 01 · Mathematical Economics
+              <div className="mt-5 pt-3 border-t border-[var(--border)] text-xs font-mono text-[var(--ink)]">
+                Mathematical Economics
               </div>
             </InteractiveCard>
 
-            <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 flex flex-col justify-between hover:border-blue-500/40 transition-colors shadow-sm">
+            <InteractiveCard className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-7 flex flex-col justify-between">
               <div>
-                <div className="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5">
+                <div className="w-11 h-11 rounded-xl bg-[var(--bg)] text-[var(--ink)] flex items-center justify-center mb-5 border border-[var(--border)]">
                   <TrendingUp size={22} />
                 </div>
-                <h3 className="text-base font-bold text-[var(--site-text)] mb-2">Applied Econometrics</h3>
-                <p className="text-xs text-[var(--site-text-muted)] leading-relaxed font-normal">
+                <h3 className="text-base font-semibold text-[var(--ink)] mb-2">Applied Econometrics</h3>
+                <p className="text-xs text-[var(--muted)] leading-relaxed font-normal">
                   Empirical inquiry, time-series forecasting, and econometric estimation of union, state, and local government budgets.
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-[var(--site-border)] text-[11px] font-mono text-blue-600 dark:text-blue-400">
-                Pillar 02 · Empirical Inquiry
+              <div className="mt-5 pt-3 border-t border-[var(--border)] text-xs font-mono text-[var(--ink)]">
+                Empirical Inquiry
               </div>
             </InteractiveCard>
 
-            <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-2xl p-7 flex flex-col justify-between hover:border-emerald-500/40 transition-colors shadow-sm">
+            <InteractiveCard className="bg-[var(--surface)] border border-[var(--border)] rounded-xl p-7 flex flex-col justify-between">
               <div>
-                <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
+                <div className="w-11 h-11 rounded-xl bg-[var(--bg)] text-[var(--ink)] flex items-center justify-center mb-5 border border-[var(--border)]">
                   <Sparkles size={22} />
                 </div>
-                <h3 className="text-base font-bold text-[var(--site-text)] mb-2">Financial Technology</h3>
-                <p className="text-xs text-[var(--site-text-muted)] leading-relaxed font-normal">
+                <h3 className="text-base font-semibold text-[var(--ink)] mb-2">Financial Technology</h3>
+                <p className="text-xs text-[var(--muted)] leading-relaxed font-normal">
                   Modern computational analytics, digital public finance systems, and FinTech tools transforming contemporary budget management.
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-[var(--site-border)] text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
-                Pillar 03 · Computational FinTech
+              <div className="mt-5 pt-3 border-t border-[var(--border)] text-xs font-mono text-[var(--ink)]">
+                Computational FinTech
               </div>
             </InteractiveCard>
           </div>
@@ -923,7 +918,7 @@ export function SectionRenderer({
               <p className="text-base font-bold text-[var(--site-text)] mt-1">{content.duration || "2 Years (4 Semesters)"}</p>
             </InteractiveCard>
             <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-5 shadow-sm">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--site-text-subtle)]">Cohort Intake</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--site-text-subtle)]">Class Size</span>
               <p className="text-base font-bold text-[var(--site-text)] mt-1">{content.intake || "26 Enrolled Students"}</p>
             </InteractiveCard>
             <InteractiveCard className="bg-[var(--site-surface)] border border-[var(--site-border)] rounded-xl p-5 shadow-sm">

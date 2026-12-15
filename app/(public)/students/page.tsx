@@ -4,7 +4,7 @@ import { getPublishedStudents } from "@/lib/students";
 import { getSectionContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
-  title: "Our Batch — Academic Batch 2026–2028 | Centre for Budget Studies",
+  title: "Students — Academic Batch 2026–2028",
   description:
     "Explore profiles of all 26 students in Academic Batch 2026–2028, Centre for Budget Studies, CUSAT.",
 };
@@ -25,11 +25,11 @@ export default async function StudentsPage() {
           <span className="section-label mb-3">{hero.badge || "Academic Batch 2026–2028"}</span>
           <div className="gold-bar" />
           <h1 className="text-4xl sm:text-6xl font-extrabold text-[var(--site-text)] tracking-tight mb-4">
-            Our Batch
+            Meet the Students
           </h1>
           <p className="text-base sm:text-lg text-[var(--site-text-muted)] max-w-2xl leading-relaxed">
-            Meet the {students.length} students of the Centre for Budget Studies, CUSAT.
-            Review academic specialisations, research areas, and verified CVs.
+            Meet our {students.length} students at the Centre for Budget Studies, CUSAT.
+            Search by name or skill to view profiles and CVs.
           </p>
         </div>
       </section>

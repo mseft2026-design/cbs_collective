@@ -36,7 +36,7 @@ export default async function AdminStudentsPage() {
             </span>
           </div>
           <p className="text-sm text-white/50 mt-1">
-            Manage profiles, upload CVs and portraits, and reorder the cohort of Batch 2026–2028.
+            Manage profiles, upload CVs and portraits, and arrange our Class of 2026–2028.
           </p>
         </div>
         <Link href="/admin/students/new" className="btn-primary self-start sm:self-auto text-xs py-2.5 px-4">

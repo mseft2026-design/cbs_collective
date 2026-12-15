@@ -430,7 +430,7 @@ export function SectionEditor({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-semibold text-white/70 block mb-1.5">
-                    Cohort Badge
+                    Class Badge
                   </label>
                   <input
                     type="text"

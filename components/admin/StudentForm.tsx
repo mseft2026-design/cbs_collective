@@ -20,7 +20,7 @@ import {
   ExternalLink,
   Trash2,
 } from "lucide-react";
-import { cn, getStorageUrl } from "@/lib/utils";
+import { cn, getStorageUrl, SKILL_TAXONOMY } from "@/lib/utils";
 import { ImageCropperModal } from "@/components/admin/ImageCropperModal";
 import { LinkedInIcon } from "@/components/icons/LinkedInIcon";
 
@@ -40,16 +40,7 @@ interface StudentFormProps {
   action: (formData: FormData) => Promise<void>;
 }
 
-const COMMON_SPECIALISATIONS = [
-  "Fiscal Policy",
-  "Public Finance",
-  "Econometrics",
-  "Macroeconomic Modelling",
-  "Tax Policy & Administration",
-  "Development Economics",
-  "Applied Statistics",
-  "State Finances",
-];
+const COMMON_SPECIALISATIONS = [...SKILL_TAXONOMY];
 
 export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
   const [isPending, startTransition] = useTransition();

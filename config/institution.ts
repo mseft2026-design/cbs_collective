@@ -149,9 +149,9 @@ To achieve this, CBS is committed to academic scholarship, rigorous research and
     },
     {
       year: "2026–2028",
-      title: "Academic Batch 2026–2028",
+      title: "Class of 2026–2028",
       description:
-        "Active cohort of 26 students enrolled in the flagship M.Sc. programme at CBS, trained in quantitative analysis, econometrics, and financial technology.",
+        "Our Class of 2026–2028 brings together 26 students enrolled in the M.Sc. programme at CBS, studying quantitative analysis, econometrics, and financial technology.",
     },
   ],
 

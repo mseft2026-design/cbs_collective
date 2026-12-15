@@ -198,17 +198,17 @@ export const DEFAULT_CMS_CONTENT: SectionContentMap = {
     ],
     researchCard: {
       visible: true,
-      title: "Supported by Premier National Agencies & Global MoUs",
+      title: "Sponsored Research & Academic Collaborations",
       description:
-        "CUSAT's research activities receive support and funding from central government agencies such as UGC, DST, DBT and MHRD, as well as international research partners through various Memoranda of Understanding (MoUs). The University hosts numerous national and international academic discussions, seminars and workshops every year.",
-      tags: ["UGC Sponsored", "DST Funded", "DBT Supported", "MHRD Recognized", "Global University MoUs"],
+        "CUSAT receives research funding from national agencies including UGC, DST, and DBT (to be verified), and hosts national and international academic seminars and workshops.",
+      tags: [],
     },
     recruiterCard: {
       visible: true,
-      title: "Industry-Ready Graduates",
+      title: "Graduate Recruitment & Placements",
       description:
-        "For recruiters, CUSAT provides access to an exceptional talent pool, with a strong record of successful campus placements and graduates equipped with cutting-edge knowledge and industry-ready skills across technology, engineering, commerce and management, prepared to excel in a globally competitive professional environment.",
-      btnText: "Read Full About Dossier",
+        "CUSAT graduates work across technology, engineering, commerce, management, and public policy roles.",
+      btnText: "About the Centre",
       btnUrl: "/about",
       btnVisible: true,
       extLabel: "cusat.ac.in",
@@ -250,7 +250,7 @@ export const DEFAULT_CMS_CONTENT: SectionContentMap = {
   programme: {
     badge: "Academic Excellence",
     title: "Flagship Postgraduate Programme",
-    degreeName: "M.Sc. Budget Studies",
+    degreeName: "M.Sc. Econometrics and Financial Technology",
     duration: "2 Years (4 Semesters)",
     intake: "26 Students (Academic Batch 2026–2028)",
     eligibility:
@@ -356,7 +356,7 @@ export const DEFAULT_CMS_CONTENT: SectionContentMap = {
   },
   announcements: {
     enabled: true,
-    badge: "Academic Cohort",
+    badge: "Class of 2026–2028",
     message: "CBS CUSAT · Academic Batch 2026–2028 at Centre for Budget Studies, CUSAT.",
     linkText: "Meet the Students",
     linkUrl: "#our-batch",
@@ -387,7 +387,7 @@ export const DEFAULT_CMS_CONTENT: SectionContentMap = {
     cusatPortalUrl: "https://cusat.ac.in",
     cusatPortalLabel: "CUSAT Official University Portal",
     cusatPortalVisible: true,
-    programmeCardTitle: "M.Sc. Budget Studies (Flagship Programme)",
+    programmeCardTitle: "M.Sc. Econometrics and Financial Technology",
     programmeCardDescription:
       "Advanced training in quantitative analysis, econometrics and financial technology at CBS, CUSAT.",
     programmeCardVisible: true,

@@ -69,7 +69,7 @@ export default async function AdminDashboard() {
         <div className="glass-card p-6 border-white/8">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold text-white/50 uppercase tracking-wider">
-              Total Cohort
+              Our Class
             </span>
             <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
               <Users size={16} />
