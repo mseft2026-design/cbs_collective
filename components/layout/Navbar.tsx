@@ -16,8 +16,10 @@ const DEFAULT_NAV_LINKS: HeaderNavLink[] = [
   { id: "nav-about", label: "About CBS", href: "/about", sectionId: "about", visible: true, order: 2 },
   { id: "nav-cusat", label: "About CUSAT", href: "/#cusat", sectionId: "cusat", visible: true, order: 3 },
   { id: "nav-programme", label: "Programme", href: "/#programme", sectionId: "programme", visible: true, order: 4 },
-  { id: "nav-faculty", label: "Faculty & Leadership", href: "/#faculty", sectionId: "faculty", visible: true, order: 5 },
-  { id: "nav-batch", label: "Our Batch", href: "/#our-batch", sectionId: "our-batch", visible: true, order: 6 },
+  { id: "nav-skills", label: "Technical Skills", href: "/#technical-skills", sectionId: "technical-skills", visible: true, order: 5 },
+  { id: "nav-internships", label: "Internship Experience", href: "/#internship-experience", sectionId: "internship-experience", visible: true, order: 6 },
+  { id: "nav-faculty", label: "Faculty & Leadership", href: "/#faculty", sectionId: "faculty", visible: true, order: 7 },
+  { id: "nav-batch", label: "Our Batch", href: "/#our-batch", sectionId: "our-batch", visible: true, order: 8 },
 ];
 
 // Mobile menu overlay variants
@@ -234,7 +236,7 @@ export function Navbar({ header }: { header?: HeaderContent }) {
           {/* ── CENTRE: Desktop Navigation with Gliding Active Pill ─────── */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex items-center space-x-1 bg-[var(--site-surface)] p-1 rounded-xl border border-[var(--site-border)]"
+            className="hidden xl:flex items-center space-x-0.5 bg-[var(--site-surface)] p-1 rounded-xl border border-[var(--site-border)]"
           >
             {navLinks.map((link) => {
               const isHome = link.href === "/";
@@ -259,7 +261,7 @@ export function Navbar({ header }: { header?: HeaderContent }) {
                     }
                   }}
                   className={cn(
-                    "relative px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[var(--site-accent)]",
+                    "relative px-2.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide whitespace-nowrap transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[var(--site-accent)]",
                     isCurrent
                       ? "text-[var(--site-text)]"
                       : "text-[var(--site-text-muted)] hover:text-[var(--site-text)]"
@@ -314,7 +316,7 @@ export function Navbar({ header }: { header?: HeaderContent }) {
           </div>
 
           {/* ── MOBILE: Theme Switcher & Hamburger ───────────────── */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <ThemeToggle />
             {ctaVisible && (
               <Link
@@ -375,7 +377,7 @@ export function Navbar({ header }: { header?: HeaderContent }) {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="lg:hidden fixed inset-x-0 top-[calc(100%)] max-h-[calc(100vh-60px)] overflow-y-auto no-scrollbar bg-[var(--site-header-bg)] backdrop-blur-2xl border-b border-[var(--site-border)] shadow-2xl"
+            className="xl:hidden fixed inset-x-0 top-[calc(100%)] max-h-[calc(100vh-60px)] overflow-y-auto no-scrollbar bg-[var(--site-header-bg)] backdrop-blur-2xl border-b border-[var(--site-border)] shadow-2xl"
             id="mobile-nav"
           >
             <motion.div
