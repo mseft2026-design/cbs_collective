@@ -121,6 +121,7 @@ export function StudentCard({ student, index = 0 }: StudentCardProps) {
           {student.cv_url ? (
             <a
               href={student.cv_url}
+              download
               className="relative z-10 btn-primary py-1.5 px-3 text-xs flex-1 justify-center"
               aria-label={`Download ${student.full_name}'s CV`}
             >

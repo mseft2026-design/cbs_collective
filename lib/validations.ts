@@ -36,6 +36,16 @@ export function validatePdfType(file: File): boolean {
   return file.type === 'application/pdf'
 }
 
+export function validateCvType(file: File): boolean {
+  const allowed = [
+    'application/pdf',
+    'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  ]
+  const ext = file.name.split('.').pop()?.toLowerCase() || ''
+  return allowed.includes(file.type) || ['pdf', 'doc', 'docx'].includes(ext)
+}
+
 export const STUDENT_FORM_DEFAULTS = {
   full_name: '',
   interests: [] as string[],

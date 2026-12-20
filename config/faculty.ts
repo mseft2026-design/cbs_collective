@@ -31,17 +31,17 @@ export const faculty: Faculty[] = [
     photo: "/images/faculty/prof-santhosh-kumar-pk.png",
   },
   {
-    id: "faculty-elizabeth-joy",
-    name: "Dr. Elizabeth Joy",
-    title: "Assistant Professor",
-    department: "Centre for Budget Studies",
-    photo: "/images/faculty/dr-elizabeth-joy.png",
-  },
-  {
     id: "faculty-haseena-akbar",
     name: "Dr. Haseena Akbar",
     title: "Assistant Professor",
     department: "Centre for Budget Studies",
     photo: "/images/faculty/dr-haseena-akbar.jpg",
+  },
+  {
+    id: "faculty-elizabeth-joy",
+    name: "Dr. Elizabeth Joy",
+    title: "Assistant Professor",
+    department: "Centre for Budget Studies",
+    photo: "/images/faculty/dr-elizabeth-joy.png",
   },
 ];

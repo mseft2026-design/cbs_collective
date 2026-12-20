@@ -71,8 +71,8 @@ export const CMS_SECTIONS: SectionMeta[] = [
   },
   {
     key: "technical_skills",
-    name: "Technical Skills",
-    description: "Software, statistical tools, and data analytics platforms",
+    name: "Skills (Technical & Soft)",
+    description: "Technical tools, logos, and soft skills displayed in the Skills section",
     iconName: "Cpu",
   },
   {
@@ -280,6 +280,17 @@ export const DEFAULT_CMS_CONTENT: SectionContentMap = {
       { id: "skill-canva", name: "Canva", logoUrl: "/images/skills/canva.svg", order: 8 },
       { id: "skill-gretl", name: "Gretl", logoUrl: "/images/skills/gretl.png", order: 9 },
       { id: "skill-github", name: "GitHub", logoUrl: "/images/skills/github.svg", invertInDark: true, order: 10 },
+    ],
+    softSkillsTitle: "Soft Skills",
+    softSkillsSubtitle:
+      "Core analytical, problem-solving, communication, and collaborative competencies.",
+    softSkillsHidden: false,
+    softSkills: [
+      { id: "soft-analytical", name: "Analytical & Critical Thinking", icon: "Brain", order: 1 },
+      { id: "soft-problem-solving", name: "Problem Solving", icon: "Lightbulb", order: 2 },
+      { id: "soft-communication", name: "Communication & Presentation", icon: "Presentation", order: 3 },
+      { id: "soft-teamwork", name: "Teamwork & Collaboration", icon: "Users", order: 4 },
+      { id: "soft-adaptability", name: "Adaptability & Learning Agility", icon: "Compass", order: 5 },
     ],
   },
   internship_experience: {

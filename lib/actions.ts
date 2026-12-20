@@ -4,12 +4,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createServiceClient } from "@/lib/supabase/server";
 import { createClient } from "@/lib/supabase/server";
-import { generateFilename } from "@/lib/utils";
+import { generateFilename, normalizeSkillTags } from "@/lib/utils";
 import {
   validateLinkedInUrl,
   validateFileSize,
   validateImageType,
-  validatePdfType,
+  validateCvType,
 } from "@/lib/validations";
 import { DEFAULT_THEME } from "@/lib/theme";
 
@@ -47,10 +47,12 @@ export async function createStudent(formData: FormData) {
   if (!full_name) throw new Error("Name is required");
 
   const interestsRaw = (formData.get("interests") as string) || "";
-  const interests = interestsRaw
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const interests = normalizeSkillTags(
+    interestsRaw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+  );
 
   const linkedin_url = (formData.get("linkedin_url") as string)?.trim() || null;
   if (linkedin_url && !validateLinkedInUrl(linkedin_url)) {
@@ -102,17 +104,19 @@ export async function createStudent(formData: FormData) {
   // Handle CV upload
   const cv = formData.get("cv") as File | null;
   if (cv && cv.size > 0) {
-    if (!validatePdfType(cv)) throw new Error("CV must be a PDF");
+    if (!validateCvType(cv)) throw new Error("CV must be a PDF, DOC, or DOCX file");
     if (!validateFileSize(cv, 10)) throw new Error("CV must be under 10MB");
     const filename = generateFilename(cv.name, `cv-${data.id}`);
+    const contentType = cv.type || "application/pdf";
     const { error: uploadError } = await service.storage
       .from("student-cvs")
-      .upload(filename, cv, { contentType: "application/pdf", upsert: false });
+      .upload(filename, cv, { contentType, upsert: false });
     if (!uploadError) {
       await service.from("students").update({ cv_path: filename }).eq("id", data.id);
     }
   }
 
+  revalidatePath("/");
   revalidatePath("/students");
   revalidatePath("/admin/students");
   redirect("/admin/students");
@@ -127,10 +131,12 @@ export async function updateStudent(id: string, formData: FormData) {
   if (!full_name) throw new Error("Name is required");
 
   const interestsRaw = (formData.get("interests") as string) || "";
-  const interests = interestsRaw
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const interests = normalizeSkillTags(
+    interestsRaw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+  );
 
   const linkedin_url = (formData.get("linkedin_url") as string)?.trim() || null;
   if (linkedin_url && !validateLinkedInUrl(linkedin_url)) {
@@ -207,7 +213,7 @@ export async function updateStudent(id: string, formData: FormData) {
   } else {
     const cv = formData.get("cv") as File | null;
     if (cv && cv.size > 0) {
-      if (!validatePdfType(cv)) throw new Error("CV must be a PDF");
+      if (!validateCvType(cv)) throw new Error("CV must be a PDF, DOC, or DOCX file");
       if (!validateFileSize(cv, 10)) throw new Error("CV must be under 10MB");
 
       const { data: current } = await service
@@ -221,9 +227,10 @@ export async function updateStudent(id: string, formData: FormData) {
       }
 
       const filename = generateFilename(cv.name, `cv-${id}`);
+      const contentType = cv.type || "application/pdf";
       const { error: uploadError } = await service.storage
         .from("student-cvs")
-        .upload(filename, cv, { contentType: "application/pdf", upsert: false });
+        .upload(filename, cv, { contentType, upsert: false });
 
       if (!uploadError) {
         await service.from("students").update({ cv_path: filename }).eq("id", id);
@@ -231,6 +238,7 @@ export async function updateStudent(id: string, formData: FormData) {
     }
   }
 
+  revalidatePath("/");
   revalidatePath("/students");
   revalidatePath(`/students/${id}`);
   revalidatePath("/admin/students");

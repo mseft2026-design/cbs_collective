@@ -1,5 +1,6 @@
 import { StudentWithUrls } from "@/types/student";
 import {
+  getCvExtension,
   getStorageUrl,
   normalizeSkillTags,
   normalizeStudentName,
@@ -16,6 +17,8 @@ function enrichStudent(row: any, usedSlugs: Set<string>): StudentWithUrls {
   }
   usedSlugs.add(slug);
 
+  const cvExt = getCvExtension(row.cv_path) || "pdf";
+
   return {
     ...row,
     full_name: normalizedName || row.full_name,
@@ -23,6 +26,8 @@ function enrichStudent(row: any, usedSlugs: Set<string>): StudentWithUrls {
     slug,
     photo_url: getStorageUrl("student-photos", row.photo_path),
     cv_url: row.cv_path ? `/api/cv/${slug}` : null,
+    cv_preview_url: row.cv_path ? `/api/cv/${slug}?mode=inline` : null,
+    cv_file_type: row.cv_path ? cvExt : null,
   };
 }
 

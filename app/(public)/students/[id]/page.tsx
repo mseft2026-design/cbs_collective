@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { FileText, ArrowLeft, User } from "lucide-react";
+import { ArrowLeft, User } from "lucide-react";
 import { LinkedInIcon } from "@/components/icons/LinkedInIcon";
+import { StudentCvActions } from "@/components/students/StudentCvActions";
 import { getPublishedStudentBySlugOrId } from "@/lib/students";
 
 interface Props {
@@ -134,15 +135,13 @@ export default async function StudentProfilePage({ params }: Props) {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border)]">
-              {student.cv_url && (
-                <a
-                  href={student.cv_url}
-                  className="btn-primary text-sm"
-                  aria-label={`Download ${student.full_name}'s CV`}
-                >
-                  <FileText size={15} aria-hidden />
-                  <span>Download CV</span>
-                </a>
+              {student.cv_url && student.cv_preview_url && (
+                <StudentCvActions
+                  studentName={student.full_name}
+                  downloadUrl={student.cv_url}
+                  previewUrl={student.cv_preview_url}
+                  fileType={student.cv_file_type}
+                />
               )}
 
               {student.linkedin_url && (

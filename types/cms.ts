@@ -155,11 +155,23 @@ export interface TechnicalSkillItem {
   order: number;
 }
 
+export interface SoftSkillItem {
+  id: string;
+  name: string;
+  icon?: string;
+  isHidden?: boolean;
+  order: number;
+}
+
 export interface TechnicalSkillsContent {
   badge?: string;
   title: string;
   subtitle?: string;
   skills: TechnicalSkillItem[];
+  softSkillsTitle?: string;
+  softSkillsSubtitle?: string;
+  softSkillsHidden?: boolean;
+  softSkills?: SoftSkillItem[];
 }
 
 export interface InternshipOrganisationItem {

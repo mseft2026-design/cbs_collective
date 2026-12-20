@@ -20,7 +20,7 @@ import {
   ExternalLink,
   Trash2,
 } from "lucide-react";
-import { cn, getStorageUrl, SKILL_TAXONOMY } from "@/lib/utils";
+import { cn, getStorageUrl, SKILL_TAXONOMY, STUDENT_FILTER_CATEGORIES } from "@/lib/utils";
 import { ImageCropperModal } from "@/components/admin/ImageCropperModal";
 import { LinkedInIcon } from "@/components/icons/LinkedInIcon";
 
@@ -133,8 +133,14 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.type !== "application/pdf") {
-      setError("Curriculum Vitae must be in PDF format.");
+    const ext = file.name.split(".").pop()?.toLowerCase() || "";
+    const allowedMime = [
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ];
+    if (!allowedMime.includes(file.type) && !["pdf", "doc", "docx"].includes(ext)) {
+      setError("Curriculum Vitae must be in PDF, DOC, or DOCX format.");
       return;
     }
 
@@ -163,7 +169,17 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
     markDirty();
   }
 
-  // Interests helpers
+  // Interests & Categories helpers
+  function toggleCategory(cat: string) {
+    const exists = interests.some((i) => i.toLowerCase() === cat.toLowerCase());
+    if (exists) {
+      setInterests(interests.filter((i) => i.toLowerCase() !== cat.toLowerCase()));
+    } else {
+      setInterests([...interests, cat]);
+    }
+    markDirty();
+  }
+
   function addInterest(valToAdd?: string) {
     const val = (valToAdd || interestInput).trim();
     if (val && !interests.includes(val)) {
@@ -471,16 +487,47 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
               </div>
             </div>
 
-            {/* Section C: Areas of Interest & Specialisations */}
+            {/* Section C: Search Filter Categories & Specialisations */}
             <div className="glass-card p-6 md:p-8 border-white/8 shadow-xl space-y-5">
               <div className="pb-3 border-b border-white/8">
                 <h3 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
                   <Sparkles size={16} className="text-[var(--site-accent)]" />
-                  Academic Specialisations &amp; Interests
+                  Filter Categories &amp; Specialisations
                 </h3>
                 <p className="text-xs text-white/50 mt-0.5">
-                  Add tags to power search filters and spotlight candidate expertise.
+                  Assign one or multiple filter categories and specialisation tags for student search.
                 </p>
+              </div>
+
+              {/* Official Search Filter Categories */}
+              <div>
+                <p className="text-[11px] font-semibold text-white/60 uppercase tracking-wider mb-2.5">
+                  Student Search Filter Categories
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {STUDENT_FILTER_CATEGORIES.map((category) => {
+                    const selected = interests.some(
+                      (i) => i.toLowerCase() === category.toLowerCase()
+                    );
+                    return (
+                      <button
+                        key={category}
+                        type="button"
+                        onClick={() => toggleCategory(category)}
+                        aria-pressed={selected}
+                        className={cn(
+                          "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border flex items-center gap-1.5",
+                          selected
+                            ? "bg-[var(--site-accent)] text-[#070a10] border-[var(--site-accent)]"
+                            : "bg-white/5 border-white/15 text-white/75 hover:bg-white/10 hover:text-white"
+                        )}
+                      >
+                        {selected && <CheckCircle2 size={13} />}
+                        <span>{category}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {/* Tag Input */}
@@ -600,10 +647,9 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
 
               {/* CV File Upload */}
               <div>
-                <label className={labelCls}>Curriculum Vitae (PDF Document)</label>
+                <label className={labelCls}>Curriculum Vitae (PDF Recommended)</label>
                 <p className="text-xs text-white/50 mb-3">
-                  Upload an academic resume (max 10MB PDF). Downloadable on the public profile when
-                  published.
+                  Upload a resume (max 10MB; PDF supports inline preview and download, DOC/DOCX supports download).
                 </p>
 
                 {cvFileName ? (
@@ -662,15 +708,15 @@ export function StudentForm({ mode, defaultValues, action }: StudentFormProps) {
                 >
                   <Upload size={20} className="mx-auto text-white/40 mb-2" />
                   <p className="text-sm font-semibold text-white/80">
-                    {cvFileName ? "Click to replace PDF document" : "Click to attach CV (PDF)"}
+                    {cvFileName ? "Click to replace CV document" : "Click to attach CV (PDF, DOC, DOCX)"}
                   </p>
-                  <p className="text-xs text-white/40 mt-1">Accepts PDF files up to 10MB</p>
+                  <p className="text-xs text-white/40 mt-1">Accepts PDF (inline preview), DOC, or DOCX up to 10MB</p>
                 </div>
 
                 <input
                   ref={cvInputRef}
                   type="file"
-                  accept="application/pdf"
+                  accept="application/pdf,.pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                   onChange={handleCvFileSelected}
                   className="hidden"
                   id="student-cv-input"

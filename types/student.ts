@@ -31,4 +31,6 @@ export type StudentWithUrls = Student & {
   slug: string;
   photo_url: string | null;
   cv_url: string | null;
+  cv_preview_url?: string | null;
+  cv_file_type?: string | null;
 };

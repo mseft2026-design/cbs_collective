@@ -1,5 +1,9 @@
 import { StudentWithUrls } from "@/types/student";
-import { SKILL_TAXONOMY, slugifyStudentName } from "@/lib/utils";
+import {
+  SKILL_TAXONOMY,
+  STUDENT_FILTER_CATEGORIES,
+  slugifyStudentName,
+} from "@/lib/utils";
 
 // 26 placeholder students for display when the database is empty or not configured.
 // Replace these by adding real students via the Admin dashboard.
@@ -13,7 +17,10 @@ export const placeholderStudents: StudentWithUrls[] = Array.from(
       full_name: fullName,
       photo_path: null,
       photo_url: null,
-      interests: [SKILL_TAXONOMY[i % SKILL_TAXONOMY.length]],
+      interests: [
+        STUDENT_FILTER_CATEGORIES[i % STUDENT_FILTER_CATEGORIES.length],
+        SKILL_TAXONOMY[i % SKILL_TAXONOMY.length],
+      ],
       introduction:
         "Profile pending update via the student directory.",
       summary: null,

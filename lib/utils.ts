@@ -1,6 +1,16 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+export const STUDENT_FILTER_CATEGORIES = [
+  "Finance",
+  "Banking",
+  "Data Analysis and Modelling",
+  "Research",
+  "ESG",
+] as const;
+
+export type StudentFilterCategory = (typeof STUDENT_FILTER_CATEGORIES)[number];
+
 export const SKILL_TAXONOMY = [
   "R",
   "Python",
@@ -81,6 +91,11 @@ export function normalizeSkillTag(tag: string): string {
   if (!cleaned) return "";
   const lower = cleaned.toLowerCase();
 
+  const categoryMatch = STUDENT_FILTER_CATEGORIES.find(
+    (c) => c.toLowerCase() === lower
+  );
+  if (categoryMatch) return categoryMatch;
+
   const exactMatch = SKILL_TAXONOMY.find((t) => t.toLowerCase() === lower);
   if (exactMatch) return exactMatch;
 
@@ -109,4 +124,11 @@ export function normalizeSkillTags(tags: string[] | null | undefined): string[] 
     }
   }
   return result;
+}
+
+export function getCvExtension(cvPath: string | null | undefined): string {
+  if (!cvPath) return "";
+  const cleanPath = cvPath.split("?")[0].split("#")[0];
+  const parts = cleanPath.split(".");
+  return parts.length > 1 ? parts.pop()!.toLowerCase() : "";
 }
